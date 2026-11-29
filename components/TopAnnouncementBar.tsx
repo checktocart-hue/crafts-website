@@ -11,15 +11,15 @@ export default function TopAnnouncementBar() {
         className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 hover:text-amber-300 transition-colors"
       >
         <span className="bg-amber-400 text-slate-950 font-extrabold text-[10px] sm:text-xs uppercase tracking-wider px-2 py-0.5 rounded">
-          Black Friday Live
+          Cyber Monday Live
         </span>
         <span>
-          Save <strong>20%–25% off Rolife</strong> with codes{" "}
+          Final Hours: Save <strong>20%–25% off Rolife</strong> with codes{" "}
           <strong className="text-amber-300">BFCM20</strong> /{" "}
           <strong className="text-amber-300">BFCM25</strong>
         </span>
         <span className="underline font-bold text-amber-300">
-          Copy Codes &amp; Shop Deals →
+          Copy Codes &amp; Shop Cyber Monday Deals →
         </span>
       </Link>
     </aside>
