@@ -7,23 +7,23 @@ import Link from 'next/link';
 // 1. SEASONAL EVENT SETTINGS (EDIT ONLY THIS BLOCK FOR CHRISTMAS / EASTER)
 // =========================================================================
 const EVENT_CONFIG = {
-  badgeText: 'Live 2026 Black Friday & Cyber Monday Hub',
-  heroTitle: 'Verified Rolife, ROKR & Miniature Kit Deals',
+  badgeText: 'Live 2026 Cyber Monday Miniature Hub',
+  heroTitle: 'Cyber Monday Rolife, ROKR & Miniature Kit Deals',
   heroSubtitle:
-    'Copy working 20%–25% off Rolife promo codes in one tap, filter by brand, and compare direct brand savings against fast Amazon Prime shipping.',
+    'Black Friday pricing extended through Cyber Monday — copy working 20%–25% off Rolife promo codes in one tap, filter by brand, and compare direct savings against fast Amazon Prime shipping.',
   // Leave '' (empty string) to hide the countdown timer for non-timed events
   countdownTargetIso: '2026-12-01T20:00:00Z',
-  countdownLabel: 'Rolife Codes Expire Dec 1 (12 PM PST):',
-  primaryCtaLabel: 'Shop Rolife Direct (Up to 50% Off) ↗',
+  countdownLabel: 'Cyber Monday Codes Expire Dec 1 (12 PM PST):',
+  primaryCtaLabel: 'Shop Rolife Cyber Monday (Up to 50% Off) ↗',
   secondaryCtaLabel: 'Browse All Brands & Amazon Picks ↓',
-  gridHeading: 'Shop 2026 Deals by Brand',
+  gridHeading: 'Shop 2026 Cyber Monday Deals by Brand',
   gridSubheading:
-    'Rolife direct prices checked Nov 21–22, 2026. Click any Amazon button to view live Black Friday Prime pricing.',
+    'Rolife direct codes verified active through Dec 1 (12 PM PST). Click any Amazon button to view live Cyber Monday Prime pricing.',
   guideNavLabel: "Buyer's Guide",
   guideHref: '/blog/black-friday-miniatures-craft-kit-deals',
   guideCtaTitle: 'Not sure whether to buy Direct or on Amazon?',
   guideCtaText:
-    "Read our complete 2026 Black Friday Miniature Buyer's Guide for fake-deal warnings, beginner recommendations, and tool deals.",
+    "Read our complete 2026 BFCM Miniature Buyer's Guide for fake-deal warnings, beginner recommendations, and tool deals.",
   guideCtaButton: "Read the Buyer's Guide →",
 };
 
@@ -168,7 +168,7 @@ const FEATURED_DEALS: DealItem[] = [
     regularPrice: '$49.99',
     dealPrice: '$25.00',
     isFlashDeal: true,
-    blurb: 'Vintage street-alley bookshelf insert at half off direct from Rolife while flash stock lasts.',
+    blurb: 'Vintage street-alley bookshelf insert at half off direct from Rolife while Cyber Monday stock lasts.',
     rolifeUrl: LINKS.streetSceneRolife,
   },
   {
@@ -859,7 +859,7 @@ export default function DealsClient() {
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="space-y-3 lg:w-2/3">
               <span className="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                Black Friday Flash Sale • Save 33%
+                Cyber Monday Flash Sale • Save 33%
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
                 The Miniature Maker&apos;s Rescue Handbook — Just $9.99
