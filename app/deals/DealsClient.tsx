@@ -7,43 +7,41 @@ import Link from 'next/link';
 // 1. SEASONAL EVENT SETTINGS (EDIT ONLY THIS BLOCK FOR CHRISTMAS / EASTER)
 // =========================================================================
 const EVENT_CONFIG = {
-  badgeText: 'Live 2026 Cyber Monday Miniature Hub',
-  heroTitle: 'Cyber Monday Rolife, ROKR & Miniature Kit Deals',
+  badgeText: '🎄 2026 Christmas Garden & Holiday Miniature Hub',
+  heroTitle: 'Christmas Miniature Kits, Book Nooks & Garden Deals',
   heroSubtitle:
-    'Black Friday pricing extended through Cyber Monday — copy working 20%–25% off Rolife promo codes in one tap, filter by brand, and compare direct savings against fast Amazon Prime shipping.',
+    'Step into a festive miniature garden — explore holiday book nooks, glowing winter villages, mechanical builds, and gift picks across Rolife, ROKR, Cutebee, MiniCity, and Amazon.',
   // Leave '' (empty string) to hide the countdown timer for non-timed events
-  countdownTargetIso: '2026-12-01T20:00:00Z',
-  countdownLabel: 'Cyber Monday Codes Expire Dec 1 (12 PM PST):',
-  primaryCtaLabel: 'Shop Rolife Cyber Monday (Up to 50% Off) ↗',
-  secondaryCtaLabel: 'Browse All Brands & Amazon Picks ↓',
-  gridHeading: 'Shop 2026 Cyber Monday Deals by Brand',
+  countdownTargetIso: '',
+  countdownLabel: 'Christmas Gifting & Holiday Showcase:',
+  primaryCtaLabel: 'Explore Rolife Christmas Sale 🎄 ↗',
+  secondaryCtaLabel: 'Browse Christmas Garden Picks ↓',
+  gridHeading: 'Christmas Garden & Holiday Miniature Picks',
   gridSubheading:
-    'Rolife direct codes verified active through Dec 1 (12 PM PST). Click any Amazon button to view live Cyber Monday Prime pricing.',
-  guideNavLabel: "Buyer's Guide",
-  guideHref: '/blog/black-friday-miniatures-craft-kit-deals',
-  guideCtaTitle: 'Not sure whether to buy Direct or on Amazon?',
+    'Curated holiday builds, bookshelf scenes, and tools for December gifting. Check live store pricing and shipping cutoffs before checkout.',
+  guideNavLabel: 'Christmas Hub Guide',
+  guideHref: '/blog/christmas-miniature-kits',
+  guideCtaTitle: 'Planning a Christmas shelf or picking the right kit?',
   guideCtaText:
-    "Read our complete 2026 BFCM Miniature Buyer's Guide for fake-deal warnings, beginner recommendations, and tool deals.",
-  guideCtaButton: "Read the Buyer's Guide →",
+    'Read our complete Christmas Miniature Kits 2026 Guide for hands-on build notes, shelf layout rules, and beginner gift advice.',
+  guideCtaButton: 'Read the Christmas Guide →',
 };
 
 // =========================================================================
 // 2. MASTER AFFILIATE LINKS (ALL PRODUCT LINKS LIVE)
 // =========================================================================
 const LINKS = {
-  // Swap rolifeStoreHome to your Impact link for
-  // https://www.rolifeonline.com/pages/black-friday-sale if you create one
-  rolifeStoreHome: 'https://rolife.pxf.io/DWxGvb',
+  rolifeStoreHome: 'https://www.rolifeonline.com/pages/christmas-sale',
   gumroadSale: 'https://craftsman353.gumroad.com/l/miniature-guide',
 
   // --- ROLIFE FLASH DEALS & DIRECT-ONLY ---
-  streetSceneRolife: 'https://rolife.pxf.io/aNgRzR',       // TGB13
-  nightOutStallRolife: 'https://rolife.pxf.io/DWo0M2',     // DW022
-  cookiiBunnyRolife: 'https://rolife.pxf.io/5kraB2',       // DG177
+  streetSceneRolife: 'https://rolife.pxf.io/aNgRzR', // TGB13
+  nightOutStallRolife: 'https://rolife.pxf.io/DWo0M2', // DW022
+  cookiiBunnyRolife: 'https://rolife.pxf.io/5kraB2', // DG177
   carolingCathedralRolife: 'https://rolife.pxf.io/2RNbNa', // TGB26
-  firesideMusicRolife: 'https://rolife.pxf.io/3kQAqM',     // AMS03
-  kikisEmporiumRolife: 'https://rolife.pxf.io/DWNDob',     // DG155
-  superCreatorRolife: 'https://rolife.pxf.io/yZMgP3',      // Super Creator Hub
+  firesideMusicRolife: 'https://rolife.pxf.io/3kQAqM', // AMS03
+  kikisEmporiumRolife: 'https://rolife.pxf.io/DWNDob', // DG155
+  superCreatorRolife: 'https://rolife.pxf.io/yZMgP3', // Super Creator Hub
 
   // --- ROLIFE DUAL-CHANNEL (BOTH ROLIFE DIRECT + AMAZON) ---
   teddysToyShopRolife: 'https://rolife.pxf.io/gR0PeA',
@@ -86,7 +84,7 @@ const LINKS = {
 };
 
 // =========================================================================
-// 3. ACTIVE PROMO CODES (SWAP FOR CHRISTMAS / EVERGREEN CODES AFTER DEC 1)
+// 3. CHRISTMAS SEASON PROMO & HOLIDAY HIGHLIGHTS
 // =========================================================================
 interface PromoCode {
   id: string;
@@ -102,28 +100,28 @@ interface PromoCode {
 
 const PROMO_CODES: PromoCode[] = [
   {
-    id: 'bfcm20',
-    brand: 'Rolife Official Store',
-    badge: 'MOST POPULAR • NO MINIMUM',
-    headline: '20% OFF Sitewide',
+    id: 'xmas-garden',
+    brand: 'Rolife Christmas Sale',
+    badge: '🎄 DECEMBER HOLIDAY SPOTLIGHT',
+    headline: 'Holiday Kits & Seasonal Sets',
     details:
-      'Works with no minimum spend on eligible Rolife kits through Dec 1 (12:00 PM PST), plus free shipping on orders over $68 USD.',
-    code: 'BFCM20',
-    ctaLabel: 'Apply at Rolife Store ↗',
+      'Explore festive book nooks, Christmas village pieces, and seasonal bundle offers directly on Rolife’s Christmas sale page.',
+    code: 'CHRISTMAS2026',
+    ctaLabel: 'Open Rolife Christmas Sale ↗',
     url: LINKS.rolifeStoreHome,
     highlight: true,
   },
   {
-    id: 'bfcm25',
-    brand: 'Rolife Official Store',
-    badge: 'BIGGEST SAVINGS • $120+ ORDERS',
-    headline: '25% OFF Orders $120+',
+    id: 'xmas-bundles',
+    brand: 'Rolife Multi-Kit Gifting',
+    badge: '🎁 GIFT BUNDLE PICK',
+    headline: 'Super Creator & Trio Sets',
     details:
-      'Best for Super Creator multi-kit sets or 3 holiday gifts (e.g., DG188 + DG189 + AMS03 drops from $132.97 to $99.73). One code per order.',
-    code: 'BFCM25',
-    ctaLabel: 'Shop Super Creator & Sets ↗',
+      'Pair stackable rooms, winter village kits, or cozy music boxes for holiday gifting—always compare final cart totals against official list prices.',
+    code: 'HOLIDAYGIFT',
+    ctaLabel: 'Browse Super Creator Sets ↗',
     url: LINKS.superCreatorRolife,
-    highlight: true,
+    highlight: false,
   },
 ];
 
@@ -157,18 +155,18 @@ interface DealItem {
 }
 
 const FEATURED_DEALS: DealItem[] = [
-  // --- ROLIFE FLASH DEALS ---
+  // --- ROLIFE FLASH DEALS / SEASONAL PICKS ---
   {
     id: 'tgb13',
     brand: 'Rolife',
     name: 'Rolife Street Scene Book Nook',
-    sku: 'TGB13 • Direct Flash Deal',
+    sku: 'TGB13 • Holiday Street Nook',
     categories: ['Rolife Flash Deals', 'Rolife'],
-    badge: '50% OFF FLASH DEAL',
+    badge: '🎄 FESTIVE STREET PICK',
     regularPrice: '$49.99',
-    dealPrice: '$25.00',
+    dealPrice: 'Check Store Price',
     isFlashDeal: true,
-    blurb: 'Vintage street-alley bookshelf insert at half off direct from Rolife while Cyber Monday stock lasts.',
+    blurb: 'Charming miniature street-alley bookshelf insert with warm lighting for cozy winter shelf displays.',
     rolifeUrl: LINKS.streetSceneRolife,
   },
   {
@@ -177,24 +175,24 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Rolife Night Out Food Stall',
     sku: 'DW022 • Super Creator',
     categories: ['Rolife Flash Deals', 'Rolife'],
-    badge: '50% OFF FLASH DEAL',
+    badge: '✨ COZY MARKET GIFT',
     regularPrice: '$43.99',
-    dealPrice: 'From $22.00',
+    dealPrice: 'Check Store Price',
     isFlashDeal: true,
-    blurb: 'Snap-together Super Creator late-night food stall. Limited direct flash-deal inventory.',
+    blurb: 'Snap-together Super Creator late-night food stall—great for adding lively holiday street energy.',
     rolifeUrl: LINKS.nightOutStallRolife,
   },
   {
     id: 'dg177',
     brand: 'Rolife',
     name: "Rolife Cookii Bunny's Cookie Shop",
-    sku: 'DG177 • Direct Flash Deal',
+    sku: 'DG177 • Holiday Bakery',
     categories: ['Rolife Flash Deals', 'Rolife'],
-    badge: '30% OFF FLASH DEAL',
+    badge: '🍪 SWEET STOCKING PICK',
     regularPrice: '$33.99',
-    dealPrice: '$23.79',
+    dealPrice: 'Check Store Price',
     isFlashDeal: true,
-    blurb: 'Compact, beginner-friendly miniature bakery room box marked down 30% direct from Rolife.',
+    blurb: 'Compact, beginner-friendly miniature cookie shop room box with warm seasonal charm.',
     rolifeUrl: LINKS.cookiiBunnyRolife,
   },
 
@@ -203,13 +201,13 @@ const FEATURED_DEALS: DealItem[] = [
     id: 'tgb26',
     brand: 'Rolife',
     name: 'Rolife Caroling Cathedral Book Nook',
-    sku: 'TGB26 • 503 pcs',
+    sku: 'TGB26 • 503 pcs • BUILT',
     categories: ['Rolife'],
-    badge: '2026 HOLIDAY FLAGSHIP',
+    badge: '🎄 2026 CHRISTMAS CENTERPIECE',
     regularPrice: '$58.99',
-    dealPrice: '$47.19',
-    codeToUse: 'BFCM20',
-    blurb: 'Festive Gothic cathedral bookshelf insert with stained-glass accents and warm lighting.',
+    dealPrice: 'Check Store Price',
+    blurb: 'Festive Gothic cathedral book nook with stained-glass accents, pews, holiday trees, and warm LEDs.',
+    reviewSlug: '/blog/rolife-caroling-cathedral-tgb26-review',
     rolifeUrl: LINKS.carolingCathedralRolife,
   },
   {
@@ -218,10 +216,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: "Rolife Teddy's Toy Shop",
     sku: 'DG189 • 335 pcs • Type-C',
     categories: ['Rolife'],
-    badge: 'UNDER $40 DIRECT',
+    badge: '🎁 CLASSIC TOYSHOP GIFT',
     regularPrice: '$49.99',
-    dealPrice: '$39.99',
-    codeToUse: 'BFCM20',
+    dealPrice: 'Check Store Price',
     blurb: 'European-style vintage toy shop (~6-hour build) with Type-C lighting. Available direct or via Amazon.',
     rolifeUrl: LINKS.teddysToyShopRolife,
     amazonUrl: LINKS.teddysToyShopAmazon,
@@ -232,11 +229,10 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Rolife Floral Perfume Shop',
     sku: 'DG188 • 347 pcs • Type-C',
     categories: ['Rolife'],
-    badge: 'UNDER $40 DIRECT',
+    badge: '🌸 BOTANICAL BOUTIQUE',
     regularPrice: '$49.99',
-    dealPrice: '$39.99',
-    codeToUse: 'BFCM20',
-    blurb: 'Parisian fragrance boutique (~6-hour build) with glowing display shelves. Direct or Amazon.',
+    dealPrice: 'Check Store Price',
+    blurb: 'Parisian fragrance boutique (~6-hour build) with glowing garden-inspired display shelves.',
     rolifeUrl: LINKS.floralPerfumeRolife,
     amazonUrl: LINKS.floralPerfumeAmazon,
   },
@@ -244,12 +240,12 @@ const FEATURED_DEALS: DealItem[] = [
     id: 'dg187',
     brand: 'Rolife',
     name: 'Rolife Polaris Post Miniature House',
-    sku: 'DG187 • Holiday Pick',
+    sku: 'DG187 • 434 pcs • BUILT',
     categories: ['Rolife'],
-    badge: 'HANDS-ON TESTED',
-    dealPrice: '20% Off Direct',
-    codeToUse: 'BFCM20',
-    blurb: 'Festive North Pole post office miniature build—compare Rolife direct savings vs. Amazon Prime.',
+    badge: '🎅 SANTA VILLAGE PICK',
+    regularPrice: '$49.99',
+    dealPrice: 'Check Store Price',
+    blurb: 'Festive North Pole post office miniature build—compare Rolife direct listing vs. Amazon Prime.',
     reviewSlug: '/blog/rolife-polaris-post-dg187-review',
     rolifeUrl: LINKS.polarisPostRolife,
     amazonUrl: LINKS.polarisPostAmazon,
@@ -258,13 +254,12 @@ const FEATURED_DEALS: DealItem[] = [
     id: 'tgb01',
     brand: 'Rolife',
     name: 'Rolife Sakura Densya Book Nook',
-    sku: 'TGB01 • Bestseller',
+    sku: 'TGB01 • Reader Favorite',
     categories: ['Rolife'],
-    badge: 'READER FAVORITE',
+    badge: '🌺 EVERGREEN BLOSSOM NOOK',
     regularPrice: '$49.99',
-    dealPrice: '$39.99',
-    codeToUse: 'BFCM20',
-    blurb: 'Iconic Tokyo cherry-blossom tram book nook with touch-switch warm LED lighting.',
+    dealPrice: 'Check Store Price',
+    blurb: 'Iconic cherry-blossom tram book nook with touch-switch warm LED lighting for year-round display.',
     reviewSlug: '/blog/robotime-sakura-densya-review',
     rolifeUrl: LINKS.sakuraDensyaRolife,
     amazonUrl: LINKS.sakuraDensyaAmazon,
@@ -275,10 +270,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Rolife A-Frame Cabin',
     sku: 'DG181 • Snap-Fit Build',
     categories: ['Rolife'],
-    badge: 'BEGINNER FRIENDLY',
-    dealPrice: '20% Off Direct',
-    codeToUse: 'BFCM20',
-    blurb: 'Cozy woodland cabin designed for fast, clean snap-fit assembly with minimal mess.',
+    badge: '🌲 WOODLAND CABIN PICK',
+    dealPrice: 'Check Store Price',
+    blurb: 'Cozy woodland A-frame cabin designed for clean snap-fit assembly with warm winter cabin vibes.',
     rolifeUrl: LINKS.aFrameCabinRolife,
     amazonUrl: LINKS.aFrameCabinAmazon,
   },
@@ -286,12 +280,11 @@ const FEATURED_DEALS: DealItem[] = [
     id: 'dg102',
     brand: 'Rolife',
     name: "Rolife Sam's Study Miniature Library",
-    sku: 'DG102 • Classic',
+    sku: 'DG102 • Classic Study',
     categories: ['Rolife'],
-    badge: 'TOP CLASSIC PICK',
-    dealPrice: '20% Off Direct',
-    codeToUse: 'BFCM20',
-    blurb: 'Famous miniature study packed with hundreds of tiny paper books for patient crafters.',
+    badge: '📚 COZY WINTER PROJECT',
+    dealPrice: 'Check Store Price',
+    blurb: 'Classic miniature study packed with tiny books and warm lamps for quiet holiday evenings.',
     rolifeUrl: LINKS.samsStudyRolife,
     amazonUrl: LINKS.samsStudyAmazon,
   },
@@ -301,10 +294,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: "Rolife Cathy's Flower House",
     sku: 'DG104 • Greenhouse',
     categories: ['Rolife'],
-    badge: 'BEST DISPLAY KIT',
-    dealPrice: '20% Off Direct',
-    codeToUse: 'BFCM20',
-    blurb: 'Clear greenhouse packed with miniature plants, bouquets, and gardening tools.',
+    badge: '🌿 WINTER GARDEN GREENHOUSE',
+    dealPrice: 'Check Store Price',
+    blurb: 'Glass-style miniature greenhouse filled with potted plants, flowers, and garden details.',
     rolifeUrl: LINKS.cathysFlowerRolife,
     amazonUrl: LINKS.cathysFlowerAmazon,
   },
@@ -314,23 +306,21 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Rolife Fireside Music Night',
     sku: 'AMS03 • DIY Music Box',
     categories: ['Rolife'],
-    badge: 'UNDER $30 GIFT',
+    badge: '🕯️ FIRESIDE HOLIDAY GIFT',
     regularPrice: '$32.99',
-    dealPrice: '$26.39',
-    codeToUse: 'BFCM20',
-    blurb: 'Cozy holiday fireplace diorama paired with a wind-up music box—easy add-on to cross $120.',
+    dealPrice: 'Check Store Price',
+    blurb: 'Cozy holiday fireplace scene paired with a wind-up music box for a warm seasonal gift.',
     rolifeUrl: LINKS.firesideMusicRolife,
   },
   {
     id: 'dg155',
     brand: 'Rolife',
     name: "Rolife Kiki's Magic Emporium",
-    sku: 'DG155 • Classic',
+    sku: 'DG155 • Classic Shop',
     categories: ['Rolife'],
-    badge: 'FAN FAVORITE',
-    dealPrice: '20% Off Direct',
-    codeToUse: 'BFCM20',
-    blurb: 'Whimsical witchy shop filled with glowing potion bottles, broomsticks, and spellbooks.',
+    badge: '✨ MAGICAL GIFT IDEA',
+    dealPrice: 'Check Store Price',
+    blurb: 'Whimsical shop filled with glowing bottles, lanterns, and detailed shelves.',
     rolifeUrl: LINKS.kikisEmporiumRolife,
   },
   {
@@ -339,10 +329,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Rolife Super Creator Multi-Kit Sets',
     sku: 'Stackable Snap-Fit Rooms',
     categories: ['Rolife'],
-    badge: 'BEST FOR BFCM25 ($120+)',
-    dealPrice: 'Up to 25% Off',
-    codeToUse: 'BFCM25',
-    blurb: 'Combine 3–4 stackable Super Creator rooms past $120 to unlock 25% off direct from Rolife.',
+    badge: '🎁 MULTI-GIFT BUNDLE',
+    dealPrice: 'Check Store Price',
+    blurb: 'Combine stackable Super Creator rooms for siblings, couples, or a connected miniature row.',
     rolifeUrl: LINKS.superCreatorRolife,
   },
   {
@@ -351,9 +340,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: "Rolife Simon's Coffee",
     sku: 'DG109 • Amazon Pick',
     categories: ['Rolife'],
-    badge: 'AMAZON PRIME PICK',
+    badge: '☕ WARM CAFÉ GIFT',
     dealPrice: 'Check Amazon',
-    blurb: 'Warm café room box with miniature espresso machines, pastries, and framed wall art.',
+    blurb: 'Inviting coffee shop room box with warm interior lighting and café details.',
     amazonUrl: LINKS.simonsCoffeeAmazon,
   },
   {
@@ -362,9 +351,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Reindeer Express + Polaris Post Bundle',
     sku: 'DS059 + DG187 • 2-Kit Set',
     categories: ['Rolife'],
-    badge: 'HOLIDAY BUNDLE',
+    badge: '🎄 SANTA VILLAGE PAIR',
     dealPrice: 'Check Amazon',
-    blurb: 'Two festive Rolife holiday builds bundled together for weekend Christmas crafting.',
+    blurb: 'Festive holiday pair for building a connected Christmas delivery display.',
     reviewSlug: '/blog/rolife-polaris-post-dg187-review',
     amazonUrl: LINKS.holidayBundleAmazon,
   },
@@ -374,11 +363,12 @@ const FEATURED_DEALS: DealItem[] = [
     id: 'lcb01',
     brand: 'ROKR',
     name: 'ROKR Christmas Cuckoo Clock',
-    sku: 'LCB01 • 293 pcs',
+    sku: 'LCB01 • 293 pcs • BUILT',
     categories: ['ROKR'],
-    badge: 'HANDS-ON TESTED',
+    badge: '🔔 MOTION & MUSIC PICK',
+    regularPrice: '$67.99',
     dealPrice: 'Check Amazon',
-    blurb: 'Working quartz clock with hourly cuckoo bird, gliding Santa sleigh, music & warm LEDs.',
+    blurb: 'Working quartz clock with hourly cuckoo call, gliding Santa sleigh, holiday melody, and warm LEDs.',
     reviewSlug: '/blog/rokr-christmas-cuckoo-clock-lcb01-review',
     amazonUrl: LINKS.cuckooClockAmazon,
   },
@@ -388,9 +378,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'ROKR Dinosaur Lab Pinball',
     sku: 'MGP01 • Mechanical',
     categories: ['ROKR'],
-    badge: 'ADVANCED BUILD',
+    badge: '⚙️ INTERACTIVE GIFT',
     dealPrice: 'Check Amazon',
-    blurb: 'Fully playable tabletop wooden pinball machine with electronic scoring and lights.',
+    blurb: 'Playable tabletop wooden pinball build with mechanical action and lights.',
     amazonUrl: LINKS.dinosaurPinballAmazon,
   },
 
@@ -401,9 +391,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'MiniCity Beyond Library Book Nook',
     sku: 'Amazon Bestseller',
     categories: ['Cutebee & MiniCity'],
-    badge: 'FAST PRIME SHIPPING',
+    badge: '📚 SHELF CLASSIC',
     dealPrice: 'Check Amazon',
-    blurb: 'Crisp laser-cut wooden library insert with included dust cover and warm LED lighting.',
+    blurb: 'Detailed library book nook insert with dust cover and warm LED lighting.',
     reviewSlug: '/blog/minicity-library-book-nook-review',
     amazonUrl: LINKS.minicityLibraryAmazon,
   },
@@ -411,11 +401,11 @@ const FEATURED_DEALS: DealItem[] = [
     id: 'cutebee-owl',
     brand: 'Cutebee',
     name: 'Cutebee Owl Bookstore Book Nook',
-    sku: 'SD02 • Quick Build',
+    sku: 'SD02 • Cozy Build',
     categories: ['Cutebee & MiniCity'],
-    badge: 'BEST QUICK BUILD',
+    badge: '🦉 COZY BOOKSTORE GIFT',
     dealPrice: 'Check Amazon',
-    blurb: 'Charming vintage bookstore insert—ideal for a relaxing afternoon build or holiday gift.',
+    blurb: 'Charming vintage bookstore insert well-suited for relaxed holiday crafting.',
     amazonUrl: LINKS.cutebeeOwlAmazon,
   },
   {
@@ -424,9 +414,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Cutebee Eternal Bookstore',
     sku: 'Book Nook Kit',
     categories: ['Cutebee & MiniCity'],
-    badge: 'BUDGET FAVORITE',
+    badge: '📖 WARM LITERARY PICK',
     dealPrice: 'Check Amazon',
-    blurb: 'Classic multi-tier wooden bookshop insert with warm lighting at an accessible price point.',
+    blurb: 'Multi-tier wooden bookshop insert with warm lighting for bookshelf displays.',
     amazonUrl: LINKS.cutebeeEternalAmazon,
   },
 
@@ -435,11 +425,11 @@ const FEATURED_DEALS: DealItem[] = [
     id: 'hc-flower',
     brand: 'Hands Craft',
     name: 'Hands Craft Flower Shop Book Nook',
-    sku: 'Beginner Book Nook',
+    sku: 'Floral Book Nook',
     categories: ['Hands Craft & Greenleaf'],
-    badge: 'BEST FOR BEGINNERS',
+    badge: '🌷 GARDEN FLORAL PICK',
     dealPrice: 'Check Amazon',
-    blurb: 'Bright floral storefront bookshelf insert with approachable assembly for first-time builders.',
+    blurb: 'Bright floral shop bookshelf insert bringing cheerful garden color to winter shelves.',
     amazonUrl: LINKS.handsCraftFlowerAmazon,
   },
   {
@@ -448,9 +438,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Hands Craft Secret Garden',
     sku: 'Miniature Kit',
     categories: ['Hands Craft & Greenleaf'],
-    badge: 'COZY NATURE BUILD',
+    badge: '🌿 SECRET GARDEN PICK',
     dealPrice: 'Check Amazon',
-    blurb: 'Lush miniature botanical retreat filled with greenery, trellises, and garden seating.',
+    blurb: 'Lush botanical garden miniature scene with foliage, trellises, and seating.',
     amazonUrl: LINKS.handsCraftGardenAmazon,
   },
   {
@@ -459,9 +449,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'Greenleaf Harrison Dollhouse Kit',
     sku: '1:12 Traditional Shell',
     categories: ['Hands Craft & Greenleaf'],
-    badge: 'LARGE SCALE CLASSIC',
+    badge: '🏡 LARGE PROJECT GIFT',
     dealPrice: 'Check Amazon',
-    blurb: 'Full Tudor-style 1:12 wooden dollhouse shell ready for custom painting, wallpaper, and furniture.',
+    blurb: 'Classic 1:12 wooden dollhouse shell for custom holiday or winter decorating.',
     amazonUrl: LINKS.greenleafHarrisonAmazon,
   },
 
@@ -472,9 +462,9 @@ const FEATURED_DEALS: DealItem[] = [
     name: 'GodHand SPN-120 Ultimate Nipper',
     sku: 'Precision Flush Cutter',
     categories: ['Hobby Tools'],
-    badge: 'EDITOR TOOL PICK',
+    badge: '✂️ STOCKING TOOL PICK',
     dealPrice: 'Check Amazon',
-    blurb: 'Single-blade precision nippers for ultra-clean sprue and tab cuts without splintering tiny parts.',
+    blurb: 'Single-blade precision nippers for clean part removal without stressing delicate tabs.',
     reviewSlug: '/blog/godhand-vs-dspiae-the-real-nipper-comparison',
     amazonUrl: LINKS.godHandNipperAmazon,
   },
@@ -551,31 +541,31 @@ export default function DealsClient() {
       : FEATURED_DEALS.filter((d) => d.categories.includes(activeCategory));
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* SLIM STICKY RETURN NAVIGATION (OPTION 2) */}
-      <header className="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-sm border-b border-white/10 text-slate-200 text-xs sm:text-sm">
+    <div className="min-h-screen bg-gradient-to-b from-emerald-50/80 via-rose-50/40 to-amber-50/70 flex flex-col text-stone-800">
+      {/* SLIM STICKY CHRISTMAS GARDEN NAVIGATION */}
+      <header className="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-sm border-b border-amber-400/25 text-emerald-50 text-xs sm:text-sm shadow-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="font-extrabold text-white hover:text-amber-300 transition-colors inline-flex items-center gap-1.5"
+            className="font-extrabold text-amber-200 hover:text-white transition-colors inline-flex items-center gap-1.5"
           >
-            <span aria-hidden="true">←</span>
+            <span aria-hidden="true">🌿</span>
             <span>CraftsAndKits.com</span>
           </Link>
 
-          <nav aria-label="Deals quick navigation" className="flex items-center gap-4 sm:gap-6 font-semibold">
-            <Link href="/" className="hover:text-white transition-colors">
+          <nav aria-label="Christmas deals quick navigation" className="flex items-center gap-4 sm:gap-6 font-semibold">
+            <Link href="/" className="hover:text-amber-200 transition-colors">
               Home
             </Link>
             <Link
               href={EVENT_CONFIG.guideHref}
-              className="hover:text-white transition-colors"
+              className="hover:text-amber-200 transition-colors"
             >
               {EVENT_CONFIG.guideNavLabel}
             </Link>
             <a
               href="#rescue-handbook"
-              className="hidden sm:inline-block text-amber-300 hover:text-amber-200 transition-colors"
+              className="hidden sm:inline-block text-amber-300 hover:text-amber-100 transition-colors"
             >
               Rescue Handbook
             </a>
@@ -583,24 +573,34 @@ export default function DealsClient() {
         </div>
       </header>
 
-      {/* HERO BANNER */}
-      <section className="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white py-12 md:py-16 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <span className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 text-xs md:text-sm font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full mb-5">
-            <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+      {/* CHRISTMAS GARDEN HERO BANNER */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-green-800 to-rose-900 text-white py-12 md:py-16 px-4 border-b-4 border-amber-400/70">
+        {/* Soft festive garden light accents */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-amber-300/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-rose-400/15 blur-3xl"
+        />
+
+        <div className="relative max-w-5xl mx-auto text-center">
+          <span className="inline-flex items-center gap-2 bg-amber-300 text-emerald-950 text-xs md:text-sm font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full mb-5 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse" />
             {EVENT_CONFIG.badgeText}
           </span>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4 text-amber-50">
             {EVENT_CONFIG.heroTitle}
           </h1>
-          <p className="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+          <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
             {EVENT_CONFIG.heroSubtitle}
           </p>
 
-          {/* LIVE COUNTDOWN */}
+          {/* OPTIONAL COUNTDOWN (SHOWN ONLY IF countdownTargetIso IS SET) */}
           {timeLeft && (
-            <div className="inline-flex items-center gap-3 sm:gap-4 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-5 py-3 mb-8">
+            <div className="inline-flex items-center gap-3 sm:gap-4 bg-emerald-950/60 backdrop-blur-sm border border-amber-300/30 rounded-2xl px-5 py-3 mb-8">
               <span className="text-xs uppercase tracking-wider text-amber-300 font-bold hidden sm:inline">
                 {EVENT_CONFIG.countdownLabel}
               </span>
@@ -611,10 +611,10 @@ export default function DealsClient() {
                 { label: 'Sec', val: timeLeft.seconds },
               ].map((unit) => (
                 <div key={unit.label} className="text-center min-w-[44px]">
-                  <div className="text-xl sm:text-2xl font-extrabold tabular-nums">
+                  <div className="text-xl sm:text-2xl font-extrabold tabular-nums text-amber-200">
                     {String(unit.val).padStart(2, '0')}
                   </div>
-                  <div className="text-[10px] uppercase text-blue-200">{unit.label}</div>
+                  <div className="text-[10px] uppercase text-emerald-200">{unit.label}</div>
                 </div>
               ))}
             </div>
@@ -626,30 +626,30 @@ export default function DealsClient() {
               href={LINKS.rolifeStoreHome}
               target="_blank"
               rel="sponsored noopener"
-              className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-7 rounded-xl shadow-lg transition-transform hover:scale-105"
+              className="bg-rose-600 hover:bg-rose-500 text-white font-bold py-3.5 px-7 rounded-xl shadow-lg border border-amber-200/30 transition-transform hover:scale-105"
             >
               {EVENT_CONFIG.primaryCtaLabel}
             </a>
             <a
               href="#deals-grid-heading"
-              className="bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold py-3.5 px-7 rounded-xl shadow-lg transition-transform hover:scale-105"
+              className="bg-amber-300 hover:bg-amber-200 text-emerald-950 font-bold py-3.5 px-7 rounded-xl shadow-lg transition-transform hover:scale-105"
             >
               {EVENT_CONFIG.secondaryCtaLabel}
             </a>
           </div>
 
-          <p className="text-xs text-blue-200/70 mt-6">
+          <p className="text-xs text-emerald-100/80 mt-6">
             Affiliate Disclosure: As an Amazon Associate and Rolife affiliate, CraftsAndKits earns from qualifying purchases at no extra cost to you.
           </p>
         </div>
       </section>
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 pb-16">
-        {/* SECTION 1: COPYABLE PROMO CODES */}
+        {/* SECTION 1: CHRISTMAS GARDEN PROMO / SEASONAL CARDS */}
         {PROMO_CODES.length > 0 && (
           <section aria-labelledby="codes-heading" className="mb-14">
             <h2 id="codes-heading" className="sr-only">
-              Active Promo Codes
+              Christmas Season Highlights
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               {PROMO_CODES.map((promo) => {
@@ -657,30 +657,32 @@ export default function DealsClient() {
                 return (
                   <div
                     key={promo.id}
-                    className={`rounded-2xl p-6 bg-white shadow-md flex flex-col justify-between border-2 transition-shadow hover:shadow-lg ${
-                      promo.highlight ? 'border-blue-600' : 'border-slate-200'
+                    className={`rounded-2xl p-6 bg-white/95 shadow-md flex flex-col justify-between border-2 transition-all hover:shadow-lg ${
+                      promo.highlight
+                        ? 'border-emerald-600 ring-2 ring-amber-200/60'
+                        : 'border-rose-200'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">
+                        <span className="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">
                           {promo.badge}
                         </span>
                       </div>
-                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                      <p className="text-xs font-bold text-rose-700 uppercase tracking-wide">
                         {promo.brand}
                       </p>
-                      <h3 className="text-2xl font-extrabold text-slate-900 mt-1 mb-2">
+                      <h3 className="text-2xl font-extrabold text-emerald-950 mt-1 mb-2">
                         {promo.headline}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                      <p className="text-sm text-stone-600 leading-relaxed mb-5">
                         {promo.details}
                       </p>
                     </div>
 
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2 bg-slate-100 border border-dashed border-slate-400 rounded-xl p-2 pl-4">
-                        <code className="font-mono font-extrabold text-base text-slate-900 tracking-wider">
+                      <div className="flex items-center justify-between gap-2 bg-amber-50/90 border border-dashed border-emerald-600/60 rounded-xl p-2 pl-4">
+                        <code className="font-mono font-extrabold text-sm sm:text-base text-emerald-950 tracking-wider">
                           {promo.code}
                         </code>
                         <button
@@ -688,11 +690,11 @@ export default function DealsClient() {
                           onClick={() => handleCopy(promo.id, promo.code)}
                           className={`px-4 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer ${
                             isCopied
-                              ? 'bg-emerald-600 text-white'
-                              : 'bg-slate-900 hover:bg-slate-800 text-white'
+                              ? 'bg-emerald-700 text-white'
+                              : 'bg-rose-600 hover:bg-rose-700 text-white'
                           }`}
                         >
-                          {isCopied ? '✓ Copied!' : 'Copy Code'}
+                          {isCopied ? '✓ Copied!' : 'Copy Tag'}
                         </button>
                       </div>
 
@@ -700,7 +702,7 @@ export default function DealsClient() {
                         href={promo.url}
                         target="_blank"
                         rel="sponsored noopener"
-                        className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition-colors"
+                        className="block w-full text-center bg-emerald-800 hover:bg-emerald-900 text-amber-50 font-bold py-3 px-4 rounded-xl text-sm transition-colors"
                       >
                         {promo.ctaLabel}
                       </a>
@@ -710,28 +712,28 @@ export default function DealsClient() {
               })}
             </div>
 
-            <p className="text-center text-xs sm:text-sm text-slate-600 mt-4 max-w-3xl mx-auto">
-              <strong>Checkout Tip:</strong> Rolife codes work on official store orders only (one code per order; flash deals up to 50% off must be checked out separately). Prefer 2-day delivery? Use the orange Amazon buttons below.
+            <p className="text-center text-xs sm:text-sm text-stone-600 mt-4 max-w-3xl mx-auto bg-white/80 rounded-xl py-2.5 px-4 border border-emerald-200/70">
+              <strong className="text-emerald-900">🎄 Christmas Shopping Tip:</strong> Always compare holiday sale tags against the manufacturer’s official list price, check shipping cutoffs for Christmas delivery, and use the Amazon buttons below when you want fast Prime shipping.
             </p>
           </section>
         )}
 
-        {/* SECTION 2: FILTERABLE BRAND DEALS GRID */}
+        {/* SECTION 2: FILTERABLE CHRISTMAS GARDEN DEALS GRID */}
         <section aria-labelledby="deals-grid-heading" className="mb-16 scroll-mt-16">
           <div className="flex flex-col gap-4 mb-6">
             <div>
               <h2
                 id="deals-grid-heading"
-                className="text-2xl sm:text-3xl font-extrabold text-slate-900 scroll-mt-16"
+                className="text-2xl sm:text-3xl font-extrabold text-emerald-950 scroll-mt-16"
               >
                 {EVENT_CONFIG.gridHeading}
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base mt-1">
+              <p className="text-stone-600 text-sm sm:text-base mt-1">
                 {EVENT_CONFIG.gridSubheading}
               </p>
             </div>
 
-            {/* BRAND CATEGORY TABS */}
+            {/* CHRISTMAS GARDEN CATEGORY TABS */}
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => (
                 <button
@@ -740,8 +742,8 @@ export default function DealsClient() {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                     activeCategory === cat
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                      ? 'bg-emerald-800 text-amber-100 shadow-sm ring-2 ring-amber-300'
+                      : 'bg-white text-emerald-950 border border-emerald-200 hover:bg-emerald-50'
                   }`}
                 >
                   {cat}
@@ -756,82 +758,82 @@ export default function DealsClient() {
               return (
                 <div
                   key={deal.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                  className="bg-white/95 rounded-2xl border border-emerald-200/90 p-6 shadow-sm hover:shadow-md hover:border-rose-300 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span
                         className={`text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md ${
                           deal.isFlashDeal
-                            ? 'bg-rose-100 text-rose-800'
-                            : 'bg-amber-100 text-amber-900'
+                            ? 'bg-rose-100 text-rose-800 border border-rose-200'
+                            : 'bg-emerald-100 text-emerald-900 border border-emerald-200'
                         }`}
                       >
                         {deal.badge}
                       </span>
-                      <span className="text-xs font-semibold text-slate-400">
+                      <span className="text-xs font-semibold text-stone-500">
                         {deal.sku}
                       </span>
                     </div>
 
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-rose-700 mb-1">
                       {deal.brand}
                     </p>
 
-                    <h3 className="text-lg font-extrabold text-slate-900 leading-snug mb-2">
+                    <h3 className="text-lg font-extrabold text-emerald-950 leading-snug mb-2">
                       {deal.name}
                     </h3>
 
                     <div className="flex items-baseline gap-2.5 mb-3 flex-wrap">
-                      <span className="text-xl font-extrabold text-emerald-700">
+                      <span className="text-xl font-extrabold text-emerald-800">
                         {deal.dealPrice}
                       </span>
                       {deal.regularPrice && (
-                        <span className="text-sm text-slate-400 line-through">
-                          {deal.regularPrice}
+                        <span className="text-xs font-medium text-stone-400">
+                          Ref: {deal.regularPrice}
                         </span>
                       )}
                       {deal.codeToUse && (
                         <button
                           type="button"
                           onClick={() => handleCopy(`deal-${deal.id}`, deal.codeToUse!)}
-                          className="ml-auto text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer"
-                          title="Click to copy Rolife promo code"
+                          className="ml-auto text-xs font-mono font-bold px-2.5 py-1 rounded bg-amber-50 hover:bg-amber-100 text-emerald-950 border border-emerald-300 cursor-pointer"
+                          title="Click to copy note tag"
                         >
-                          {isCodeCopied ? '✓ Copied' : `Code: ${deal.codeToUse}`}
+                          {isCodeCopied ? '✓ Copied' : deal.codeToUse}
                         </button>
                       )}
-                      {deal.isFlashDeal && (
-                        <span className="ml-auto text-[11px] font-bold px-2.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200">
-                          No Code Needed
+                      {deal.isFlashDeal && !deal.codeToUse && (
+                        <span className="ml-auto text-[11px] font-bold px-2.5 py-1 rounded bg-rose-50 text-rose-800 border border-rose-200">
+                          Holiday Pick
                         </span>
                       )}
                     </div>
 
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    <p className="text-sm text-stone-600 leading-relaxed mb-4">
                       {deal.blurb}
                     </p>
 
                     {deal.reviewSlug && (
                       <Link
                         href={deal.reviewSlug}
-                        className="inline-block text-xs font-bold text-blue-600 hover:underline mb-4"
+                        className="inline-block text-xs font-bold text-emerald-700 hover:text-rose-700 hover:underline mb-4"
                       >
-                        Read Our Hands-On Review →
+                        Read Hands-On Review & Build Notes →
                       </Link>
                     )}
                   </div>
 
-                  {/* DUAL ACTION BUTTONS */}
-                  <div className="flex flex-col gap-2.5 pt-3 border-t border-slate-100">
+                  {/* ACTION BUTTONS */}
+                  <div className="flex flex-col gap-2 pt-2 border-t border-emerald-100">
                     {deal.rolifeUrl && (
                       <a
                         href={deal.rolifeUrl}
                         target="_blank"
                         rel="sponsored noopener"
-                        className="w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-colors"
+                        className="w-full text-center bg-emerald-800 hover:bg-emerald-900 text-amber-50 font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-colors"
                       >
-                        Buy Direct from Rolife ↗
+                        View on Rolife Store 🎄 ↗
                       </a>
                     )}
                     {deal.amazonUrl && (
@@ -839,9 +841,9 @@ export default function DealsClient() {
                         href={deal.amazonUrl}
                         target="_blank"
                         rel="sponsored noopener"
-                        className="w-full text-center bg-orange-400 hover:bg-orange-500 text-slate-950 font-bold py-2.5 px-4 rounded-xl text-sm transition-colors"
+                        className="w-full text-center bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-colors"
                       >
-                        Check Price on Amazon ↗
+                        Check on Amazon 🎁 ↗
                       </a>
                     )}
                   </div>
@@ -851,68 +853,74 @@ export default function DealsClient() {
           </div>
         </section>
 
-        {/* SECTION 3: GUMROAD $9.99 FLASH SALE */}
+        {/* SECTION 3: CHRISTMAS GUIDE CALLOUT BANNER */}
         <section
-          id="rescue-handbook"
-          className="mb-14 scroll-mt-16 p-6 sm:p-10 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl shadow-xl border border-blue-800/60"
+          aria-labelledby="guide-cta-heading"
+          className="mb-14 rounded-2xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-rose-900 text-white p-6 sm:p-8 shadow-md border border-amber-300/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
         >
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="space-y-3 lg:w-2/3">
-              <span className="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                Cyber Monday Flash Sale • Save 33%
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight">
-                The Miniature Maker&apos;s Rescue Handbook — Just $9.99
-              </h2>
-              <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
-                Stocking up on holiday kits? Don&apos;t let snapped laser-cut wood, CA-fogged windows, or dead LEDs ruin a $60 build. Grab my 17-page field manual—packed with 25 hands-on rescue techniques plus printable glue, scale, and wiring charts (normally $14.99).
-              </p>
-            </div>
-            <div className="w-full lg:w-auto flex-shrink-0">
-              <a
-                href={LINKS.gumroadSale}
-                target="_blank"
-                rel="sponsored noopener"
-                className="block w-full lg:w-auto text-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-4 px-8 rounded-xl shadow-lg transition-transform hover:scale-105 text-base"
-              >
-                Grab the $9.99 Rescue Handbook ↗
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4: INTERNAL LINK HUB TO SEASONAL GUIDE */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900 mb-1">
+            <span className="inline-block text-xs font-extrabold uppercase tracking-wider bg-amber-300 text-emerald-950 px-3 py-1 rounded-full mb-2">
+              🎅 Holiday Buying Hub
+            </span>
+            <h2 id="guide-cta-heading" className="text-2xl font-extrabold text-amber-50">
               {EVENT_CONFIG.guideCtaTitle}
             </h2>
-            <p className="text-sm text-slate-600">{EVENT_CONFIG.guideCtaText}</p>
+            <p className="text-emerald-100 text-sm sm:text-base mt-1 max-w-2xl">
+              {EVENT_CONFIG.guideCtaText}
+            </p>
           </div>
           <Link
             href={EVENT_CONFIG.guideHref}
-            className="whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl text-sm transition-colors"
+            className="shrink-0 bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-3.5 px-6 rounded-xl shadow transition-transform hover:scale-105 text-sm"
           >
             {EVENT_CONFIG.guideCtaButton}
           </Link>
         </section>
+
+        {/* SECTION 4: RESCUE HANDBOOK PROMO */}
+        <section
+          id="rescue-handbook"
+          aria-labelledby="handbook-heading"
+          className="rounded-2xl bg-white border-2 border-emerald-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        >
+          <div className="max-w-2xl">
+            <span className="inline-block text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 px-3 py-1 rounded-full mb-2">
+              🛠️ Holiday Workbench Companion
+            </span>
+            <h2 id="handbook-heading" className="text-2xl font-extrabold text-emerald-950">
+              The Miniature Maker&apos;s Rescue Handbook (Illustrated Edition v2)
+            </h2>
+            <p className="text-stone-600 text-sm sm:text-base mt-2 leading-relaxed">
+              Opening a kit on Christmas morning? Keep 25 numbered workshop fixes, a pre-build checklist, a glue-to-material matrix, and scale charts beside your cutting mat.
+            </p>
+          </div>
+
+          <a
+            href={LINKS.gumroadSale}
+            target="_blank"
+            rel="noopener"
+            className="shrink-0 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3.5 px-6 rounded-xl shadow transition-colors text-sm"
+          >
+            Get the Rescue Handbook ↗
+          </a>
+        </section>
       </main>
 
-      {/* MINIMAL RETURN FOOTER */}
-      <footer className="bg-slate-950 text-slate-400 border-t border-white/10 py-8 px-4 text-xs sm:text-sm">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      {/* CHRISTMAS GARDEN FOOTER */}
+      <footer className="bg-emerald-950 text-emerald-100/80 py-8 px-4 border-t border-amber-400/20 text-xs sm:text-sm">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>
-            © {new Date().getFullYear()} CraftsAndKits.com • Independent Miniature Reviews &amp; Deals
+            🌿 <strong className="text-amber-200">CraftsAndKits.com</strong> — Christmas Garden &amp; Miniature Kit Guide
           </p>
-          <div className="flex items-center gap-5 font-semibold text-slate-300">
-            <Link href="/" className="hover:text-amber-300 transition-colors">
-              ← Back to CraftsAndKits.com
+          <div className="flex items-center gap-5">
+            <Link href="/" className="hover:text-amber-200 transition-colors">
+              Home
             </Link>
-            <Link
-              href={EVENT_CONFIG.guideHref}
-              className="hover:text-white transition-colors"
-            >
-              {EVENT_CONFIG.guideNavLabel}
+            <Link href={EVENT_CONFIG.guideHref} className="hover:text-amber-200 transition-colors">
+              Christmas Guide
+            </Link>
+            <Link href="/toolkit" className="hover:text-amber-200 transition-colors">
+              Toolkit
             </Link>
           </div>
         </div>
