@@ -32,16 +32,16 @@ const TOOLKIT_LINKS = {
 };
 
 export const metadata: Metadata = {
-  title: 'Miniature Starter Toolkit & Glue Guide | CraftsAndKits',
+  title: 'Christmas Miniature Starter Toolkit & Glue Guide | CraftsAndKits',
   description:
-    "The 9 starter tools and safe glues from The Miniature Maker's Rescue Handbook—tweezers, #11 knives, flush nippers, and non-fogging window adhesives.",
+    "Christmas 2026 starter toolkit and safe glue guide from The Miniature Maker's Rescue Handbook—tweezers, #11 knives, flush nippers, and non-fogging adhesives.",
   alternates: {
     canonical: 'https://www.craftsandkits.com/toolkit',
   },
   openGraph: {
-    title: "The Miniature Maker's Starter Toolkit & Safe Glue Guide",
+    title: "The Miniature Maker's Christmas Starter Toolkit & Safe Glue Guide",
     description:
-      "Companion workbench guide to The Miniature Maker's Rescue Handbook: 9 essential tools, adhesive compatibility matrix, and kit prep supplies.",
+      "Holiday companion workbench guide to The Miniature Maker's Rescue Handbook: 9 essential tools, adhesive compatibility matrix, and kit prep supplies.",
     url: 'https://www.craftsandkits.com/toolkit',
     type: 'website',
   },
@@ -62,7 +62,7 @@ const STARTER_TOOLS: ToolItem[] = [
     num: '01',
     name: 'Self-Healing Cutting Mat',
     fixRef: 'Module 1 • Fix 04 & 08',
-    role: 'Protects your desk, preserves sharp #11 knife tips, and gives you a built-in 90° grid for squaring miniature walls.',
+    role: 'Protects your holiday table or desk, preserves sharp #11 knife tips, and gives you a built-in 90° grid for squaring miniature walls.',
     buyingTip: 'A compact A4 or 9×12 inch dark matte mat provides strong visual contrast against light birch wood and white paper.',
     amazonUrl: TOOLKIT_LINKS.cuttingMat,
   },
@@ -70,7 +70,7 @@ const STARTER_TOOLS: ToolItem[] = [
     num: '02',
     name: 'Straight & Curved Fine-Point Tweezers',
     fixRef: 'Module 1 • Fixes 01 & 22',
-    role: 'Straight tips place tiny books, bottles, and beads; curved tips hold corner gussets and seat micro-JST LED plugs.',
+    role: 'Straight tips place tiny books, bottles, and ornaments; curved tips hold corner gussets and seat micro-JST LED plugs.',
     buyingTip: 'Look for non-magnetic stainless steel with smooth, flush-closing tips rather than serrated jaws that dent soft wood.',
     amazonUrl: TOOLKIT_LINKS.tweezersSet,
   },
@@ -103,7 +103,7 @@ const STARTER_TOOLS: ToolItem[] = [
     num: '06',
     name: 'Brushed Steel Millimeter Ruler',
     fixRef: 'Fixes 19–20',
-    role: 'Verifies true kit doorway scale (1:12, 1:24, 1:48) and serves as a cut-proof straightedge for scratch-built shelves.',
+    role: 'Verifies true kit doorway scale (1:12, 1:24, 1:48) and helps measure shelf clearance for Christmas village displays.',
     buyingTip: 'Choose a short 15 cm (6-inch) stainless ruler with etched millimeter markings starting flush at the zero edge.',
     amazonUrl: TOOLKIT_LINKS.steelRuler,
   },
@@ -120,7 +120,7 @@ const STARTER_TOOLS: ToolItem[] = [
     name: 'Clear Lidded Compartment Parts Tray',
     fixRef: 'Fix 01 • Lost-Piece System',
     role: 'Sorts punched wood pieces, beads, hinges, and paper cutouts by manual stage so nothing rolls off the bench.',
-    buyingTip: 'A shallow organizer with a snap lid lets you pause mid-project safely without pets or drafts scattering tiny parts.',
+    buyingTip: 'A shallow organizer with a snap lid lets you pause mid-project safely over the holidays without pets or drafts scattering parts.',
     amazonUrl: TOOLKIT_LINKS.partsTray,
   },
   {
@@ -128,7 +128,7 @@ const STARTER_TOOLS: ToolItem[] = [
     name: 'Warm Directional Task Lamp',
     fixRef: 'Module 1 • Safe Work Zone',
     role: 'Eliminates hand shadows over the mat so you can read tiny printed part numbers, grain direction, and polarity marks.',
-    buyingTip: 'An adjustable-arm LED desk lamp (or clip-on magnifier lamp) reduces eye and neck fatigue during 6-hour builds.',
+    buyingTip: 'An adjustable-arm warm LED desk lamp (or clip-on magnifier lamp) reduces eye strain during multi-hour holiday builds.',
     amazonUrl: TOOLKIT_LINKS.taskLamp,
   },
 ];
@@ -184,7 +184,7 @@ const SAFE_GLUES: GlueItem[] = [
 const BOX_EXTRAS = [
   {
     name: 'Fresh AAA / AA / CR2032 Batteries',
-    note: 'Most kits ship without batteries. Always check your manual voltage (3V–4.5V cells or coin cell) and store coin batteries away from children.',
+    note: 'Many kits ship without batteries. Always check your manual voltage (3V–4.5V cells or coin cell) and store coin batteries safely away from children and pets.',
     amazonUrl: TOOLKIT_LINKS.aaaBatteries,
   },
   {
@@ -194,7 +194,7 @@ const BOX_EXTRAS = [
   },
   {
     name: 'Soft Dry Watercolor / Makeup Brush',
-    note: 'Safest way to lift dust off tiny paper books and glued props without using high-pressure compressed air (Fix 25).',
+    note: 'Safest way to lift dust off tiny paper books, garlands, and glued props without using high-pressure compressed air (Fix 25).',
     amazonUrl: TOOLKIT_LINKS.dustingBrush,
   },
   {
@@ -206,31 +206,40 @@ const BOX_EXTRAS = [
 
 export default function ToolkitPage() {
   return (
-    <div className="min-h-screen bg-[#FAF6EE] text-[#222831] flex flex-col">
-      {/* SLIM STICKY RETURN NAV */}
-      <header className="sticky top-0 z-40 bg-[#132238]/95 backdrop-blur-sm border-b border-[#C59B43]/30 text-slate-200 text-xs sm:text-sm">
+    <div className="min-h-screen bg-gradient-to-b from-emerald-950 via-[#122b22] to-rose-950 text-stone-100 flex flex-col relative">
+      {/* SUBTLE FESTIVE GARDEN SPARKLE GRID */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 opacity-15 bg-[radial-gradient(#fde68a_1px,transparent_1px)] [background-size:26px_26px]"
+      />
+
+      {/* SLIM STICKY CHRISTMAS GARDEN NAV */}
+      <header className="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md border-b border-amber-400/30 text-emerald-50 text-xs sm:text-sm shadow-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="font-extrabold text-white hover:text-[#F4E8CC] transition-colors inline-flex items-center gap-1.5"
+            className="font-extrabold text-amber-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
           >
-            <span aria-hidden="true">←</span>
+            <span aria-hidden="true">🎄</span>
             <span>CraftsAndKits.com</span>
           </Link>
 
-          <nav aria-label="Toolkit navigation" className="flex items-center gap-4 sm:gap-6 font-semibold">
-            <a href="#starter-tools" className="hidden sm:inline hover:text-white transition-colors">
+          <nav aria-label="Christmas toolkit navigation" className="flex items-center gap-4 sm:gap-6 font-semibold">
+            <a href="#starter-tools" className="hidden sm:inline hover:text-amber-300 transition-colors">
               9 Tools
             </a>
-            <a href="#safe-glues" className="hidden sm:inline hover:text-white transition-colors">
+            <a href="#safe-glues" className="hidden sm:inline hover:text-amber-300 transition-colors">
               Safe Glues
             </a>
-            <Link href="/deals" className="hover:text-white transition-colors">
+            <Link href="/blog/christmas-miniature-kits" className="hover:text-amber-300 transition-colors">
+              Christmas Hub
+            </Link>
+            <Link href="/deals" className="hover:text-amber-300 transition-colors">
               Deals Hub
             </Link>
             <Link
               href="/handbook"
-              className="bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-colors"
+              className="bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-colors"
             >
               Rescue Handbook
             </Link>
@@ -238,59 +247,82 @@ export default function ToolkitPage() {
         </div>
       </header>
 
-      {/* HERO BANNER */}
-      <section className="bg-gradient-to-b from-[#132238] via-[#172A46] to-[#132238] text-white border-b-4 border-[#C59B43] py-12 md:py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
-          <span className="inline-block bg-[#C59B43]/20 border border-[#C59B43]/60 text-[#F4E8CC] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
-            Official Companion Page • The Miniature Maker&apos;s Rescue Handbook
+      {/* CHRISTMAS GARDEN HERO BANNER */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-green-900 to-rose-900 text-white border-b-4 border-amber-400/80 py-14 md:py-16 px-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-amber-300/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-rose-400/15 blur-3xl"
+        />
+
+        <div className="relative max-w-4xl mx-auto text-center space-y-4">
+          <div className="flex items-center justify-center gap-2 text-2xl sm:text-3xl mb-1" aria-hidden="true">
+            <span>🌲</span>
+            <span>🎄</span>
+            <span>🎁</span>
+            <span>🎄</span>
+            <span>🌲</span>
+          </div>
+
+          <span className="inline-block bg-amber-300 text-emerald-950 text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow">
+            Christmas 2026 Bench Prep • The Miniature Maker&apos;s Rescue Handbook
           </span>
 
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight">
-            The Miniature Maker&apos;s Starter Toolkit &amp; Safe Glue Guide
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-amber-100">
+            The Miniature Maker&apos;s Christmas Starter Toolkit &amp; Safe Glue Guide
           </h1>
 
-          <p className="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Every workbench tool and material-matched adhesive referenced in Rashy Michaels&apos;{' '}
-            <strong className="text-[#F4E8CC]">Illustrated Rescue Handbook</strong>—kept live right here so your PDF stays clean, ad-free, and up to date.
+          <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Prep your workbench before unwrapping holiday kits or building a Christmas village shelf—featuring the 9 essential tools, safe glues, and missing box extras from Rashy Michaels&apos;{' '}
+            <strong className="text-amber-200">Illustrated Rescue Handbook</strong>.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <a
               href="#starter-tools"
-              className="bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-3 px-6 rounded-xl text-sm transition-colors"
+              className="bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-3 px-6 rounded-xl text-sm transition-transform hover:scale-105 shadow-lg"
             >
               Jump to 9 Starter Tools ↓
             </a>
             <a
               href="#safe-glues"
-              className="bg-white/10 hover:bg-white/15 border border-white/25 text-white font-bold py-3 px-6 rounded-xl text-sm transition-colors"
+              className="bg-rose-600 hover:bg-rose-500 border border-amber-200/40 text-white font-bold py-3 px-6 rounded-xl text-sm transition-transform hover:scale-105 shadow-lg"
             >
               Jump to Safe Glue Matrix ↓
             </a>
+            <Link
+              href="/blog/christmas-miniature-village-shelf-setup"
+              className="bg-emerald-950/70 hover:bg-emerald-950 border border-amber-300/40 text-amber-100 font-bold py-3 px-6 rounded-xl text-sm transition-colors"
+            >
+              Shelf Setup Guide →
+            </Link>
           </div>
         </div>
       </section>
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 relative z-10">
         {/* MANDATORY AMAZON ASSOCIATES DISCLOSURE (ABOVE ALL LINKS) */}
         <aside
           aria-label="Affiliate disclosure"
-          className="bg-white border-l-4 border-[#C59B43] border-y border-r border-y-[#D9CEB8] border-r-[#D9CEB8] rounded-r-xl p-4 sm:p-5 text-xs sm:text-sm text-[#5C6672] shadow-sm"
+          className="bg-emerald-950/90 border-l-4 border-amber-400 border-y border-r border-y-emerald-700/70 border-r-emerald-700/70 rounded-r-2xl p-4 sm:p-5 text-xs sm:text-sm text-emerald-100/90 shadow-md"
         >
-          <strong className="text-[#132238]">Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Clicking an Amazon button below checks live availability and pricing directly on Amazon at no extra cost to you. Always verify product specifications and read adhesive safety labels before use.
+          <strong className="text-amber-300">Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Clicking an Amazon button below checks live availability and pricing directly on Amazon at no extra cost to you. Always verify product specifications and read adhesive safety labels before use.
         </aside>
 
-        {/* SECTION 1: THE 9 STARTER MINIATURE TOOLS */}
+        {/* SECTION 1: THE 9 STARTER MINIATURE TOOLS (CHRISTMAS GIFT BOX CARDS) */}
         <section id="starter-tools" className="scroll-mt-20">
           <div className="mb-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#8C6A1E] mb-1.5">
-              Handbook Module 1 • Essential Bench Setup
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-300 mb-1.5">
+              🎄 Handbook Module 1 • Holiday Bench Setup
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-amber-100">
               The 9 Essential Starter Tools
             </h2>
-            <p className="text-sm sm:text-base text-[#5C6672] mt-1.5 max-w-3xl">
-              You do not need a cluttered workshop. These nine compact tools handle clean laser-bridge cutting, tight-slot sanding, micro-gluing, scale verification, and LED plug seating across book nooks and dollhouses.
+            <p className="text-sm sm:text-base text-emerald-100/85 mt-1.5 max-w-3xl">
+              You do not need a cluttered workshop. These nine compact tools handle clean laser-bridge cutting, tight-slot sanding, micro-gluing, scale verification, and LED plug seating across book nooks and holiday villages.
             </p>
           </div>
 
@@ -298,36 +330,43 @@ export default function ToolkitPage() {
             {STARTER_TOOLS.map((tool) => (
               <div
                 key={tool.num}
-                className="bg-white rounded-2xl border border-[#D9CEB8] p-6 shadow-sm hover:border-[#C59B43] transition-colors flex flex-col justify-between"
+                className="relative bg-gradient-to-b from-emerald-900/95 to-emerald-950 rounded-3xl border-2 border-amber-400/60 p-6 shadow-xl hover:border-amber-300 transition-all flex flex-col justify-between"
               >
+                <div
+                  aria-hidden="true"
+                  className="absolute -top-3 right-5 bg-rose-600 text-amber-100 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border border-amber-300 shadow"
+                >
+                  🎄 TOOL BOX
+                </div>
+
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#132238] text-[#C59B43] font-mono font-extrabold text-xs">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-300 text-emerald-950 font-mono font-extrabold text-xs">
                       {tool.num}
                     </span>
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#8C6A1E] bg-[#F4E8CC] px-2.5 py-1 rounded-md">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-200 bg-emerald-950 border border-amber-400/40 px-2.5 py-1 rounded-md">
                       {tool.fixRef}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-lg font-bold text-[#132238] leading-snug mb-2">
+                  <h3 className="font-serif text-lg font-bold text-amber-100 leading-snug mb-2">
                     {tool.name}
                   </h3>
 
-                  <p className="text-sm text-[#222831] leading-relaxed mb-3">
+                  <p className="text-sm text-emerald-50/90 leading-relaxed mb-3">
                     {tool.role}
                   </p>
 
-                  <p className="text-xs text-[#5C6672] bg-[#FAF6EE] border border-[#E6DEC8] rounded-xl p-3 leading-relaxed mb-4">
-                    <strong className="text-[#132238]">Buying Tip:</strong> {tool.buyingTip}
+                  <p className="text-xs text-emerald-100/85 bg-emerald-950/80 border border-amber-400/25 rounded-xl p-3 leading-relaxed mb-4">
+                    <strong className="text-amber-300">Buying Tip:</strong> {tool.buyingTip}
                   </p>
                 </div>
 
-                <div className="space-y-2 pt-3 border-t border-[#F0E9DA]">
+                <div className="space-y-2 pt-3 border-t border-emerald-800/80">
                   {tool.reviewSlug && (
                     <Link
                       href={tool.reviewSlug}
-                      className="block text-xs font-bold text-[#132238] underline hover:text-[#8C6A1E] mb-2"
+                      className="block text-xs font-bold text-amber-300 underline hover:text-white mb-2"
                     >
                       Read Our Hands-On Bench Test →
                     </Link>
@@ -337,13 +376,13 @@ export default function ToolkitPage() {
                     <a
                       href={tool.amazonUrl}
                       target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="block w-full text-center bg-orange-400 hover:bg-orange-500 text-slate-950 font-bold py-2.5 px-4 rounded-xl text-sm transition-colors"
+                      rel="sponsored noopener"
+                      className="block w-full text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-2.5 px-4 rounded-xl text-sm transition-colors shadow"
                     >
-                      Check Current Options on Amazon ↗
+                      Check Current Options on Amazon 🎁 ↗
                     </a>
                   ) : (
-                    <p className="text-xs text-[#5C6672] italic">
+                    <p className="text-xs text-emerald-200/70 italic">
                       Available at most craft shops or via Amazon search.
                     </p>
                   )}
@@ -356,13 +395,13 @@ export default function ToolkitPage() {
         {/* SECTION 2: SAFE GLUES & ADHESIVE MATRIX */}
         <section id="safe-glues" className="scroll-mt-20">
           <div className="mb-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#8C6A1E] mb-1.5">
-              Handbook Module 3 • Fix 09 Compatibility Matrix
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-300 mb-1.5">
+              🌲 Handbook Module 3 • Fix 09 Compatibility Matrix
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-amber-100">
               Safe Glues by Material (No Fogged Windows)
             </h2>
-            <p className="text-sm sm:text-base text-[#5C6672] mt-1.5 max-w-3xl">
+            <p className="text-sm sm:text-base text-emerald-100/85 mt-1.5 max-w-3xl">
               Match your adhesive to the material you are bonding—and always follow the grab time, cure time, and ventilation directions on the manufacturer&apos;s bottle.
             </p>
           </div>
@@ -371,39 +410,40 @@ export default function ToolkitPage() {
             {SAFE_GLUES.map((glue) => (
               <div
                 key={glue.name}
-                className={`rounded-2xl p-6 border shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5 ${
+                className={`rounded-2xl p-6 border-2 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5 ${
                   glue.isWarning
-                    ? 'bg-[#FCEAEA] border-[#B83B3B]/40'
-                    : 'bg-white border-[#D9CEB8]'
+                    ? 'bg-rose-950/90 border-rose-400/70 text-rose-50'
+                    : 'bg-emerald-950/90 border-amber-400/50 text-emerald-50'
                 }`}
               >
                 <div className="space-y-2 lg:max-w-3xl">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <h3
                       className={`font-serif text-lg font-bold ${
-                        glue.isWarning ? 'text-[#991B1B]' : 'text-[#132238]'
+                        glue.isWarning ? 'text-rose-200' : 'text-amber-200'
                       }`}
                     >
+                      {glue.isWarning ? '⚠️ ' : '🌿 '}
                       {glue.name}
                     </h3>
                     <span
                       className={`text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
                         glue.isWarning
-                          ? 'bg-[#991B1B] text-white'
-                          : 'bg-[#F4E8CC] text-[#8C6A1E]'
+                          ? 'bg-rose-600 text-white'
+                          : 'bg-amber-300 text-emerald-950'
                       }`}
                     >
                       {glue.fixRef}
                     </span>
                   </div>
 
-                  <p className="text-sm text-[#222831]">
-                    <strong className="text-[#132238]">Best For:</strong> {glue.bestFor}
+                  <p className="text-sm text-emerald-50/90">
+                    <strong className="text-amber-200">Best For:</strong> {glue.bestFor}
                   </p>
 
                   <p
                     className={`text-xs sm:text-sm leading-relaxed ${
-                      glue.isWarning ? 'text-[#991B1B] font-semibold' : 'text-[#5C6672]'
+                      glue.isWarning ? 'text-rose-200 font-semibold' : 'text-emerald-100/80'
                     }`}
                   >
                     <strong>Workshop Note:</strong> {glue.caution}
@@ -415,10 +455,10 @@ export default function ToolkitPage() {
                     <a
                       href={glue.amazonUrl}
                       target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="block w-full text-center bg-orange-400 hover:bg-orange-500 text-slate-950 font-bold py-3 px-4 rounded-xl text-sm transition-colors"
+                      rel="sponsored noopener"
+                      className="block w-full text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-3 px-4 rounded-xl text-sm transition-colors shadow"
                     >
-                      Check Options on Amazon ↗
+                      Check Options on Amazon 🎁 ↗
                     </a>
                   </div>
                 )}
@@ -426,22 +466,22 @@ export default function ToolkitPage() {
             ))}
           </div>
 
-          <div className="mt-5 bg-white rounded-2xl border-l-4 border-[#132238] border-y border-r border-y-[#D9CEB8] border-r-[#D9CEB8] p-5 text-sm text-[#222831]">
-            <strong className="text-[#132238]">Clear Window Safety Rule:</strong> Before gluing any clear storefront window or greenhouse pane with a clear flexible craft adhesive, place one pinpoint test dot on a scrap corner of the exact same plastic sheet and wait 10 minutes to verify zero clouding.
+          <div className="mt-5 bg-emerald-950/90 rounded-2xl border-l-4 border-amber-400 border-y border-r border-y-emerald-800 border-r-emerald-800 p-5 text-sm text-emerald-100">
+            <strong className="text-amber-300">Clear Window Safety Rule:</strong> Before gluing any clear storefront window or greenhouse pane with a clear flexible craft adhesive, place one pinpoint test dot on a scrap corner of the exact same plastic sheet and wait 10 minutes to verify zero clouding.
           </div>
         </section>
 
         {/* SECTION 3: OFTEN NOT INCLUDED IN THE KIT BOX */}
         <section aria-labelledby="box-extras-heading">
           <div className="mb-6">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#8C6A1E] mb-1.5">
-              Handbook Fixes 02, 21 &amp; 25
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-300 mb-1.5">
+              🎁 Handbook Fixes 02, 21 &amp; 25
             </p>
             <h2
               id="box-extras-heading"
-              className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]"
+              className="font-serif text-2xl sm:text-3xl font-bold text-amber-100"
             >
-              4 Supplies Often Missing From Kit Boxes
+              4 Supplies Often Missing From Holiday Kit Boxes
             </h2>
           </div>
 
@@ -449,23 +489,23 @@ export default function ToolkitPage() {
             {BOX_EXTRAS.map((extra) => (
               <div
                 key={extra.name}
-                className="bg-white rounded-2xl border border-[#D9CEB8] p-5 shadow-sm flex flex-col justify-between gap-4"
+                className="bg-emerald-950/90 rounded-2xl border-2 border-amber-400/50 p-5 shadow-lg flex flex-col justify-between gap-4"
               >
                 <div>
-                  <h3 className="font-serif text-base font-bold text-[#132238] mb-1.5">
-                    {extra.name}
+                  <h3 className="font-serif text-base font-bold text-amber-200 mb-1.5">
+                    🎄 {extra.name}
                   </h3>
-                  <p className="text-sm text-[#5C6672] leading-relaxed">{extra.note}</p>
+                  <p className="text-sm text-emerald-100/85 leading-relaxed">{extra.note}</p>
                 </div>
 
                 {extra.amazonUrl && (
                   <a
                     href={extra.amazonUrl}
                     target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-block text-center bg-orange-400 hover:bg-orange-500 text-slate-950 font-bold py-2.5 px-4 rounded-xl text-sm transition-colors"
+                    rel="sponsored noopener"
+                    className="inline-block text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-2.5 px-4 rounded-xl text-sm transition-colors"
                   >
-                    Check Current Options on Amazon ↗
+                    Check Current Options on Amazon 🎁 ↗
                   </a>
                 )}
               </div>
@@ -473,52 +513,55 @@ export default function ToolkitPage() {
           </div>
         </section>
 
-        {/* SECTION 4: CROSS-LINK TO THE RESCUE HANDBOOK & DEALS HUB */}
-        <section className="bg-[#132238] text-white rounded-3xl border-2 border-[#C59B43] p-7 sm:p-10 shadow-xl">
+        {/* SECTION 4: CROSS-LINK TO THE RESCUE HANDBOOK & CHRISTMAS HUB */}
+        <section className="bg-gradient-to-r from-emerald-900 via-emerald-950 to-rose-900 text-white rounded-3xl border-4 border-amber-400/80 p-7 sm:p-10 shadow-2xl">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2.5 lg:max-w-2xl">
-              <span className="inline-block bg-[#C59B43] text-[#132238] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                Don&apos;t Have the Handbook Yet?
+              <span className="inline-block bg-amber-300 text-emerald-950 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                🎅 Holiday Workshop Companion
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight text-amber-100">
                 The Miniature Maker&apos;s Rescue Handbook (Illustrated Edition v2)
               </h2>
-              <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
+              <p className="text-emerald-100 text-sm sm:text-base leading-relaxed">
                 Get all 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable desk charts for clean assembly, wood repairs, verified scale math, and micro-LED troubleshooting.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto flex-shrink-0">
               <Link
                 href="/handbook"
-                className="text-center bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-3.5 px-7 rounded-xl text-sm sm:text-base transition-colors"
+                className="text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-3.5 px-7 rounded-xl text-sm sm:text-base transition-transform hover:scale-105"
               >
                 Look Inside the Handbook →
               </Link>
               <Link
-                href="/deals"
-                className="text-center bg-white/10 hover:bg-white/15 border border-white/25 text-white font-bold py-3 px-7 rounded-xl text-sm transition-colors"
+                href="/blog/christmas-miniature-kits"
+                className="text-center bg-rose-600 hover:bg-rose-500 border border-amber-200/40 text-white font-bold py-3 px-7 rounded-xl text-sm transition-colors"
               >
-                Browse Live Kit Deals →
+                Christmas Miniature Kits 2026 →
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      {/* MINIMAL RETURN FOOTER */}
-      <footer className="bg-[#132238] text-slate-300 border-t border-[#C59B43]/30 py-8 px-4 text-xs sm:text-sm">
+      {/* CHRISTMAS GARDEN FOOTER */}
+      <footer className="bg-emerald-950 text-emerald-200/80 border-t border-amber-400/30 py-8 px-4 text-xs sm:text-sm relative z-10">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <p>
-            © {new Date().getFullYear()} Rashy Michaels • CraftsAndKits.com
+            🎄 © {new Date().getFullYear()} Rashy Michaels • <strong className="text-amber-300">CraftsAndKits.com</strong>
           </p>
           <div className="flex items-center gap-5 font-semibold">
-            <Link href="/" className="hover:text-[#F4E8CC] transition-colors">
+            <Link href="/" className="hover:text-amber-300 transition-colors">
               ← CraftsAndKits.com
             </Link>
-            <Link href="/handbook" className="hover:text-[#F4E8CC] transition-colors">
+            <Link href="/blog/christmas-miniature-kits" className="hover:text-amber-300 transition-colors">
+              Christmas Guide
+            </Link>
+            <Link href="/handbook" className="hover:text-amber-300 transition-colors">
               Rescue Handbook
             </Link>
-            <Link href="/deals" className="hover:text-[#F4E8CC] transition-colors">
+            <Link href="/deals" className="hover:text-amber-300 transition-colors">
               Deals Hub
             </Link>
           </div>
