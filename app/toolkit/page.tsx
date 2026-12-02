@@ -17,6 +17,11 @@ const TOOLKIT_LINKS = {
   partsTray: '',
   taskLamp: '',
 
+  // --- BUNDLE AFFILIATE / COMBINED SEARCH LINKS ---
+  starterBundleLink: '',
+  essentialBundleLink: '',
+  proBundleLink: '',
+
   // --- SAFE ADHESIVES (MODULE 3 MATRIX) ---
   whitePvaGlue: '',
   tackyGlue: '',
@@ -34,14 +39,14 @@ const TOOLKIT_LINKS = {
 export const metadata: Metadata = {
   title: 'Christmas Miniature Starter Toolkit & Glue Guide | CraftsAndKits',
   description:
-    "Christmas 2026 starter toolkit and safe glue guide from The Miniature Maker's Rescue Handbook—tweezers, #11 knives, flush nippers, and non-fogging adhesives.",
+    "Christmas 2026 starter toolkit, gift bundles, and safe glue guide from The Miniature Maker's Rescue Handbook—tweezers, #11 knives, flush nippers, and non-fogging adhesives.",
   alternates: {
     canonical: 'https://www.craftsandkits.com/toolkit',
   },
   openGraph: {
     title: "The Miniature Maker's Christmas Starter Toolkit & Safe Glue Guide",
     description:
-      "Holiday companion workbench guide to The Miniature Maker's Rescue Handbook: 9 essential tools, adhesive compatibility matrix, and kit prep supplies.",
+      "Holiday companion workbench guide to The Miniature Maker's Rescue Handbook: 9 essential tools, gift kit bundles, adhesive compatibility matrix, and kit prep supplies.",
     url: 'https://www.craftsandkits.com/toolkit',
     type: 'website',
   },
@@ -62,8 +67,8 @@ const STARTER_TOOLS: ToolItem[] = [
     num: '01',
     name: 'Self-Healing Cutting Mat',
     fixRef: 'Module 1 • Fix 04 & 08',
-    role: 'Protects your holiday table or desk, preserves sharp #11 knife tips, and gives you a built-in 90° grid for squaring miniature walls.',
-    buyingTip: 'A compact A4 or 9×12 inch dark matte mat provides strong visual contrast against light birch wood and white paper.',
+    role: 'Protects your table or desk, preserves sharp #11 knife tips, and provides a built-in 90° grid for squaring miniature walls.',
+    buyingTip: 'A compact A4 or 9×12 inch dark matte mat gives strong contrast against light birch wood and white paper.',
     amazonUrl: TOOLKIT_LINKS.cuttingMat,
   },
   {
@@ -79,14 +84,14 @@ const STARTER_TOOLS: ToolItem[] = [
     name: 'Precision #11 Craft Knife (with Spare Blades)',
     fixRef: 'Fix 04, 10 & 23',
     role: 'Scores laser-cut holding bridges straight down on your mat, shaves dried PVA ridges, and gently scores 30 AWG wire sleeves.',
-    buyingTip: 'Pick a metal handle with a safety cap and keep extra #11 blades on hand—a fresh blade prevents splintering.',
+    buyingTip: 'Pick a metal handle with a safety cap and keep extra #11 blades on hand—a fresh blade prevents wood splintering.',
     amazonUrl: TOOLKIT_LINKS.craftKnife11,
   },
   {
     num: '04',
     name: 'Flush-Cut Hobby Nippers',
     fixRef: 'Module 1 • Clean Part Prep',
-    role: 'Snips wooden sprue nibs and plastic runners cleanly on the flat back side without twisting fragile pieces.',
+    role: 'Snips wooden sprue nibs and plastic runners cleanly on the flat back side without twisting delicate pieces.',
     buyingTip: 'A single-blade flush cutter (like the GodHand SPN-120) leaves dramatically cleaner cuts on tiny trim than standard wire cutters.',
     amazonUrl: TOOLKIT_LINKS.flushNippers,
     reviewSlug: '/blog/godhand-vs-dspiae-the-real-nipper-comparison',
@@ -103,7 +108,7 @@ const STARTER_TOOLS: ToolItem[] = [
     num: '06',
     name: 'Brushed Steel Millimeter Ruler',
     fixRef: 'Fixes 19–20',
-    role: 'Verifies true kit doorway scale (1:12, 1:24, 1:48) and helps measure shelf clearance for Christmas village displays.',
+    role: 'Verifies true kit doorway scale (1:12, 1:24, 1:48) and serves as a cut-proof straightedge for scratch-built shelves.',
     buyingTip: 'Choose a short 15 cm (6-inch) stainless ruler with etched millimeter markings starting flush at the zero edge.',
     amazonUrl: TOOLKIT_LINKS.steelRuler,
   },
@@ -120,7 +125,7 @@ const STARTER_TOOLS: ToolItem[] = [
     name: 'Clear Lidded Compartment Parts Tray',
     fixRef: 'Fix 01 • Lost-Piece System',
     role: 'Sorts punched wood pieces, beads, hinges, and paper cutouts by manual stage so nothing rolls off the bench.',
-    buyingTip: 'A shallow organizer with a snap lid lets you pause mid-project safely over the holidays without pets or drafts scattering parts.',
+    buyingTip: 'A shallow organizer with a snap lid lets you pause mid-project safely over the holidays without drafts scattering parts.',
     amazonUrl: TOOLKIT_LINKS.partsTray,
   },
   {
@@ -128,8 +133,64 @@ const STARTER_TOOLS: ToolItem[] = [
     name: 'Warm Directional Task Lamp',
     fixRef: 'Module 1 • Safe Work Zone',
     role: 'Eliminates hand shadows over the mat so you can read tiny printed part numbers, grain direction, and polarity marks.',
-    buyingTip: 'An adjustable-arm warm LED desk lamp (or clip-on magnifier lamp) reduces eye strain during multi-hour holiday builds.',
+    buyingTip: 'An adjustable-arm warm LED desk lamp (or clip-on magnifier lamp) reduces eye strain during multi-hour builds.',
     amazonUrl: TOOLKIT_LINKS.taskLamp,
+  },
+];
+
+interface GiftBundle {
+  title: string;
+  targetAudience: string;
+  badge: string;
+  includedItems: string[];
+  whyItWorks: string;
+  amazonUrl?: string;
+}
+
+const GIFT_BUNDLES: GiftBundle[] = [
+  {
+    title: 'The Beginner Starter Bundle',
+    targetAudience: 'For someone unwrapping their first Rolife, ROKR, or Cutebee miniature kit',
+    badge: '🎁 STARTER GIFT PICK',
+    includedItems: [
+      'Self-Healing Cutting Mat (A4/9×12")',
+      'Precision #11 Craft Knife + Spare Blades',
+      'Non-Magnetic Fine Tweezers (Straight & Curved)',
+      'Tacky Craft Glue (Thick PVA)',
+    ],
+    whyItWorks:
+      'Solves 80% of common first-build frustration by replacing kitchen scissors and household tape with true precision tools.',
+    amazonUrl: TOOLKIT_LINKS.starterBundleLink,
+  },
+  {
+    title: 'The Essential Builder Bundle',
+    targetAudience: 'For hobbyists who already build kits and want cleaner, professional results',
+    badge: '⭐ MOST POPULAR BUNDLE',
+    includedItems: [
+      'Everything in the Starter Bundle',
+      'Flush-Cut Hobby Nippers (Single-Blade)',
+      'Fine Sanding Sticks (240–400 Grit)',
+      'Clear Flexible Craft Adhesive (B-7000 / Beacon 3-in-1)',
+      'Clear Lidded Compartment Parts Tray',
+    ],
+    whyItWorks:
+      'Eliminates splintered sprue nibs, prevents clouded window acetate, and stops micro-beads from rolling off the table.',
+    amazonUrl: TOOLKIT_LINKS.essentialBundleLink,
+  },
+  {
+    title: 'The Professional Workbench Bundle',
+    targetAudience: 'For dedicated miniature collectors, book nook builders, and workshop setups',
+    badge: '👑 ULTIMATE WORKBENCH',
+    includedItems: [
+      'Everything in the Essential Bundle',
+      'Warm LED Magnifier Task Lamp',
+      'Brushed Steel Millimeter Ruler (15 cm)',
+      'Soft Dusting Brush & Microfiber Cloth',
+      'Acrylic Dust Display Case',
+    ],
+    whyItWorks:
+      'The complete master setup for complex 500+ piece builds, LED wiring checks, and long-term dust protection.',
+    amazonUrl: TOOLKIT_LINKS.proBundleLink,
   },
 ];
 
@@ -184,7 +245,7 @@ const SAFE_GLUES: GlueItem[] = [
 const BOX_EXTRAS = [
   {
     name: 'Fresh AAA / AA / CR2032 Batteries',
-    note: 'Many kits ship without batteries. Always check your manual voltage (3V–4.5V cells or coin cell) and store coin batteries safely away from children and pets.',
+    note: 'Many kits ship without batteries. Always check your manual voltage (3V–4.5V cells or coin cell) and store coin batteries safely away from children.',
     amazonUrl: TOOLKIT_LINKS.aaaBatteries,
   },
   {
@@ -213,7 +274,7 @@ export default function ToolkitPage() {
         className="pointer-events-none fixed inset-0 opacity-15 bg-[radial-gradient(#fde68a_1px,transparent_1px)] [background-size:26px_26px]"
       />
 
-      {/* SLIM STICKY CHRISTMAS GARDEN NAV */}
+      {/* STICKY RETURN NAV */}
       <header className="sticky top-0 z-40 bg-emerald-950/95 backdrop-blur-md border-b border-amber-400/30 text-emerald-50 text-xs sm:text-sm shadow-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
           <Link
@@ -224,16 +285,16 @@ export default function ToolkitPage() {
             <span>CraftsAndKits.com</span>
           </Link>
 
-          <nav aria-label="Christmas toolkit navigation" className="flex items-center gap-4 sm:gap-6 font-semibold">
+          <nav aria-label="Toolkit navigation" className="flex items-center gap-4 sm:gap-6 font-semibold">
+            <a href="#gift-bundles" className="hidden sm:inline hover:text-amber-300 transition-colors">
+              Gift Bundles
+            </a>
             <a href="#starter-tools" className="hidden sm:inline hover:text-amber-300 transition-colors">
               9 Tools
             </a>
             <a href="#safe-glues" className="hidden sm:inline hover:text-amber-300 transition-colors">
               Safe Glues
             </a>
-            <Link href="/blog/christmas-miniature-kits" className="hover:text-amber-300 transition-colors">
-              Christmas Hub
-            </Link>
             <Link href="/deals" className="hover:text-amber-300 transition-colors">
               Deals Hub
             </Link>
@@ -247,17 +308,8 @@ export default function ToolkitPage() {
         </div>
       </header>
 
-      {/* CHRISTMAS GARDEN HERO BANNER */}
+      {/* HERO BANNER */}
       <section className="relative overflow-hidden bg-gradient-to-br from-emerald-900 via-green-900 to-rose-900 text-white border-b-4 border-amber-400/80 py-14 md:py-16 px-4">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-amber-300/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-rose-400/15 blur-3xl"
-        />
-
         <div className="relative max-w-4xl mx-auto text-center space-y-4">
           <div className="flex items-center justify-center gap-2 text-2xl sm:text-3xl mb-1" aria-hidden="true">
             <span>🌲</span>
@@ -268,7 +320,7 @@ export default function ToolkitPage() {
           </div>
 
           <span className="inline-block bg-amber-300 text-emerald-950 text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow">
-            Christmas 2026 Bench Prep • The Miniature Maker&apos;s Rescue Handbook
+            Christmas 2026 Workbench Prep • The Miniature Maker&apos;s Rescue Handbook
           </span>
 
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-amber-100">
@@ -276,35 +328,35 @@ export default function ToolkitPage() {
           </h1>
 
           <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Prep your workbench before unwrapping holiday kits or building a Christmas village shelf—featuring the 9 essential tools, safe glues, and missing box extras from Rashy Michaels&apos;{' '}
+            Prep your workbench before unwrapping holiday kits or gifting a miniature build—featuring curated tool bundles, the 9 essential tools, and safe adhesive pairings from Rashy Michaels&apos;{' '}
             <strong className="text-amber-200">Illustrated Rescue Handbook</strong>.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <a
-              href="#starter-tools"
+              href="#gift-bundles"
               className="bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-3 px-6 rounded-xl text-sm transition-transform hover:scale-105 shadow-lg"
+            >
+              Explore Gift Bundles ↓
+            </a>
+            <a
+              href="#starter-tools"
+              className="bg-rose-600 hover:bg-rose-500 border border-amber-200/40 text-white font-bold py-3 px-6 rounded-xl text-sm transition-transform hover:scale-105 shadow-lg"
             >
               Jump to 9 Starter Tools ↓
             </a>
             <a
               href="#safe-glues"
-              className="bg-rose-600 hover:bg-rose-500 border border-amber-200/40 text-white font-bold py-3 px-6 rounded-xl text-sm transition-transform hover:scale-105 shadow-lg"
+              className="bg-emerald-950/70 hover:bg-emerald-950 border border-amber-300/40 text-amber-100 font-bold py-3 px-6 rounded-xl text-sm transition-colors"
             >
               Jump to Safe Glue Matrix ↓
             </a>
-            <Link
-              href="/blog/christmas-miniature-village-shelf-setup"
-              className="bg-emerald-950/70 hover:bg-emerald-950 border border-amber-300/40 text-amber-100 font-bold py-3 px-6 rounded-xl text-sm transition-colors"
-            >
-              Shelf Setup Guide →
-            </Link>
           </div>
         </div>
       </section>
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 relative z-10">
-        {/* MANDATORY AMAZON ASSOCIATES DISCLOSURE (ABOVE ALL LINKS) */}
+        {/* MANDATORY AMAZON ASSOCIATES DISCLOSURE */}
         <aside
           aria-label="Affiliate disclosure"
           className="bg-emerald-950/90 border-l-4 border-amber-400 border-y border-r border-y-emerald-700/70 border-r-emerald-700/70 rounded-r-2xl p-4 sm:p-5 text-xs sm:text-sm text-emerald-100/90 shadow-md"
@@ -312,11 +364,89 @@ export default function ToolkitPage() {
           <strong className="text-amber-300">Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Clicking an Amazon button below checks live availability and pricing directly on Amazon at no extra cost to you. Always verify product specifications and read adhesive safety labels before use.
         </aside>
 
-        {/* SECTION 1: THE 9 STARTER MINIATURE TOOLS (CHRISTMAS GIFT BOX CARDS) */}
+        {/* NEW SECTION: THE CHRISTMAS MINIATURE BUILDER'S GIFT KIT (BUNDLES) */}
+        <section id="gift-bundles" className="scroll-mt-20">
+          <div className="mb-8">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-300 mb-1.5">
+              🎁 Complete Holiday Workbench Bundles
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-amber-100">
+              The Perfect Gift for Someone Who Loves Miniature Building
+            </h2>
+            <p className="text-sm sm:text-base text-emerald-100/85 mt-1.5 max-w-3xl">
+              Gifting a Rolife or ROKR miniature kit this Christmas? Pair it with a complementary tool bundle so the builder has everything needed on Christmas morning.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {GIFT_BUNDLES.map((bundle) => (
+              <div
+                key={bundle.title}
+                className="relative bg-gradient-to-b from-emerald-900/95 to-emerald-950 rounded-3xl border-2 border-amber-400/70 p-6 shadow-xl flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-400 text-emerald-950">
+                      {bundle.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-xl font-bold text-amber-100 mb-1.5">
+                    {bundle.title}
+                  </h3>
+
+                  <p className="text-xs font-semibold text-rose-300 mb-4">
+                    {bundle.targetAudience}
+                  </p>
+
+                  <div className="bg-emerald-950/80 border border-amber-400/25 rounded-2xl p-4 mb-4">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+                      Included Supplies &amp; Tools:
+                    </p>
+                    <ul className="space-y-1.5 text-xs text-emerald-50">
+                      {bundle.includedItems.map((item) => (
+                        <li key={item} className="flex items-start gap-1.5">
+                          <span className="text-amber-300 shrink-0">✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p className="text-xs text-emerald-100/85 leading-relaxed mb-4">
+                    <strong className="text-amber-200">Why It Works:</strong> {bundle.whyItWorks}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-emerald-800/80">
+                  {bundle.amazonUrl ? (
+                    <a
+                      href={bundle.amazonUrl}
+                      target="_blank"
+                      rel="sponsored noopener"
+                      className="block w-full text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors shadow"
+                    >
+                      Check Bundle Supplies on Amazon 🎁 ↗
+                    </a>
+                  ) : (
+                    <a
+                      href="#starter-tools"
+                      className="block w-full text-center bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors shadow"
+                    >
+                      View Tool List Below ↓
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 1: THE 9 STARTER MINIATURE TOOLS */}
         <section id="starter-tools" className="scroll-mt-20">
           <div className="mb-8">
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-300 mb-1.5">
-              🎄 Handbook Module 1 • Holiday Bench Setup
+              🎄 Handbook Module 1 • Essential Bench Setup
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-amber-100">
               The 9 Essential Starter Tools
@@ -332,13 +462,6 @@ export default function ToolkitPage() {
                 key={tool.num}
                 className="relative bg-gradient-to-b from-emerald-900/95 to-emerald-950 rounded-3xl border-2 border-amber-400/60 p-6 shadow-xl hover:border-amber-300 transition-all flex flex-col justify-between"
               >
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-3 right-5 bg-rose-600 text-amber-100 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border border-amber-300 shadow"
-                >
-                  🎄 TOOL BOX
-                </div>
-
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-300 text-emerald-950 font-mono font-extrabold text-xs">
@@ -513,7 +636,7 @@ export default function ToolkitPage() {
           </div>
         </section>
 
-        {/* SECTION 4: CROSS-LINK TO THE RESCUE HANDBOOK & CHRISTMAS HUB */}
+        {/* SECTION 4: RESCUE HANDBOOK CROSS-LINK */}
         <section className="bg-gradient-to-r from-emerald-900 via-emerald-950 to-rose-900 text-white rounded-3xl border-4 border-amber-400/80 p-7 sm:p-10 shadow-2xl">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2.5 lg:max-w-2xl">
@@ -535,17 +658,17 @@ export default function ToolkitPage() {
                 Look Inside the Handbook →
               </Link>
               <Link
-                href="/blog/christmas-miniature-kits"
+                href="/deals"
                 className="text-center bg-rose-600 hover:bg-rose-500 border border-amber-200/40 text-white font-bold py-3 px-7 rounded-xl text-sm transition-colors"
               >
-                Christmas Miniature Kits 2026 →
+                Browse Christmas Deals Hub →
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      {/* CHRISTMAS GARDEN FOOTER */}
+      {/* FOOTER */}
       <footer className="bg-emerald-950 text-emerald-200/80 border-t border-amber-400/30 py-8 px-4 text-xs sm:text-sm relative z-10">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <p>
@@ -555,14 +678,11 @@ export default function ToolkitPage() {
             <Link href="/" className="hover:text-amber-300 transition-colors">
               ← CraftsAndKits.com
             </Link>
-            <Link href="/blog/christmas-miniature-kits" className="hover:text-amber-300 transition-colors">
-              Christmas Guide
+            <Link href="/deals" className="hover:text-amber-300 transition-colors">
+              Deals Hub
             </Link>
             <Link href="/handbook" className="hover:text-amber-300 transition-colors">
               Rescue Handbook
-            </Link>
-            <Link href="/deals" className="hover:text-amber-300 transition-colors">
-              Deals Hub
             </Link>
           </div>
         </div>
