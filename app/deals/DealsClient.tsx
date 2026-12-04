@@ -10,22 +10,22 @@ const EVENT_CONFIG = {
   badgeText: '🎄 CraftsAndKits Christmas Sales Accelerator 2026',
   heroTitle: 'Christmas Miniature Kits, Book Nooks & Gift Guide',
   heroSubtitle:
-    'Compare holiday book nooks, winter village kits, mechanical puzzles, and gift picks across Rolife, ROKR, Cutebee, MiniCity, and Amazon—plus companion tools and The Miniature Maker’s Rescue Handbook.',
+    'Compare holiday miniature houses, book nooks, 3D wooden puzzles, and festive decor across Rolife, Rowood, ROKR, CUTEBEE, and Amazon—plus companion tools and The Miniature Maker’s Rescue Handbook.',
   primaryCtaLabel: 'Compare Top Holiday Kits ↓',
   secondaryCtaLabel: 'Browse Gift Categories ↓',
-  tableHeading: 'Quick Comparison: Top Christmas & Display Picks',
+  tableHeading: 'Quick Comparison: Featured Holiday & Display Picks',
   tableSubheading:
-    'Compare build difficulty, display fit, and live store options before picking a gift box below.',
+    'Compare build focus, difficulty, and live store options before picking a gift box below.',
   gridHeading: '🎁 Shop by Gift Intention & Category',
   gridSubheading:
-    'Filter by recipient, budget tier, or build experience—or search by kit name, SKU, or brand.',
+    'Filter by holiday category, budget tier, or store—or search by kit name, SKU, or brand.',
   guideNavLabel: 'Christmas Guide',
   guideHref: '/blog/christmas-miniature-kits',
-  guideCtaTitle: 'Want our full breakdown of holiday kits & shelf planning?',
+  guideCtaTitle: 'Want our full breakdown of holiday kits & delivery timing?',
   guideCtaText:
-    'Read the Christmas Miniature Kits 2026 Guide and our shelf setup guide to match kits to your space, timeline, and budget.',
+    'Check shipping cutoffs for Christmas delivery vs. Q5/post-Christmas builds, and pair your kit with the Miniature Toolkit.',
   guideCtaButton: 'Read the Christmas Guide →',
-  verifiedLabel: 'Verified Dec 2026',
+  verifiedLabel: 'Dec 2026 Catalogue',
 };
 
 // =========================================================================
@@ -35,49 +35,67 @@ const LINKS = {
   rolifeStoreHome: 'https://www.rolifeonline.com/pages/christmas-sale',
   gumroadSale: 'https://craftsman353.gumroad.com/l/miniature-guide',
 
+  // --- NEW 10 PRIORITY CHRISTMAS PRODUCTS (USER-SUPPLIED LINKS & IMAGES) ---
+  dg176Rolife:
+    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18072376935643181293040975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-diy-miniature-house-gingerbread-house-dg176%3Fcountry%3DUS%26sku%3D18072376935643181293040975&intsrc=APIG_38465',
+  dg176Amazon: 'https://link.amazon/B02rOoCKm',
+  dg176Image:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81jg08znKvL._AC_SL1500_.jpg',
+
+  ds043Rolife:
+    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18072387844045914840100975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-diy-miniature-house-christmas-candy-stand-ds043%3Fcountry%3DUS%26sku%3D18072387844045914840100975&intsrc=APIG_38465',
+  ds043Amazon: 'https://link.amazon/B099rLgwS',
+  ds043Image:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81KjI-yYrfL._AC_SL1500_.jpg',
+
+  ams01Rolife:
+    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18066574825269347446420975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-3d-wooden-puzzle-christmas-melody-tree-ams01%3Fcountry%3DUS%26sku%3D18066574825269347446420975&intsrc=APIG_38465',
+  ams01Amazon: 'https://link.amazon/B0ecSQIgR',
+  ams01Image:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/Rolife-Christmas-2026-AMS01_720x.jpg?h=1600&q=80&w=1600',
+
+  dp006Rolife:
+    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18072097701352083367270975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-3d-wooden-puzzle-santa%27s-toy-shop-dp006%3Fcountry%3DUS%26sku%3D18072097701352083367270975&intsrc=APIG_38465',
+  dp006Amazon: 'https://link.amazon/B056WkmoI',
+  dp006Image: '',
+
+  dp005Rolife:
+    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18072097701290343211730975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-3d-wooden-puzzle-christmas-eve-party-dp005%3Fcountry%3DUS%26sku%3D18072097701290343211730975&intsrc=APIG_38465',
+  dp005Amazon: '',
+  dp005Image:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/ChristmasEvePartyDP005-6_720x.jpg?h=1200&q=80&w=1200',
+
+  tw05hRolife:
+    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18077436126740391303400975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frowood-everglow-christmas-tree-tw05h%3Fcountry%3DUS%26sku%3D18077436126740391303400975&intsrc=APIG_38465',
+  tw05hAmazon: 'https://link.amazon/B06bscWAc',
+  tw05hImage:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/ChatGPT-2026-10-10-16-47-19-2_720x.jpg?h=1254&q=80&w=1254',
+
+  amb01Amazon: 'https://link.amazon/B06m27Ma9',
+  amb01Image:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81JK+LbfQQL._AC_SL1500_.jpg',
+
+  cutebeeCgcAmazon: 'https://link.amazon/B01qHK5Ft',
+  cutebeeCgcImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81HicJU8mUL._AC_SL1500_.jpg',
+
+  cutebeeSnpAmazon: 'https://link.amazon/B00sP3VYc',
+  cutebeeSnpImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81QcwVCVN9L._AC_SL1500_.jpg',
+
+  cutebeeNdaAmazon: 'https://link.amazon/B0dvoFhUb',
+  cutebeeNdaImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81IxoDCczDL._AC_SL1500_.jpg',
+
+  // --- EXISTING CATALOGUE LINKS ---
   streetSceneRolife: 'https://rolife.pxf.io/aNgRzR',
-  nightOutStallRolife: 'https://rolife.pxf.io/DWo0M2',
-  cookiiBunnyRolife: 'https://rolife.pxf.io/5kraB2',
   carolingCathedralRolife: 'https://rolife.pxf.io/2RNbNa',
   firesideMusicRolife: 'https://rolife.pxf.io/3kQAqM',
-  kikisEmporiumRolife: 'https://rolife.pxf.io/DWNDob',
-  superCreatorRolife: 'https://rolife.pxf.io/yZMgP3',
-
   teddysToyShopRolife: 'https://rolife.pxf.io/gR0PeA',
   teddysToyShopAmazon: 'https://link.amazon/B0faoFlqC',
-
-  floralPerfumeRolife: 'https://rolife.pxf.io/1GxeM9',
-  floralPerfumeAmazon: 'https://link.amazon/B03gfjG5e',
-
   polarisPostRolife: 'https://rolife.pxf.io/VOX9MM',
   polarisPostAmazon: 'https://link.amazon/B08HIWdZh',
-
-  sakuraDensyaRolife:
-    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18055906533414975711883087&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-tgb01-sakura-densya-3d-wooden-diy-miniature-house-book-nook-%3Fcountry%3DUS%26sku%3D18055906533414975711883087&intsrc=APIG_38465',
-  sakuraDensyaAmazon: 'https://link.amazon/B0j4JHmk1',
-
-  aFrameCabinRolife:
-    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18072488701716531853530975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-diy-miniature-house-a-frame-cabin-dg181%3Fcountry%3DUS%26sku%3D18072488701716531853530975&intsrc=APIG_38465',
-  aFrameCabinAmazon: 'https://link.amazon/B0eg2nbs0',
-
-  samsStudyRolife:
-    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18053530683441478185233087&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-sams-study-dg102%3Fcountry%3DUS%26sku%3D18053530683441478185233087&intsrc=APIG_38465',
-  samsStudyAmazon: 'https://link.amazon/B0iRW9bU0',
-
-  cathysFlowerRolife:
-    'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18053530683455571046563087&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-cathys-flower-house-dg104-diy-miniature-dollhouse%3Fcountry%3DUS%26sku%3D18053530683455571046563087&intsrc=APIG_38465',
-  cathysFlowerAmazon: 'https://link.amazon/B0hjW9vt7',
-
-  simonsCoffeeAmazon: 'https://amzn.to/4rMQa5O',
-  holidayBundleAmazon: 'https://link.amazon/B01SxHrDB',
   cuckooClockAmazon: 'https://link.amazon/B0f9pWTo0',
-  dinosaurPinballAmazon: 'https://link.amazon/B0cR9y4G5',
-  minicityLibraryAmazon: 'https://link.amazon/A0iQrCA6p',
-  cutebeeOwlAmazon: 'https://amzn.to/48xUDQW',
-  cutebeeEternalAmazon: 'https://amzn.to/3Xw1tBx',
-  handsCraftFlowerAmazon: 'https://link.amazon/B088CKQVU',
-  handsCraftGardenAmazon: 'https://amzn.to/48neKTf',
-  greenleafHarrisonAmazon: 'https://link.amazon/B0cxR9lfU',
   godHandNipperAmazon: 'https://amzn.to/4ieaOsX',
 };
 
@@ -96,45 +114,43 @@ interface ComparisonRow {
 
 const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    product: 'Rolife Caroling Cathedral (TGB26)',
-    bestFor: 'Christmas shelf centerpiece',
+    product: 'Rolife Gingerbread House (DG176)',
+    bestFor: 'Holiday bakery & festive display',
+    difficulty: 'Intermediate',
+    priceLabel: 'Ref: $44.99 • Check live',
+    rolifeUrl: LINKS.dg176Rolife,
+    amazonUrl: LINKS.dg176Amazon,
+  },
+  {
+    product: 'Rolife Christmas Candy Stand (DS043)',
+    bestFor: 'Budget holiday gift & quick build',
+    difficulty: 'Beginner',
+    priceLabel: 'Ref: $29.99 • Check live',
+    rolifeUrl: LINKS.ds043Rolife,
+    amazonUrl: LINKS.ds043Amazon,
+  },
+  {
+    product: 'Rolife Christmas Melody Tree (AMS01)',
+    bestFor: 'Rotating musical holiday centerpiece',
+    difficulty: 'Intermediate',
+    priceLabel: 'Ref: $64.99 • Check live',
+    rolifeUrl: LINKS.ams01Rolife,
+    amazonUrl: LINKS.ams01Amazon,
+  },
+  {
+    product: "Rolife Santa's Toy Shop (DP006)",
+    bestFor: 'Wooden puzzle & toyshop fans',
+    difficulty: 'Intermediate',
+    priceLabel: 'From $39.99 • Check live',
+    rolifeUrl: LINKS.dp006Rolife,
+    amazonUrl: LINKS.dp006Amazon,
+  },
+  {
+    product: "CUTEBEE Nutcracker's Dreamscape",
+    bestFor: 'Premium holiday miniature theatre',
     difficulty: 'Advanced',
-    priceLabel: 'Check live price',
-    rolifeUrl: LINKS.carolingCathedralRolife,
-    reviewSlug: '/blog/rolife-caroling-cathedral-tgb26-review',
-  },
-  {
-    product: 'Rolife Polaris Post (DG187)',
-    bestFor: 'Santa village & holiday gifters',
-    difficulty: 'Intermediate',
-    priceLabel: 'Check live price',
-    rolifeUrl: LINKS.polarisPostRolife,
-    amazonUrl: LINKS.polarisPostAmazon,
-    reviewSlug: '/blog/rolife-polaris-post-dg187-review',
-  },
-  {
-    product: 'ROKR Christmas Cuckoo Clock (LCB01)',
-    bestFor: 'Mechanical & motion lovers',
-    difficulty: 'Intermediate',
-    priceLabel: 'Check live price',
-    amazonUrl: LINKS.cuckooClockAmazon,
-    reviewSlug: '/blog/rokr-christmas-cuckoo-clock-lcb01-review',
-  },
-  {
-    product: 'Rolife Sunset Isle (TGB18)',
-    bestFor: 'Year-round bookshelf display',
-    difficulty: 'Intermediate',
-    priceLabel: 'Check live price',
-    rolifeUrl: LINKS.rolifeStoreHome,
-    reviewSlug: '/blog/rolife-sunset-isle-tgb18-review',
-  },
-  {
-    product: "Rolife Teddy's Toy Shop (DG189)",
-    bestFor: 'Classic boutique & room box fans',
-    difficulty: 'Intermediate',
-    priceLabel: 'Check live price',
-    rolifeUrl: LINKS.teddysToyShopRolife,
-    amazonUrl: LINKS.teddysToyShopAmazon,
+    priceLabel: 'Ref: $64.99 • Check live',
+    amazonUrl: LINKS.cutebeeNdaAmazon,
   },
 ];
 
@@ -143,18 +159,16 @@ const COMPARISON_ROWS: ComparisonRow[] = [
 // =========================================================================
 type Category =
   | 'All'
-  | 'Best Christmas Gifts'
-  | 'Best Book Nook Gifts'
+  | 'Christmas Miniature Houses'
+  | 'Christmas Wooden Puzzles'
+  | 'Christmas Music Boxes'
+  | 'Christmas Decorations'
+  | 'Christmas Book Nooks'
   | 'Gifts Under $35'
   | 'Gifts Under $50'
-  | 'Premium Gifts'
-  | 'Gifts for Beginners'
-  | 'Gifts for Experienced Builders'
-  | 'Rolife'
-  | 'ROKR'
-  | 'Cutebee & MiniCity'
-  | 'Hands Craft & Greenleaf'
-  | 'Hobby Tools';
+  | 'Premium Christmas Gifts'
+  | 'Rolife & Rowood'
+  | 'ROKR & CUTEBEE';
 
 type StoreFilter = 'all' | 'amazon' | 'rolife' | 'tested';
 
@@ -166,24 +180,164 @@ interface DealItem {
   categories: Exclude<Category, 'All'>[];
   badge: string;
   priceNote: string;
-  shippingNote: string;
+  timingNote: string;
   blurb: string;
+  imageUrl?: string;
   reviewSlug?: string;
   rolifeUrl?: string;
   amazonUrl?: string;
 }
 
 const FEATURED_DEALS: DealItem[] = [
+  // --- PRIORITY 1–10 NEW CHRISTMAS PRODUCTS ---
+  {
+    id: 'dg176',
+    brand: 'Rolife',
+    name: 'Gingerbread House',
+    sku: 'DG176 • 250 pcs • 1:18',
+    categories: ['Christmas Miniature Houses', 'Gifts Under $50', 'Rolife & Rowood'],
+    badge: '🍪 PRIORITY #1 • HOLIDAY HOUSE',
+    priceNote: 'Ref: $44.99 • Verify live stock',
+    timingNote: 'Check shipping cutoff or save for Q5 restock',
+    blurb: 'Festive gingerbread bakery miniature house with warm LED lighting and holiday details.',
+    imageUrl: LINKS.dg176Image,
+    rolifeUrl: LINKS.dg176Rolife,
+    amazonUrl: LINKS.dg176Amazon,
+  },
+  {
+    id: 'ds043',
+    brand: 'Rolife',
+    name: 'Christmas Candy Stand',
+    sku: 'DS043 • 170 pcs • ~2h build',
+    categories: ['Christmas Miniature Houses', 'Gifts Under $35', 'Rolife & Rowood'],
+    badge: '🍬 PRIORITY #2 • UNDER $35 GIFT',
+    priceNote: 'Ref: $29.99 • Check live price',
+    timingNote: 'Great budget gift; verify delivery estimate',
+    blurb: 'Colorful winter candy stall miniature with lollipops, sweet treats, and cozy LED lights.',
+    imageUrl: LINKS.ds043Image,
+    rolifeUrl: LINKS.ds043Rolife,
+    amazonUrl: LINKS.ds043Amazon,
+  },
+  {
+    id: 'ams01',
+    brand: 'Rolife',
+    name: 'Christmas Melody Tree',
+    sku: 'AMS01 • 319 pcs • Music Box',
+    categories: ['Christmas Music Boxes', 'Christmas Decorations', 'Premium Christmas Gifts', 'Rolife & Rowood'],
+    badge: '🎶 PRIORITY #3 • MUSICAL TREE',
+    priceNote: 'Ref: $64.99 • Check live price',
+    timingNote: 'Holiday centerpiece; check delivery window',
+    blurb: 'Rotating 3D wooden Christmas tree music box with holiday melodies and festive lighting.',
+    imageUrl: LINKS.ams01Image,
+    rolifeUrl: LINKS.ams01Rolife,
+    amazonUrl: LINKS.ams01Amazon,
+  },
+  {
+    id: 'dp006',
+    brand: 'Rolife',
+    name: "Santa's Toy Shop",
+    sku: 'DP006 • 3D Wooden Puzzle',
+    categories: ['Christmas Wooden Puzzles', 'Gifts Under $50', 'Rolife & Rowood'],
+    badge: '🧸 PRIORITY #4 • WOODEN PUZZLE',
+    priceNote: 'From $39.99 • Check live price',
+    timingNote: 'Holiday & Q5 gift pick; check shipping',
+    blurb: '3D wooden toyshop puzzle expanding your holiday catalogue beyond standard room boxes.',
+    imageUrl: LINKS.dp006Image,
+    rolifeUrl: LINKS.dp006Rolife,
+    amazonUrl: LINKS.dp006Amazon,
+  },
+  {
+    id: 'dp005',
+    brand: 'Rolife',
+    name: 'Christmas Eve Party',
+    sku: 'DP005 • 3D Wooden Puzzle',
+    categories: ['Christmas Wooden Puzzles', 'Gifts Under $50', 'Rolife & Rowood'],
+    badge: '🎉 PRIORITY #5 • FESTIVE PUZZLE',
+    priceNote: 'From $39.99 • Check live price',
+    timingNote: 'Holiday & Q5 project; verify shipping',
+    blurb: 'Festive Christmas Eve celebration 3D wooden puzzle kit for seasonal builders.',
+    imageUrl: LINKS.dp005Image,
+    rolifeUrl: LINKS.dp005Rolife,
+    amazonUrl: LINKS.dp005Amazon,
+  },
+  {
+    id: 'tw05h',
+    brand: 'Rowood',
+    name: 'Everglow Christmas Tree',
+    sku: 'TW05H • 3D Wooden Decor',
+    categories: ['Christmas Decorations', 'Christmas Wooden Puzzles', 'Gifts Under $50', 'Rolife & Rowood'],
+    badge: '✨ PRIORITY #6 • GLOWING TREE',
+    priceNote: 'Ref: $44.99 • Check live price',
+    timingNote: 'Seasonal decor; check delivery window',
+    blurb: 'Illuminated wooden Christmas tree decoration that blends holiday warmth with wooden craft.',
+    imageUrl: LINKS.tw05hImage,
+    rolifeUrl: LINKS.tw05hRolife,
+    amazonUrl: LINKS.tw05hAmazon,
+  },
+  {
+    id: 'amb01',
+    brand: 'ROKR',
+    name: "Angel's Christmas Pyramid",
+    sku: 'AMB01 • Holiday Display',
+    categories: ['Premium Christmas Gifts', 'Christmas Decorations', 'Christmas Wooden Puzzles', 'ROKR & CUTEBEE'],
+    badge: '👼 PRIORITY #7 • PREMIUM PYRAMID',
+    priceNote: 'Ref: $63.99 • Check live price',
+    timingNote: 'Check Amazon delivery speed for Dec 25',
+    blurb: 'Rotating holiday pyramid centerpiece for buyers seeking a standout seasonal display.',
+    imageUrl: LINKS.amb01Image,
+    amazonUrl: LINKS.amb01Amazon,
+  },
+  {
+    id: 'cutebee-cgc',
+    brand: 'CUTEBEE',
+    name: 'Christmas Gingerbread Cottage',
+    sku: '249 pcs • LED Lighting',
+    categories: ['Christmas Miniature Houses', 'Gifts Under $50', 'ROKR & CUTEBEE'],
+    badge: '🏠 PRIORITY #8 • GINGERBREAD COTTAGE',
+    priceNote: 'Ref: $39.99 • Check live price',
+    timingNote: 'Check Amazon delivery speed for Dec 25',
+    blurb: 'Cozy 249-piece Christmas gingerbread cottage kit with LED lighting as a brand alternative.',
+    imageUrl: LINKS.cutebeeCgcImage,
+    amazonUrl: LINKS.cutebeeCgcAmazon,
+  },
+  {
+    id: 'cutebee-snp',
+    brand: 'CUTEBEE',
+    name: 'Snowy Night Post',
+    sku: '283 pcs • LED Lighting',
+    categories: ['Christmas Miniature Houses', 'Gifts Under $50', 'ROKR & CUTEBEE'],
+    badge: '❄️ PRIORITY #9 • SNOWY POST',
+    priceNote: 'Ref: $39.99 • Check live price',
+    timingNote: 'Check Amazon delivery speed for Dec 25',
+    blurb: 'Mid-priced 283-piece snowy winter post office miniature house with warm LED illumination.',
+    imageUrl: LINKS.cutebeeSnpImage,
+    amazonUrl: LINKS.cutebeeSnpAmazon,
+  },
+  {
+    id: 'cutebee-nda',
+    brand: 'CUTEBEE',
+    name: "The Nutcracker's Dreamscape Adventure",
+    sku: 'Christmas Miniature Theatre',
+    categories: ['Premium Christmas Gifts', 'ROKR & CUTEBEE'],
+    badge: '🎭 PRIORITY #10 • NUTCRACKER THEATRE',
+    priceNote: 'Ref: $64.99 • Check live price',
+    timingNote: 'Premium gift; check Amazon delivery speed',
+    blurb: 'Christmas-themed miniature theatre scene designed for collectors and holiday gift-givers.',
+    imageUrl: LINKS.cutebeeNdaImage,
+    amazonUrl: LINKS.cutebeeNdaAmazon,
+  },
+
+  // --- EXISTING CORE CATALOGUE ITEMS ---
   {
     id: 'tgb26',
     brand: 'Rolife',
     name: 'Rolife Caroling Cathedral Book Nook',
     sku: 'TGB26 • 503 pcs',
-    categories: ['Best Christmas Gifts', 'Best Book Nook Gifts', 'Gifts for Experienced Builders', 'Rolife'],
-    badge: '🎄 TOP CHRISTMAS GIFT',
-    priceNote: 'Check live price (Ref: $58.99)',
-    shippingNote: 'Rolife Official Store',
-    blurb: 'Festive Gothic cathedral book nook with stained-glass accents, holiday trees, and warm LEDs.',
+    categories: ['Christmas Book Nooks', 'Rolife & Rowood'],
+    badge: '🎄 CATHEDRAL BOOK NOOK',
+    priceNote: 'Ref: $58.99 • Check live price',
+    timingNote: 'Holiday & Q5 bookshelf display',
+    blurb: 'Festive Gothic cathedral book nook with stained-glass accents and warm LEDs.',
     reviewSlug: '/blog/rolife-caroling-cathedral-tgb26-review',
     rolifeUrl: LINKS.carolingCathedralRolife,
   },
@@ -192,11 +346,11 @@ const FEATURED_DEALS: DealItem[] = [
     brand: 'Rolife',
     name: 'Rolife Polaris Post Miniature House',
     sku: 'DG187 • 434 pcs',
-    categories: ['Best Christmas Gifts', 'Gifts Under $50', 'Rolife'],
-    badge: '🎅 SANTA VILLAGE GIFT',
-    priceNote: 'Check live price (Ref: $49.99)',
-    shippingNote: 'Rolife Direct or Amazon Prime',
-    blurb: 'North Pole post office miniature build—compare Rolife direct listing against Amazon Prime delivery.',
+    categories: ['Christmas Miniature Houses', 'Gifts Under $50', 'Rolife & Rowood'],
+    badge: '🎅 SANTA VILLAGE PICK',
+    priceNote: 'Ref: $49.99 • Check live price',
+    timingNote: 'Rolife Direct or Amazon Prime',
+    blurb: 'North Pole post office miniature build with dual store options.',
     reviewSlug: '/blog/rolife-polaris-post-dg187-review',
     rolifeUrl: LINKS.polarisPostRolife,
     amazonUrl: LINKS.polarisPostAmazon,
@@ -206,265 +360,65 @@ const FEATURED_DEALS: DealItem[] = [
     brand: 'Rolife',
     name: 'Rolife Street Scene Book Nook',
     sku: 'TGB13 • Book Nook',
-    categories: ['Best Book Nook Gifts', 'Gifts Under $50', 'Rolife'],
+    categories: ['Christmas Book Nooks', 'Gifts Under $50', 'Rolife & Rowood'],
     badge: '📚 STREET NOOK PICK',
-    priceNote: 'Check live price (Ref: $49.99)',
-    shippingNote: 'Rolife Official Store',
-    blurb: 'Miniature street-alley bookshelf insert with warm lighting suited for winter shelf scenes.',
+    priceNote: 'Ref: $49.99 • Check live price',
+    timingNote: 'Rolife Official Store',
+    blurb: 'Miniature street-alley bookshelf insert with warm lighting.',
     rolifeUrl: LINKS.streetSceneRolife,
-  },
-  {
-    id: 'tgb01',
-    brand: 'Rolife',
-    name: 'Rolife Sakura Densya Book Nook',
-    sku: 'TGB01 • Book Nook',
-    categories: ['Best Book Nook Gifts', 'Gifts Under $50', 'Rolife'],
-    badge: '🌸 ALL-SEASON NOOK',
-    priceNote: 'Check live price (Ref: $49.99)',
-    shippingNote: 'Rolife Direct or Amazon Prime',
-    blurb: 'Iconic cherry-blossom tram book nook with touch-switch LEDs for year-round display after Christmas.',
-    reviewSlug: '/blog/robotime-sakura-densya-review',
-    rolifeUrl: LINKS.sakuraDensyaRolife,
-    amazonUrl: LINKS.sakuraDensyaAmazon,
   },
   {
     id: 'ams03',
     brand: 'Rolife',
     name: 'Rolife Fireside Music Night',
     sku: 'AMS03 • Music Box',
-    categories: ['Best Christmas Gifts', 'Gifts Under $35', 'Gifts for Beginners', 'Rolife'],
-    badge: '🕯️ UNDER $35 GIFT',
-    priceNote: 'Check live price (Ref: $32.99)',
-    shippingNote: 'Rolife Official Store',
-    blurb: 'Cozy holiday fireplace diorama paired with a wind-up music box for an approachable seasonal gift.',
+    categories: ['Christmas Music Boxes', 'Gifts Under $35', 'Rolife & Rowood'],
+    badge: '🕯️ UNDER $35 MUSIC BOX',
+    priceNote: 'Ref: $32.99 • Check live price',
+    timingNote: 'Rolife Official Store',
+    blurb: 'Cozy holiday fireplace diorama paired with a wind-up music box.',
     rolifeUrl: LINKS.firesideMusicRolife,
-  },
-  {
-    id: 'dg177',
-    brand: 'Rolife',
-    name: "Rolife Cookii Bunny's Cookie Shop",
-    sku: 'DG177 • Room Box',
-    categories: ['Gifts Under $35', 'Gifts for Beginners', 'Rolife'],
-    badge: '🍪 BEGINNER ROOM BOX',
-    priceNote: 'Check live price (Ref: $33.99)',
-    shippingNote: 'Rolife Official Store',
-    blurb: 'Compact miniature cookie shop room box with warm seasonal charm and beginner-friendly assembly.',
-    rolifeUrl: LINKS.cookiiBunnyRolife,
-  },
-  {
-    id: 'mcd05',
-    brand: 'ROKR',
-    name: 'ROKR Santa on Sleigh',
-    sku: 'MCD05 • Balance Puzzle',
-    categories: ['Best Christmas Gifts', 'Gifts Under $35', 'Gifts for Beginners', 'ROKR'],
-    badge: '🎁 STOCKING & UNDER $35',
-    priceNote: 'Check live price (Ref: $21.99)',
-    shippingNote: 'Check Official / Retail Stock',
-    blurb: 'Playful balancing Santa sleigh wooden 3D puzzle—easy add-on gift or stocking stuffer.',
-    amazonUrl: '',
   },
   {
     id: 'dg189',
     brand: 'Rolife',
     name: "Rolife Teddy's Toy Shop",
-    sku: 'DG189 • 335 pcs • Type-C',
-    categories: ['Best Christmas Gifts', 'Gifts Under $50', 'Rolife'],
+    sku: 'DG189 • 335 pcs',
+    categories: ['Christmas Miniature Houses', 'Gifts Under $50', 'Rolife & Rowood'],
     badge: '🎁 TOYSHOP GIFT PICK',
-    priceNote: 'Check live price (Ref: $49.99)',
-    shippingNote: 'Rolife Direct or Amazon Prime',
-    blurb: 'European-style vintage toy shop (~6-hour build) with Type-C lighting and classic holiday feel.',
+    priceNote: 'Ref: $49.99 • Check live price',
+    timingNote: 'Rolife Direct or Amazon Prime',
+    blurb: 'European-style vintage toy shop with Type-C lighting.',
     rolifeUrl: LINKS.teddysToyShopRolife,
     amazonUrl: LINKS.teddysToyShopAmazon,
-  },
-  {
-    id: 'dg188',
-    brand: 'Rolife',
-    name: 'Rolife Floral Perfume Shop',
-    sku: 'DG188 • 347 pcs • Type-C',
-    categories: ['Gifts Under $50', 'Rolife'],
-    badge: '🌸 BOUTIQUE GIFT PICK',
-    priceNote: 'Check live price (Ref: $49.99)',
-    shippingNote: 'Rolife Direct or Amazon Prime',
-    blurb: 'Parisian fragrance boutique (~6-hour build) with glowing shelves and warm display lighting.',
-    rolifeUrl: LINKS.floralPerfumeRolife,
-    amazonUrl: LINKS.floralPerfumeAmazon,
-  },
-  {
-    id: 'dg181',
-    brand: 'Rolife',
-    name: 'Rolife A-Frame Cabin',
-    sku: 'DG181 • Snap-Fit Build',
-    categories: ['Gifts Under $50', 'Gifts for Beginners', 'Rolife'],
-    badge: '🌲 BEGINNER CABIN',
-    priceNote: 'Check live price',
-    shippingNote: 'Rolife Direct or Amazon Prime',
-    blurb: 'Cozy woodland A-frame cabin with clean snap-fit construction for first-time miniature builders.',
-    rolifeUrl: LINKS.aFrameCabinRolife,
-    amazonUrl: LINKS.aFrameCabinAmazon,
   },
   {
     id: 'lcb01',
     brand: 'ROKR',
     name: 'ROKR Christmas Cuckoo Clock',
     sku: 'LCB01 • 293 pcs',
-    categories: ['Best Christmas Gifts', 'Premium Gifts', 'Gifts for Experienced Builders', 'ROKR'],
-    badge: '🔔 PREMIUM HOLIDAY BUILD',
-    priceNote: 'Check live price (Ref: $67.99)',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Working quartz clock with hourly cuckoo call, gliding Santa sleigh, holiday melody, and warm LEDs.',
+    categories: ['Premium Christmas Gifts', 'Christmas Wooden Puzzles', 'ROKR & CUTEBEE'],
+    badge: '🔔 MECHANICAL HOLIDAY CLOCK',
+    priceNote: 'Ref: $67.99 • Check live price',
+    timingNote: 'Check Amazon delivery window',
+    blurb: 'Working quartz clock with hourly cuckoo call, gliding Santa sleigh, and warm LEDs.',
     reviewSlug: '/blog/rokr-christmas-cuckoo-clock-lcb01-review',
     amazonUrl: LINKS.cuckooClockAmazon,
-  },
-  {
-    id: 'amb01',
-    brand: 'ROKR',
-    name: "ROKR Angel's Christmas Pyramid",
-    sku: 'AMB01 • 3D Puzzle',
-    categories: ['Best Christmas Gifts', 'Premium Gifts', 'Gifts for Experienced Builders', 'ROKR'],
-    badge: '👼 STATEMENT PIECE',
-    priceNote: 'Check live price (Ref: $63.99)',
-    shippingNote: 'Check Official / Retail Stock',
-    blurb: 'Rotating holiday pyramid centerpiece for builders who enjoy mechanical and seasonal focal pieces.',
-    amazonUrl: '',
-  },
-  {
-    id: 'mgp01',
-    brand: 'ROKR',
-    name: 'ROKR Dinosaur Lab Pinball',
-    sku: 'MGP01 • Mechanical',
-    categories: ['Premium Gifts', 'Gifts for Experienced Builders', 'ROKR'],
-    badge: '⚙️ MECHANICAL SHOWPIECE',
-    priceNote: 'Check live price',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Playable tabletop wooden pinball machine with mechanical action and lights for experienced builders.',
-    amazonUrl: LINKS.dinosaurPinballAmazon,
-  },
-  {
-    id: 'tgc07',
-    brand: 'Rolife',
-    name: 'Rolife Christmas Indoor Scene Book Nook',
-    sku: 'TGC07 • 206 pcs',
-    categories: ['Best Christmas Gifts', 'Best Book Nook Gifts', 'Gifts Under $50', 'Gifts for Beginners', 'Rolife'],
-    badge: '🎄 COZY HOLIDAY NOOK',
-    priceNote: 'Check live price (Ref: $39.99)',
-    shippingNote: 'Rolife Official Store',
-    blurb: 'Holiday living-room book nook (~3-hour build) with touch-activated LEDs and a snowy window view.',
-    rolifeUrl: LINKS.rolifeStoreHome,
-  },
-  {
-    id: 'tgc06',
-    brand: 'Rolife',
-    name: 'Rolife Christmas Street Book Nook',
-    sku: 'TGC06 • Book Nook',
-    categories: ['Best Christmas Gifts', 'Best Book Nook Gifts', 'Rolife'],
-    badge: '❄️ WINTER STREET NOOK',
-    priceNote: 'Check live price',
-    shippingNote: 'Rolife Official Store',
-    blurb: 'Festive street-scene bookshelf insert with holiday shops and warm seasonal lighting.',
-    rolifeUrl: LINKS.rolifeStoreHome,
-  },
-  {
-    id: 'minicity-lib',
-    brand: 'MiniCity',
-    name: 'MiniCity Beyond Library Book Nook',
-    sku: 'Book Nook + Dust Cover',
-    categories: ['Best Book Nook Gifts', 'Cutebee & MiniCity'],
-    badge: '📚 LIBRARY NOOK PICK',
-    priceNote: 'Check live price',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Detailed library book nook insert with dust cover and warm LED lighting.',
-    reviewSlug: '/blog/minicity-library-book-nook-review',
-    amazonUrl: LINKS.minicityLibraryAmazon,
-  },
-  {
-    id: 'cutebee-owl',
-    brand: 'Cutebee',
-    name: 'Cutebee Owl Bookstore Book Nook',
-    sku: 'SD02 • Book Nook',
-    categories: ['Best Book Nook Gifts', 'Gifts for Beginners', 'Cutebee & MiniCity'],
-    badge: '🦉 BOOKSTORE NOOK',
-    priceNote: 'Check live price',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Vintage bookstore bookshelf insert well-suited for relaxed holiday crafting.',
-    amazonUrl: LINKS.cutebeeOwlAmazon,
-  },
-  {
-    id: 'cutebee-eternal',
-    brand: 'Cutebee',
-    name: 'Cutebee Eternal Bookstore',
-    sku: 'Book Nook Kit',
-    categories: ['Best Book Nook Gifts', 'Cutebee & MiniCity'],
-    badge: '📖 CLASSIC BOOKSHOP',
-    priceNote: 'Check live price',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Multi-tier wooden bookshop insert with warm lighting for bookshelf displays.',
-    amazonUrl: LINKS.cutebeeEternalAmazon,
-  },
-  {
-    id: 'hc-flower',
-    brand: 'Hands Craft',
-    name: 'Hands Craft Flower Shop Book Nook',
-    sku: 'Book Nook',
-    categories: ['Best Book Nook Gifts', 'Gifts for Beginners', 'Hands Craft & Greenleaf'],
-    badge: '🌷 BEGINNER FLORAL NOOK',
-    priceNote: 'Check live price',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Bright floral storefront bookshelf insert with approachable assembly for beginners.',
-    amazonUrl: LINKS.handsCraftFlowerAmazon,
-  },
-  {
-    id: 'hc-garden',
-    brand: 'Hands Craft',
-    name: 'Hands Craft Secret Garden',
-    sku: 'Miniature Kit',
-    categories: ['Hands Craft & Greenleaf'],
-    badge: '🌿 GARDEN MINIATURE',
-    priceNote: 'Check live price',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Botanical garden miniature scene with foliage, trellises, and seating.',
-    amazonUrl: LINKS.handsCraftGardenAmazon,
-  },
-  {
-    id: 'greenleaf-harrison',
-    brand: 'Greenleaf',
-    name: 'Greenleaf Harrison Dollhouse Kit',
-    sku: '1:12 Scale Shell',
-    categories: ['Premium Gifts', 'Gifts for Experienced Builders', 'Hands Craft & Greenleaf'],
-    badge: '🏡 1:12 COLLECTOR PROJECT',
-    priceNote: 'Check live price',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Full Tudor-style 1:12 wooden dollhouse shell for custom painting, wallpaper, and decorating.',
-    amazonUrl: LINKS.greenleafHarrisonAmazon,
-  },
-  {
-    id: 'godhand-spn120',
-    brand: 'GodHand',
-    name: 'GodHand SPN-120 Ultimate Nipper',
-    sku: 'Flush Cutter Tool',
-    categories: ['Gifts Under $35', 'Gifts for Experienced Builders', 'Hobby Tools'],
-    badge: '✂️ HOBBYIST TOOL PICK',
-    priceNote: 'Check live price',
-    shippingNote: 'Amazon Prime',
-    blurb: 'Single-blade precision nippers for clean part removal without stressing delicate tabs.',
-    reviewSlug: '/blog/godhand-vs-dspiae-the-real-nipper-comparison',
-    amazonUrl: LINKS.godHandNipperAmazon,
   },
 ];
 
 const CATEGORIES: Category[] = [
   'All',
-  'Best Christmas Gifts',
-  'Best Book Nook Gifts',
+  'Christmas Miniature Houses',
+  'Christmas Wooden Puzzles',
+  'Christmas Music Boxes',
+  'Christmas Decorations',
+  'Christmas Book Nooks',
   'Gifts Under $35',
   'Gifts Under $50',
-  'Premium Gifts',
-  'Gifts for Beginners',
-  'Gifts for Experienced Builders',
-  'Rolife',
-  'ROKR',
-  'Cutebee & MiniCity',
-  'Hands Craft & Greenleaf',
-  'Hobby Tools',
+  'Premium Christmas Gifts',
+  'Rolife & Rowood',
+  'ROKR & CUTEBEE',
 ];
 
 export default function DealsClient() {
@@ -587,7 +541,7 @@ export default function DealsClient() {
           </div>
 
           <p className="text-xs text-emerald-200/85 mt-6 max-w-3xl mx-auto">
-            As an Amazon Associate I earn from qualifying purchases. CraftsAndKits also participates in affiliate programmes including Rolife; prices and availability change frequently—always verify final pricing and delivery estimates on the retailer page.
+            As an Amazon Associate I earn from qualifying purchases. CraftsAndKits also participates in affiliate programmes including Rolife; prices, stock, and delivery windows change frequently—always verify live details at checkout.
           </p>
         </div>
       </section>
@@ -703,7 +657,7 @@ export default function DealsClient() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search kits, SKUs, or gift ideas (e.g., Cathedral, Cuckoo, Under $35, Beginner)..."
+                  placeholder="Search kits, SKUs, or categories (e.g., Gingerbread, Candy Stand, Melody Tree, Toy Shop)..."
                   className="w-full bg-emerald-900/90 text-amber-50 placeholder-emerald-200/60 border border-amber-400/40 focus:border-amber-300 focus:outline-none rounded-xl py-2.5 pl-10 pr-10 text-sm"
                 />
                 {searchQuery && (
@@ -835,11 +789,29 @@ export default function DealsClient() {
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                    {/* PRODUCT PHOTOGRAPH */}
+                    <div className="mb-4 h-48 w-full rounded-2xl overflow-hidden bg-emerald-950/90 border border-amber-400/30 flex items-center justify-center">
+                      {deal.imageUrl ? (
+                        <img
+                          src={deal.imageUrl}
+                          alt={`${deal.name} (${deal.brand})`}
+                          loading="lazy"
+                          className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="text-center px-4 text-xs text-emerald-200/75">
+                          <div className="text-2xl mb-1" aria-hidden="true">🎄</div>
+                          <div className="font-bold text-amber-200">{deal.name}</div>
+                          <div>Photo pending • Click store link to view</div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-400 text-emerald-950">
                         {deal.badge}
                       </span>
-                      <span className="text-xs font-bold text-emerald-300">
+                      <span className="text-xs font-bold text-emerald-300 text-right">
                         {deal.sku}
                       </span>
                     </div>
@@ -857,7 +829,7 @@ export default function DealsClient() {
                         {deal.priceNote}
                       </div>
                       <div className="text-[11px] text-emerald-200/80">
-                        {deal.shippingNote} • {EVENT_CONFIG.verifiedLabel}
+                        {deal.timingNote} • {EVENT_CONFIG.verifiedLabel}
                       </div>
                     </div>
 
@@ -903,28 +875,36 @@ export default function DealsClient() {
           )}
         </section>
 
-        {/* SECTION 3: CHRISTMAS GUIDE BANNER */}
+        {/* SECTION 3: TOOLKIT CROSS-SELL & CHRISTMAS GUIDE BANNER */}
         <section
           aria-labelledby="guide-cta-heading"
           className="rounded-3xl bg-gradient-to-r from-rose-900 via-emerald-950 to-emerald-900 text-white p-7 sm:p-10 shadow-2xl border-4 border-amber-400/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
         >
           <div className="max-w-2xl">
             <span className="inline-block text-xs font-black uppercase tracking-wider bg-amber-300 text-emerald-950 px-3 py-1 rounded-full mb-3">
-              🎅 CHRISTMAS BUYING GUIDE
+              🛠️ PAIR YOUR KIT WITH ESSENTIAL TOOLS
             </span>
             <h2 id="guide-cta-heading" className="text-2xl sm:text-3xl font-black text-amber-100">
-              {EVENT_CONFIG.guideCtaTitle}
+              Building your first miniature house? Get the essential tools you need.
             </h2>
             <p className="text-emerald-100 text-sm sm:text-base mt-2 leading-relaxed">
               {EVENT_CONFIG.guideCtaText}
             </p>
           </div>
-          <Link
-            href={EVENT_CONFIG.guideHref}
-            className="shrink-0 bg-amber-300 hover:bg-amber-200 text-emerald-950 font-black py-4 px-7 rounded-2xl shadow-lg transition-transform hover:scale-105 text-sm"
-          >
-            {EVENT_CONFIG.guideCtaButton}
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Link
+              href="/toolkit"
+              className="text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-black py-4 px-6 rounded-2xl shadow-lg transition-transform hover:scale-105 text-sm"
+            >
+              Explore the Miniature Toolkit →
+            </Link>
+            <Link
+              href={EVENT_CONFIG.guideHref}
+              className="text-center bg-emerald-900 hover:bg-emerald-800 border border-amber-300/40 text-amber-100 font-bold py-4 px-5 rounded-2xl text-sm transition-colors"
+            >
+              {EVENT_CONFIG.guideCtaButton}
+            </Link>
+          </div>
         </section>
 
         {/* SECTION 4: RESCUE HANDBOOK COMPANION */}
@@ -935,7 +915,7 @@ export default function DealsClient() {
         >
           <div className="max-w-2xl">
             <span className="inline-block text-xs font-black uppercase tracking-wider bg-rose-600 text-white px-3 py-1 rounded-full mb-3">
-              🛠️ KIT BUILD COMPANION
+              📖 KIT BUILD COMPANION
             </span>
             <h2 id="handbook-heading" className="text-2xl sm:text-3xl font-black text-amber-100">
               The Miniature Maker&apos;s Rescue Handbook (Illustrated Edition v2)
