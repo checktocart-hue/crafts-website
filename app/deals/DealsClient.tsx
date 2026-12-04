@@ -35,7 +35,7 @@ const LINKS = {
   rolifeStoreHome: 'https://www.rolifeonline.com/pages/christmas-sale',
   gumroadSale: 'https://craftsman353.gumroad.com/l/miniature-guide',
 
-  // --- NEW 10 PRIORITY CHRISTMAS PRODUCTS (USER-SUPPLIED LINKS & IMAGES) ---
+  // --- NEW 10 PRIORITY CHRISTMAS PRODUCTS (LINKS & IMAGES) ---
   dg176Rolife:
     'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18072376935643181293040975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-diy-miniature-house-gingerbread-house-dg176%3Fcountry%3DUS%26sku%3D18072376935643181293040975&intsrc=APIG_38465',
   dg176Amazon: 'https://link.amazon/B02rOoCKm',
@@ -57,11 +57,12 @@ const LINKS = {
   dp006Rolife:
     'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18072097701352083367270975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-3d-wooden-puzzle-santa%27s-toy-shop-dp006%3Fcountry%3DUS%26sku%3D18072097701352083367270975&intsrc=APIG_38465',
   dp006Amazon: 'https://link.amazon/B056WkmoI',
-  dp006Image: '',
+  dp006Image:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/Santa-sToyShopdp006-6_720x.jpg?h=1200&q=80&w=1200',
 
   dp005Rolife:
     'https://rolife.pxf.io/c/8194936/4112999/56826?prodsku=18072097701290343211730975&u=https%3A%2F%2Fwww.rolifeonline.com%2Fproducts%2Frolife-3d-wooden-puzzle-christmas-eve-party-dp005%3Fcountry%3DUS%26sku%3D18072097701290343211730975&intsrc=APIG_38465',
-  dp005Amazon: '',
+  dp005Amazon: 'https://link.amazon/B01eGcG3L',
   dp005Image:
     'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/ChristmasEvePartyDP005-6_720x.jpg?h=1200&q=80&w=1200',
 
@@ -87,15 +88,33 @@ const LINKS = {
   cutebeeNdaImage:
     'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81IxoDCczDL._AC_SL1500_.jpg',
 
-  // --- EXISTING CATALOGUE LINKS ---
+  // --- EXISTING CATALOGUE LINKS & IMAGES ---
   streetSceneRolife: 'https://rolife.pxf.io/aNgRzR',
+  streetSceneImage:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/tgb13-4_720x.jpg?h=1200&q=80&w=1200',
+
   carolingCathedralRolife: 'https://rolife.pxf.io/2RNbNa',
+  carolingCathedralImage:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/Rolife-Christmas-2026-TGB26_720x.jpg?h=1600&q=80&w=1600',
+
   firesideMusicRolife: 'https://rolife.pxf.io/3kQAqM',
+  firesideMusicImage:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/Rolife-Christmas-2026-AMS03_720x.jpg?h=1600&q=80&w=1600',
+
   teddysToyShopRolife: 'https://rolife.pxf.io/gR0PeA',
   teddysToyShopAmazon: 'https://link.amazon/B0faoFlqC',
+  teddysToyShopImage:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/Rolife-DIY-Miniature-House-Teddy-s-Toy-Shop-DG189_720x.webp?h=800&q=80&w=800',
+
   polarisPostRolife: 'https://rolife.pxf.io/VOX9MM',
   polarisPostAmazon: 'https://link.amazon/B08HIWdZh',
+  polarisPostImage:
+    'https://www.rolifeonline.com/cdn-resource-files-s/img3/2359c5f4bb0569a6/image/store/1649394707320/Rolife-DIY-Miniature-House-Polaris%C2%A0Post-DG187_720x.png?h=1200&q=80&w=1200',
+
   cuckooClockAmazon: 'https://link.amazon/B0f9pWTo0',
+  cuckooClockImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81fn1yDHpyL._AC_SL1500_.jpg',
+
   godHandNipperAmazon: 'https://amzn.to/4ieaOsX',
 };
 
@@ -338,6 +357,7 @@ const FEATURED_DEALS: DealItem[] = [
     priceNote: 'Ref: $58.99 • Check live price',
     timingNote: 'Holiday & Q5 bookshelf display',
     blurb: 'Festive Gothic cathedral book nook with stained-glass accents and warm LEDs.',
+    imageUrl: LINKS.carolingCathedralImage,
     reviewSlug: '/blog/rolife-caroling-cathedral-tgb26-review',
     rolifeUrl: LINKS.carolingCathedralRolife,
   },
@@ -351,6 +371,7 @@ const FEATURED_DEALS: DealItem[] = [
     priceNote: 'Ref: $49.99 • Check live price',
     timingNote: 'Rolife Direct or Amazon Prime',
     blurb: 'North Pole post office miniature build with dual store options.',
+    imageUrl: LINKS.polarisPostImage,
     reviewSlug: '/blog/rolife-polaris-post-dg187-review',
     rolifeUrl: LINKS.polarisPostRolife,
     amazonUrl: LINKS.polarisPostAmazon,
@@ -365,6 +386,7 @@ const FEATURED_DEALS: DealItem[] = [
     priceNote: 'Ref: $49.99 • Check live price',
     timingNote: 'Rolife Official Store',
     blurb: 'Miniature street-alley bookshelf insert with warm lighting.',
+    imageUrl: LINKS.streetSceneImage,
     rolifeUrl: LINKS.streetSceneRolife,
   },
   {
@@ -377,6 +399,7 @@ const FEATURED_DEALS: DealItem[] = [
     priceNote: 'Ref: $32.99 • Check live price',
     timingNote: 'Rolife Official Store',
     blurb: 'Cozy holiday fireplace diorama paired with a wind-up music box.',
+    imageUrl: LINKS.firesideMusicImage,
     rolifeUrl: LINKS.firesideMusicRolife,
   },
   {
@@ -389,6 +412,7 @@ const FEATURED_DEALS: DealItem[] = [
     priceNote: 'Ref: $49.99 • Check live price',
     timingNote: 'Rolife Direct or Amazon Prime',
     blurb: 'European-style vintage toy shop with Type-C lighting.',
+    imageUrl: LINKS.teddysToyShopImage,
     rolifeUrl: LINKS.teddysToyShopRolife,
     amazonUrl: LINKS.teddysToyShopAmazon,
   },
@@ -402,6 +426,7 @@ const FEATURED_DEALS: DealItem[] = [
     priceNote: 'Ref: $67.99 • Check live price',
     timingNote: 'Check Amazon delivery window',
     blurb: 'Working quartz clock with hourly cuckoo call, gliding Santa sleigh, and warm LEDs.',
+    imageUrl: LINKS.cuckooClockImage,
     reviewSlug: '/blog/rokr-christmas-cuckoo-clock-lcb01-review',
     amazonUrl: LINKS.cuckooClockAmazon,
   },
