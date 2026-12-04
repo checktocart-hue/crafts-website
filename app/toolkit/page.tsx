@@ -2,20 +2,45 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 // =========================================================================
-// 1. AMAZON SITESTRIPE LINKS (PASTE YOUR amzn.to LINKS HERE)
-// Leave any link as '' to keep its Amazon button hidden until you add it.
+// 1. AMAZON AFFILIATE & IMAGE LINKS (9 STARTER MINIATURE TOOLS)
 // =========================================================================
 const TOOLKIT_LINKS = {
   // --- 9 STARTER MINIATURE TOOLS ---
-  cuttingMat: '',
-  tweezersSet: '',
-  craftKnife11: '',
-  flushNippers: 'https://amzn.to/4ieaOsX', // Live: GodHand SPN-120 Ultimate Nipper
-  sandingSticks: '',
-  steelRuler: '',
-  toothpicks: '',
-  partsTray: '',
-  taskLamp: '',
+  cuttingMat: 'https://link.amazon/B03ZoVlWQ',
+  cuttingMatImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81tXHyS61ZL._AC_SL1500_.jpg',
+
+  tweezersSet: 'https://link.amazon/B09xDoavz',
+  tweezersSetImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51mm8AGhv3L._AC_SL1500_.jpg',
+
+  craftKnife11: 'https://link.amazon/B05PmYGsn',
+  craftKnife11Image:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71gnHbRa6QL._AC_SL1500_.jpg',
+
+  flushNippers: 'https://link.amazon/B0cCZF0rZ',
+  flushNippersImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71MVBXqJjIL._AC_SL1500_.jpg',
+
+  sandingSticks: 'https://link.amazon/B01wstxXD',
+  sandingSticksImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61d9OVL4yTL._SL1000_.jpg',
+
+  steelRuler: 'https://link.amazon/B0hdU09DC',
+  steelRulerImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/911N935s6pL._AC_SL1500_.jpg',
+
+  toothpicks: 'https://link.amazon/B05AmCwGJ',
+  toothpicksImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81wfbotOW-L._AC_SL1500_.jpg',
+
+  partsTray: 'https://link.amazon/B04aJBQbp',
+  partsTrayImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81xXhrw17VL._AC_SL1500_.jpg',
+
+  taskLamp: 'https://link.amazon/B07ixNH5s',
+  taskLampImage:
+    'https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61KGbmVZEgL._AC_SL1500_.jpg',
 
   // --- BUNDLE AFFILIATE / COMBINED SEARCH LINKS ---
   starterBundleLink: '',
@@ -58,6 +83,7 @@ interface ToolItem {
   fixRef: string;
   role: string;
   buyingTip: string;
+  imageUrl?: string;
   amazonUrl?: string;
   reviewSlug?: string;
 }
@@ -69,6 +95,7 @@ const STARTER_TOOLS: ToolItem[] = [
     fixRef: 'Module 1 • Fix 04 & 08',
     role: 'Protects your table or desk, preserves sharp #11 knife tips, and provides a built-in 90° grid for squaring miniature walls.',
     buyingTip: 'A compact A4 or 9×12 inch dark matte mat gives strong contrast against light birch wood and white paper.',
+    imageUrl: TOOLKIT_LINKS.cuttingMatImage,
     amazonUrl: TOOLKIT_LINKS.cuttingMat,
   },
   {
@@ -77,6 +104,7 @@ const STARTER_TOOLS: ToolItem[] = [
     fixRef: 'Module 1 • Fixes 01 & 22',
     role: 'Straight tips place tiny books, bottles, and ornaments; curved tips hold corner gussets and seat micro-JST LED plugs.',
     buyingTip: 'Look for non-magnetic stainless steel with smooth, flush-closing tips rather than serrated jaws that dent soft wood.',
+    imageUrl: TOOLKIT_LINKS.tweezersSetImage,
     amazonUrl: TOOLKIT_LINKS.tweezersSet,
   },
   {
@@ -85,14 +113,16 @@ const STARTER_TOOLS: ToolItem[] = [
     fixRef: 'Fix 04, 10 & 23',
     role: 'Scores laser-cut holding bridges straight down on your mat, shaves dried PVA ridges, and gently scores 30 AWG wire sleeves.',
     buyingTip: 'Pick a metal handle with a safety cap and keep extra #11 blades on hand—a fresh blade prevents wood splintering.',
+    imageUrl: TOOLKIT_LINKS.craftKnife11Image,
     amazonUrl: TOOLKIT_LINKS.craftKnife11,
   },
   {
     num: '04',
-    name: 'Flush-Cut Hobby Nippers',
+    name: 'Flush-Cut Nippers',
     fixRef: 'Module 1 • Clean Part Prep',
     role: 'Snips wooden sprue nibs and plastic runners cleanly on the flat back side without twisting delicate pieces.',
-    buyingTip: 'A single-blade flush cutter (like the GodHand SPN-120) leaves dramatically cleaner cuts on tiny trim than standard wire cutters.',
+    buyingTip: 'Clean flush cuts on tiny trim leave far less cleanup work than standard wire cutters.',
+    imageUrl: TOOLKIT_LINKS.flushNippersImage,
     amazonUrl: TOOLKIT_LINKS.flushNippers,
     reviewSlug: '/blog/godhand-vs-dspiae-the-real-nipper-comparison',
   },
@@ -102,14 +132,16 @@ const STARTER_TOOLS: ToolItem[] = [
     fixRef: 'Fixes 05–06 & 16',
     role: 'Removes charred laser nibs flat and trims tight graphite-marked wooden tabs without rounding square corners.',
     buyingTip: 'Rigid slim sticks beat loose sandpaper sheets because they keep narrow 90° wall edges completely flat.',
+    imageUrl: TOOLKIT_LINKS.sandingSticksImage,
     amazonUrl: TOOLKIT_LINKS.sandingSticks,
   },
   {
     num: '06',
-    name: 'Brushed Steel Millimeter Ruler',
+    name: 'Brushed Steel Ruler',
     fixRef: 'Fixes 19–20',
     role: 'Verifies true kit doorway scale (1:12, 1:24, 1:48) and serves as a cut-proof straightedge for scratch-built shelves.',
-    buyingTip: 'Choose a short 15 cm (6-inch) stainless ruler with etched millimeter markings starting flush at the zero edge.',
+    buyingTip: 'Choose a stainless ruler with clear millimeter markings starting flush at the zero edge.',
+    imageUrl: TOOLKIT_LINKS.steelRulerImage,
     amazonUrl: TOOLKIT_LINKS.steelRuler,
   },
   {
@@ -117,7 +149,8 @@ const STARTER_TOOLS: ToolItem[] = [
     name: 'Wooden Toothpicks & Scrap Cardstock',
     fixRef: 'Fix 11 • Clean Glue Method',
     role: 'Turns any glue bottle into a pinpoint micro-applicator so you transfer 0.5 mm beads instead of flooding seams.',
-    buyingTip: 'Plain pointed round birch toothpicks work best—refresh your cardstock glue dot every 10–15 minutes.',
+    buyingTip: 'Plain pointed wooden toothpicks work best—refresh your cardstock glue dot every 10–15 minutes.',
+    imageUrl: TOOLKIT_LINKS.toothpicksImage,
     amazonUrl: TOOLKIT_LINKS.toothpicks,
   },
   {
@@ -126,6 +159,7 @@ const STARTER_TOOLS: ToolItem[] = [
     fixRef: 'Fix 01 • Lost-Piece System',
     role: 'Sorts punched wood pieces, beads, hinges, and paper cutouts by manual stage so nothing rolls off the bench.',
     buyingTip: 'A shallow organizer with a snap lid lets you pause mid-project safely over the holidays without drafts scattering parts.',
+    imageUrl: TOOLKIT_LINKS.partsTrayImage,
     amazonUrl: TOOLKIT_LINKS.partsTray,
   },
   {
@@ -133,7 +167,8 @@ const STARTER_TOOLS: ToolItem[] = [
     name: 'Warm Directional Task Lamp',
     fixRef: 'Module 1 • Safe Work Zone',
     role: 'Eliminates hand shadows over the mat so you can read tiny printed part numbers, grain direction, and polarity marks.',
-    buyingTip: 'An adjustable-arm warm LED desk lamp (or clip-on magnifier lamp) reduces eye strain during multi-hour builds.',
+    buyingTip: 'An adjustable-arm warm LED desk lamp reduces eye strain during multi-hour builds.',
+    imageUrl: TOOLKIT_LINKS.taskLampImage,
     amazonUrl: TOOLKIT_LINKS.taskLamp,
   },
 ];
@@ -150,31 +185,30 @@ interface GiftBundle {
 const GIFT_BUNDLES: GiftBundle[] = [
   {
     title: 'The Beginner Starter Bundle',
-    targetAudience: 'For someone unwrapping their first Rolife, ROKR, or Cutebee miniature kit',
+    targetAudience: 'For someone unwrapping their first Rolife, ROKR, or CUTEBEE miniature kit',
     badge: '🎁 STARTER GIFT PICK',
     includedItems: [
-      'Self-Healing Cutting Mat (A4/9×12")',
-      'Precision #11 Craft Knife + Spare Blades',
-      'Non-Magnetic Fine Tweezers (Straight & Curved)',
-      'Tacky Craft Glue (Thick PVA)',
+      'Self-Healing Cutting Mat',
+      'Precision #11 Craft Knife (with Spare Blades)',
+      'Straight & Curved Fine-Point Tweezers',
+      'Wooden Toothpicks & Scrap Cardstock',
     ],
     whyItWorks:
-      'Solves 80% of common first-build frustration by replacing kitchen scissors and household tape with true precision tools.',
+      'Solves 80% of common first-build frustration by replacing household scissors and tape with true precision tools.',
     amazonUrl: TOOLKIT_LINKS.starterBundleLink,
   },
   {
     title: 'The Essential Builder Bundle',
-    targetAudience: 'For hobbyists who already build kits and want cleaner, professional results',
+    targetAudience: 'For hobbyists who already build kits and want cleaner, faster assembly',
     badge: '⭐ MOST POPULAR BUNDLE',
     includedItems: [
       'Everything in the Starter Bundle',
-      'Flush-Cut Hobby Nippers (Single-Blade)',
+      'Flush-Cut Nippers',
       'Fine Sanding Sticks (240–400 Grit)',
-      'Clear Flexible Craft Adhesive (B-7000 / Beacon 3-in-1)',
       'Clear Lidded Compartment Parts Tray',
     ],
     whyItWorks:
-      'Eliminates splintered sprue nibs, prevents clouded window acetate, and stops micro-beads from rolling off the table.',
+      'Eliminates splintered sprue nibs, rough laser-cut edges, and lost micro-parts mid-build.',
     amazonUrl: TOOLKIT_LINKS.essentialBundleLink,
   },
   {
@@ -183,13 +217,12 @@ const GIFT_BUNDLES: GiftBundle[] = [
     badge: '👑 ULTIMATE WORKBENCH',
     includedItems: [
       'Everything in the Essential Bundle',
-      'Warm LED Magnifier Task Lamp',
-      'Brushed Steel Millimeter Ruler (15 cm)',
-      'Soft Dusting Brush & Microfiber Cloth',
-      'Acrylic Dust Display Case',
+      'Warm Directional Task Lamp',
+      'Brushed Steel Ruler',
+      'Safe Glues & Display Extras (when added)',
     ],
     whyItWorks:
-      'The complete master setup for complex 500+ piece builds, LED wiring checks, and long-term dust protection.',
+      'Creates a complete, well-lit station for complex builds, scale checks, and long-term display.',
     amazonUrl: TOOLKIT_LINKS.proBundleLink,
   },
 ];
@@ -250,7 +283,7 @@ const BOX_EXTRAS = [
   },
   {
     name: 'Standard 5V USB-C Cable',
-    note: 'Newer Type-C miniature houses (like Rolife DG188/DG189) often require a standard 5V USB-A-to-USB-C cable and wall adapter.',
+    note: 'Newer Type-C miniature houses often require a standard 5V USB-A-to-USB-C cable and wall adapter.',
     amazonUrl: TOOLKIT_LINKS.usbCCable,
   },
   {
@@ -364,7 +397,7 @@ export default function ToolkitPage() {
           <strong className="text-amber-300">Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Clicking an Amazon button below checks live availability and pricing directly on Amazon at no extra cost to you. Always verify product specifications and read adhesive safety labels before use.
         </aside>
 
-        {/* NEW SECTION: THE CHRISTMAS MINIATURE BUILDER'S GIFT KIT (BUNDLES) */}
+        {/* THE CHRISTMAS MINIATURE BUILDER'S GIFT KIT (BUNDLES) */}
         <section id="gift-bundles" className="scroll-mt-20">
           <div className="mb-8">
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-300 mb-1.5">
@@ -374,7 +407,7 @@ export default function ToolkitPage() {
               The Perfect Gift for Someone Who Loves Miniature Building
             </h2>
             <p className="text-sm sm:text-base text-emerald-100/85 mt-1.5 max-w-3xl">
-              Gifting a Rolife or ROKR miniature kit this Christmas? Pair it with a complementary tool bundle so the builder has everything needed on Christmas morning.
+              Gifting a miniature kit this Christmas? Pair it with a complementary tool bundle so the builder has key bench essentials ready on Christmas morning.
             </p>
           </div>
 
@@ -433,7 +466,7 @@ export default function ToolkitPage() {
                       href="#starter-tools"
                       className="block w-full text-center bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors shadow"
                     >
-                      View Tool List Below ↓
+                      Shop Individual Tools Below ↓
                     </a>
                   )}
                 </div>
@@ -460,9 +493,26 @@ export default function ToolkitPage() {
             {STARTER_TOOLS.map((tool) => (
               <div
                 key={tool.num}
-                className="relative bg-gradient-to-b from-emerald-900/95 to-emerald-950 rounded-3xl border-2 border-amber-400/60 p-6 shadow-xl hover:border-amber-300 transition-all flex flex-col justify-between"
+                className="relative bg-gradient-to-b from-emerald-900/95 to-emerald-950 rounded-3xl border-2 border-amber-400/60 p-6 shadow-xl hover:border-amber-300 transition-all flex flex-col justify-between group"
               >
                 <div>
+                  {/* TOOL PHOTOGRAPH */}
+                  <div className="mb-4 h-44 w-full rounded-2xl overflow-hidden bg-emerald-950/90 border border-amber-400/30 flex items-center justify-center">
+                    {tool.imageUrl ? (
+                      <img
+                        src={tool.imageUrl}
+                        alt={tool.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="text-center px-4 text-xs text-emerald-200/75">
+                        <div className="text-2xl mb-1" aria-hidden="true">🛠️</div>
+                        <div className="font-bold text-amber-200">{tool.name}</div>
+                      </div>
+                    )}
+                  </div>
+
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-300 text-emerald-950 font-mono font-extrabold text-xs">
                       {tool.num}
@@ -491,7 +541,7 @@ export default function ToolkitPage() {
                       href={tool.reviewSlug}
                       className="block text-xs font-bold text-amber-300 underline hover:text-white mb-2"
                     >
-                      Read Our Hands-On Bench Test →
+                      Read Our Nipper Comparison →
                     </Link>
                   )}
 
@@ -502,7 +552,7 @@ export default function ToolkitPage() {
                       rel="sponsored noopener"
                       className="block w-full text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-2.5 px-4 rounded-xl text-sm transition-colors shadow"
                     >
-                      Check Current Options on Amazon 🎁 ↗
+                      Check Price &amp; Buy on Amazon 🎁 ↗
                     </a>
                   ) : (
                     <p className="text-xs text-emerald-200/70 italic">
@@ -636,18 +686,18 @@ export default function ToolkitPage() {
           </div>
         </section>
 
-        {/* SECTION 4: RESCUE HANDBOOK CROSS-LINK */}
+        {/* SECTION 4: RESCUE HANDBOOK & DEALS CROSS-LINK */}
         <section className="bg-gradient-to-r from-emerald-900 via-emerald-950 to-rose-900 text-white rounded-3xl border-4 border-amber-400/80 p-7 sm:p-10 shadow-2xl">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2.5 lg:max-w-2xl">
               <span className="inline-block bg-amber-300 text-emerald-950 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                🎅 Holiday Workshop Companion
+                🎅 Already Purchased Your Miniature Kit?
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight text-amber-100">
                 The Miniature Maker&apos;s Rescue Handbook (Illustrated Edition v2)
               </h2>
               <p className="text-emerald-100 text-sm sm:text-base leading-relaxed">
-                Get all 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable desk charts for clean assembly, wood repairs, verified scale math, and micro-LED troubleshooting.
+                Already purchased your miniature kit? Get our illustrated guide to avoiding common assembly mistakes—featuring 25 numbered workshop fixes, printable desk charts, safe glue guidance, and troubleshooting tips.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto flex-shrink-0">
@@ -655,7 +705,7 @@ export default function ToolkitPage() {
                 href="/handbook"
                 className="text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-3.5 px-7 rounded-xl text-sm sm:text-base transition-transform hover:scale-105"
               >
-                Look Inside the Handbook →
+                Explore the Rescue Handbook →
               </Link>
               <Link
                 href="/deals"
