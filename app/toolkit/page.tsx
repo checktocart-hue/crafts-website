@@ -5,6 +5,10 @@ import Link from 'next/link';
 // 1. AMAZON AFFILIATE & IMAGE LINKS (9 STARTER MINIATURE TOOLS)
 // =========================================================================
 const TOOLKIT_LINKS = {
+  // --- HANDBOOK DIGITAL PRODUCT LINK & PRICE ---
+  gumroadSale: 'https://craftsman353.gumroad.com/l/miniature-rescue-handbook',
+  handbookPrice: '$12',
+
   // --- 9 STARTER MINIATURE TOOLS ---
   cuttingMat: 'https://link.amazon/B03ZoVlWQ',
   cuttingMatImage:
@@ -331,12 +335,14 @@ export default function ToolkitPage() {
             <Link href="/deals" className="hover:text-amber-300 transition-colors">
               Deals Hub
             </Link>
-            <Link
-              href="/handbook"
+            <a
+              href={TOOLKIT_LINKS.gumroadSale}
+              target="_blank"
+              rel="noopener"
               className="bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-colors"
             >
-              Rescue Handbook
-            </Link>
+              Get Rescue Handbook ({TOOLKIT_LINKS.handbookPrice})
+            </a>
           </nav>
         </div>
       </header>
@@ -362,7 +368,7 @@ export default function ToolkitPage() {
 
           <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Prep your workbench before unwrapping holiday kits or gifting a miniature build—featuring curated tool bundles, the 9 essential tools, and safe adhesive pairings from Rashy Michaels&apos;{' '}
-            <strong className="text-amber-200">Illustrated Rescue Handbook</strong>.
+            <strong className="text-amber-200">Illustrated Rescue Handbook</strong> (Instant PDF • {TOOLKIT_LINKS.handbookPrice}).
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -694,19 +700,21 @@ export default function ToolkitPage() {
                 🎅 Already Purchased Your Miniature Kit?
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight text-amber-100">
-                The Miniature Maker&apos;s Rescue Handbook (Illustrated Edition v2)
+                The Miniature Maker&apos;s Rescue Handbook ({TOOLKIT_LINKS.handbookPrice} Instant PDF)
               </h2>
               <p className="text-emerald-100 text-sm sm:text-base leading-relaxed">
-                Already purchased your miniature kit? Get our illustrated guide to avoiding common assembly mistakes—featuring 25 numbered workshop fixes, printable desk charts, safe glue guidance, and troubleshooting tips.
+                Already purchased your miniature kit? Get our illustrated guide for {TOOLKIT_LINKS.handbookPrice} to avoid common assembly mistakes—featuring 25 numbered workshop fixes, printable desk charts, safe glue guidance, and step-by-step troubleshooting tips.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto flex-shrink-0">
-              <Link
-                href="/handbook"
+              <a
+                href={TOOLKIT_LINKS.gumroadSale}
+                target="_blank"
+                rel="noopener"
                 className="text-center bg-amber-300 hover:bg-amber-200 text-emerald-950 font-extrabold py-3.5 px-7 rounded-xl text-sm sm:text-base transition-transform hover:scale-105"
               >
-                Explore the Rescue Handbook →
-              </Link>
+                Get Rescue Handbook ({TOOLKIT_LINKS.handbookPrice}) 🎁 ↗
+              </a>
               <Link
                 href="/deals"
                 className="text-center bg-rose-600 hover:bg-rose-500 border border-amber-200/40 text-white font-bold py-3 px-7 rounded-xl text-sm transition-colors"
@@ -731,9 +739,14 @@ export default function ToolkitPage() {
             <Link href="/deals" className="hover:text-amber-300 transition-colors">
               Deals Hub
             </Link>
-            <Link href="/handbook" className="hover:text-amber-300 transition-colors">
-              Rescue Handbook
-            </Link>
+            <a
+              href={TOOLKIT_LINKS.gumroadSale}
+              target="_blank"
+              rel="noopener"
+              className="hover:text-amber-300 transition-colors"
+            >
+              Rescue Handbook ({TOOLKIT_LINKS.handbookPrice})
+            </a>
           </div>
         </div>
       </footer>
