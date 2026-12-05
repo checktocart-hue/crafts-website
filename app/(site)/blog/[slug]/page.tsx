@@ -532,7 +532,7 @@ export default async function BlogPostPage({
 
 ---
 
-### 2. Updated CKEditor Component (`CustomEditor.tsx`)
+ 2. Updated CKEditor Component (`CustomEditor.tsx`)
 
 ```tsx
 "use client";
