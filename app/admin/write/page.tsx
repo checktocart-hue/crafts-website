@@ -26,6 +26,16 @@ const CustomEditor = dynamic(() => import("@/components/CustomEditor"), {
 const BLOG_CATEGORIES = ["Buying Guides", "Tutorials", "Tools"];
 const REVIEW_CATEGORIES = ["Book Nooks", "Dollhouses", "Metal Models"];
 
+// =========================================================================
+// UNIVERSAL HANDBOOK SETTINGS ($12 & GUMROAD LINK)
+// =========================================================================
+const HANDBOOK_CONFIG = {
+  price: "$12",
+  gumroadUrl: "https://craftsman353.gumroad.com/l/miniature-rescue-handbook",
+  badge: "Illustrated Edition v2 • Rescue Handbook ($12)",
+  defaultButton: "Get the Handbook ($12) ↗",
+};
+
 interface PostSummary {
   id: string;
   col: "blog" | "reviews";
@@ -130,7 +140,7 @@ function renderStudioPreview(rawContent: string) {
                 <a
                   href={link1}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="sponsored noopener"
                   className="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl flex flex-col items-center justify-center shadow-xs"
                 >
                   <span className="text-sm">Buy Direct from Rolife ↗</span>
@@ -143,7 +153,7 @@ function renderStudioPreview(rawContent: string) {
                 <a
                   href={link2}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="sponsored noopener"
                   className="flex-1 text-center bg-orange-500 hover:bg-orange-600 text-gray-900 font-bold py-3 px-4 rounded-xl flex flex-col items-center justify-center shadow-xs"
                 >
                   <span className="text-sm">Buy on Amazon ↗</span>
@@ -156,7 +166,7 @@ function renderStudioPreview(rawContent: string) {
               <a
                 href={link1}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener"
                 className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-5 rounded-lg text-sm"
               >
                 Check Price on Amazon ↗
@@ -204,7 +214,7 @@ function renderStudioPreview(rawContent: string) {
                   <a
                     href={link1}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener"
                     className="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg text-sm flex flex-col items-center justify-center"
                   >
                     <span>Buy Direct from Rolife ↗</span>
@@ -217,7 +227,7 @@ function renderStudioPreview(rawContent: string) {
                   <a
                     href={link2}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener"
                     className="flex-1 text-center bg-orange-400 hover:bg-orange-500 text-gray-900 font-bold py-2.5 px-4 rounded-lg text-sm flex flex-col items-center justify-center"
                   >
                     <span>View on Amazon ↗</span>
@@ -230,7 +240,7 @@ function renderStudioPreview(rawContent: string) {
                 <a
                   href={link1}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="sponsored noopener"
                   className="w-full md:w-auto text-center bg-orange-400 hover:bg-orange-500 text-gray-900 font-bold py-2.5 px-5 rounded-lg text-sm"
                 >
                   View on Amazon ↗
@@ -258,7 +268,7 @@ function renderStudioPreview(rawContent: string) {
               <a
                 href={link1}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener"
                 className="w-full sm:w-auto text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl shadow-xs flex flex-col items-center"
               >
                 <span className="text-sm">{cta || "Buy Direct from Rolife ↗"}</span>
@@ -271,7 +281,7 @@ function renderStudioPreview(rawContent: string) {
               <a
                 href={link2}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener"
                 className="w-full sm:w-auto text-center bg-orange-500 hover:bg-orange-600 text-gray-900 font-bold py-3 px-6 rounded-xl shadow-xs flex flex-col items-center"
               >
                 <span className="text-sm">Buy on Amazon ↗</span>
@@ -284,7 +294,7 @@ function renderStudioPreview(rawContent: string) {
             <a
               href={link1}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener"
               className="inline-block w-full md:w-auto text-center bg-orange-400 hover:bg-orange-500 text-gray-900 font-bold py-2.5 px-6 rounded-lg text-sm"
             >
               {cta || "Check Price ↗"}
@@ -305,20 +315,22 @@ function renderStudioPreview(rawContent: string) {
           className="my-6 p-6 bg-[#132238] border-2 border-[#C59B43] text-white rounded-2xl shadow-md"
         >
           <span className="inline-block bg-[#C59B43] text-[#132238] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-            Illustrated Edition v2 • Rescue Handbook
+            {HANDBOOK_CONFIG.badge}
           </span>
           <h3 className="text-lg font-extrabold text-white mt-2 mb-1">
-            {headline || "Save Your Next Build Before Glue Dries"}
+            {headline || `Save Your Next Build Before Glue Dries (${HANDBOOK_CONFIG.price})`}
           </h3>
           <p className="text-slate-200 text-xs leading-relaxed mb-4">
             {body ||
-              "Get 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts in The Miniature Maker's Rescue Handbook."}
+              `Get 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts in The Miniature Maker's Rescue Handbook for ${HANDBOOK_CONFIG.price}.`}
           </p>
           <a
-            href="/handbook"
+            href={HANDBOOK_CONFIG.gumroadUrl}
+            target="_blank"
+            rel="noopener"
             className="inline-block bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-2.5 px-5 rounded-xl text-xs transition-colors"
           >
-            {btnText || "Look Inside the Handbook ($9.99) →"}
+            {btnText || HANDBOOK_CONFIG.defaultButton}
           </a>
         </div>
       );
@@ -579,12 +591,10 @@ function EditorForm() {
 
   // Insert custom shortcodes at CKEditor cursor (or bottom of editor) AND copy to clipboard
   const insertShortcode = (shortcode: string) => {
-    // 1. Copy to clipboard automatically as a foolproof backup
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(shortcode).catch(() => {});
     }
 
-    // 2. If CKEditor instance is exposed globally, insert directly at cursor or end
     const ckInstance =
       typeof window !== "undefined" ? (window as any).__ckEditorInstance : null;
 
@@ -601,7 +611,6 @@ function EditorForm() {
       setContent((prev) => `${prev}\n<p>${shortcode}</p>\n`);
     }
 
-    // 3. Show visual confirmation banner
     setShortcodeNotice(
       "✓ Shortcode added to bottom of editor & copied to clipboard (Ctrl+V to paste anywhere)!"
     );
@@ -625,7 +634,6 @@ function EditorForm() {
       const isNewDoc = !activeId;
       const isCollectionChanged = activeId && activeCol !== desiredCollection;
 
-      // Determine target Document Reference
       const docRef = activeId
         ? doc(db, desiredCollection, activeId)
         : doc(collection(db, desiredCollection));
@@ -651,12 +659,10 @@ function EditorForm() {
         { merge: true }
       );
 
-      // If the user switched a post from Blog <-> Review, remove the old collection duplicate
       if (isCollectionChanged && activeId) {
         await deleteDoc(doc(db, activeCol, activeId));
       }
 
-      // Lock the studio onto this saved document so subsequent edits update in place
       setActiveId(docRef.id);
       setActiveCol(desiredCollection);
       setStatus(targetStatus);
@@ -677,7 +683,6 @@ function EditorForm() {
           : `✓ Draft saved at ${timeStr}`
       );
 
-      // Refresh sidebar list in the background
       fetchAllPosts();
     } catch (error) {
       console.error("Error saving document:", error);
@@ -700,7 +705,6 @@ function EditorForm() {
     window.open(`/preview?slug=${slug}&col=${targetCol}`, "_blank");
   };
 
-  // Filter posts in the left drawer
   const filteredPosts = allPosts.filter((p) => {
     const matchesSearch =
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -714,6 +718,9 @@ function EditorForm() {
     return true;
   });
 
+  const activeCategories =
+    type === "Blog Post" ? BLOG_CATEGORIES : REVIEW_CATEGORIES;
+
   return (
     <div className="flex min-h-screen bg-gray-100">
       {/* LEFT SIDEBAR: PERSISTENT ARTICLE DRAWER */}
@@ -722,7 +729,6 @@ function EditorForm() {
           sidebarOpen ? "w-80 border-r" : "w-0 overflow-hidden"
         } bg-white border-gray-200 flex-shrink-0 flex flex-col transition-all duration-200 sticky top-0 h-screen`}
       >
-        {/* Top Sidebar Header & + New Post Button */}
         <div className="p-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between gap-2">
           <span className="font-extrabold text-gray-900 text-sm tracking-tight">
             📚 All Articles ({allPosts.length})
@@ -735,7 +741,6 @@ function EditorForm() {
           </button>
         </div>
 
-        {/* Search Input */}
         <div className="p-3 border-b border-gray-100">
           <input
             type="text"
@@ -744,7 +749,6 @@ function EditorForm() {
             placeholder="Search title or slug..."
             className="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-green-700 outline-none"
           />
-          {/* Filter Pills */}
           <div className="flex flex-wrap gap-1 mt-2">
             {(["all", "published", "draft", "blog", "reviews"] as const).map(
               (tab) => (
@@ -764,7 +768,6 @@ function EditorForm() {
           </div>
         </div>
 
-        {/* Scrollable Post List */}
         <div className="flex-1 overflow-y-auto divide-y divide-gray-100">
           {isLoadingList ? (
             <div className="p-6 text-center text-xs text-gray-400 animate-pulse">
@@ -855,12 +858,19 @@ function EditorForm() {
               <a
                 href={`/blog/${slug}`}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener"
                 className="bg-blue-50 text-blue-700 border border-blue-200 px-3.5 py-2 rounded-lg font-bold hover:bg-blue-100 transition text-xs"
               >
                 View Live ↗
               </a>
             )}
+            <button
+              type="button"
+              onClick={() => setShowLivePreview((prev) => !prev)}
+              className="bg-gray-100 text-gray-800 border border-gray-200 px-3.5 py-2 rounded-lg font-bold hover:bg-gray-200 transition text-xs cursor-pointer"
+            >
+              {showLivePreview ? "Hide Studio Preview" : "Show Studio Preview"}
+            </button>
             <button
               onClick={handlePreview}
               className="bg-gray-200 text-gray-800 px-3.5 py-2 rounded-lg font-bold hover:bg-gray-300 transition text-xs cursor-pointer"
@@ -897,329 +907,210 @@ function EditorForm() {
           ) : (
             <div className="space-y-6 bg-white p-6 rounded-xl border border-gray-200 shadow-xs">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
-                      Title
-                    </label>
-                    <input
-                      type="text"
-                      value={title}
-                      onChange={handleTitleChange}
-                      className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
-                      URL Slug
-                    </label>
-                    <input
-                      type="text"
-                      value={slug}
-                      onChange={(e) => setSlug(e.target.value)}
-                      className="w-full border border-gray-300 rounded-lg p-2.5 bg-gray-50 text-gray-600 outline-none text-sm font-mono"
-                    />
-                  </div>
+                <div className="space-y-2 md:col-span-2">
+                  <label className="block text-xs font-bold uppercase text-gray-600">
+                    Article Title
+                  </label>
+                  <input
+                    type="text"
+                    value={title}
+                    onChange={handleTitleChange}
+                    placeholder="e.g., Best Rolife Miniature Houses for Christmas 2026"
+                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-green-700 outline-none"
+                  />
                 </div>
 
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
-                      Content Type
-                    </label>
-                    <select
-                      value={type}
-                      onChange={handleTypeChange}
-                      className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none text-sm bg-white"
-                    >
-                      <option value="Product Review">Product Review</option>
-                      <option value="Blog Post">Blog Post</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
-                      Category
-                    </label>
-                    <select
-                      value={category}
-                      onChange={(e) => setCategory(e.target.value)}
-                      className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none text-sm bg-white"
-                    >
-                      {type === "Blog Post"
-                        ? BLOG_CATEGORIES.map((cat) => (
-                            <option key={cat} value={cat}>
-                              {cat}
-                            </option>
-                          ))
-                        : REVIEW_CATEGORIES.map((cat) => (
-                            <option key={cat} value={cat}>
-                              {cat}
-                            </option>
-                          ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
-                      Cover Image
-                    </label>
-                    <input
-                      type="text"
-                      value={coverImage}
-                      onChange={(e) => setCoverImage(e.target.value)}
-                      placeholder="Image URL..."
-                      className="w-full border border-gray-300 rounded-lg p-2.5 outline-none text-sm mb-2"
-                    />
-                    <input
-                      type="file"
-                      accept="image/*"
-                      ref={fileInputRef}
-                      onChange={handleCoverUpload}
-                      className="hidden"
-                    />
-                    <button
-                      onClick={(e) => {
-                        e.preventDefault();
-                        fileInputRef.current?.click();
-                      }}
-                      className="w-full bg-white border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-semibold hover:bg-gray-50 transition cursor-pointer"
-                    >
-                      Upload from Computer
-                    </button>
-                  </div>
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold uppercase text-gray-600">
+                    Slug
+                  </label>
+                  <input
+                    type="text"
+                    value={slug}
+                    onChange={(e) => setSlug(e.target.value)}
+                    placeholder="best-rolife-miniature-houses"
+                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-green-700 outline-none"
+                  />
                 </div>
               </div>
 
-              {/* SEO Metadata with Live Character Counters */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50 p-4 rounded-lg border border-gray-200">
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <label className="block text-sm font-semibold text-gray-700">
-                      SEO Title (Optional)
-                    </label>
-                    <span
-                      className={`text-xs font-bold ${
-                        seoTitle.length > 60
-                          ? "text-red-600"
-                          : seoTitle.length >= 45
-                          ? "text-green-700"
-                          : "text-gray-400"
-                      }`}
-                    >
-                      {seoTitle.length}/60 chars
-                    </span>
-                  </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold uppercase text-gray-600">
+                    Content Type
+                  </label>
+                  <select
+                    value={type}
+                    onChange={handleTypeChange}
+                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-green-700 outline-none"
+                  >
+                    <option value="Product Review">Product Review</option>
+                    <option value="Blog Post">Blog Post</option>
+                  </select>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold uppercase text-gray-600">
+                    Category
+                  </label>
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-green-700 outline-none"
+                  >
+                    {activeCategories.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold uppercase text-gray-600">
+                    Primary Affiliate Link
+                  </label>
+                  <input
+                    type="url"
+                    value={affiliateLink}
+                    onChange={(e) => setAffiliateLink(e.target.value)}
+                    placeholder="https://..."
+                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-green-700 outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Cover Image */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold uppercase text-gray-600">
+                  Cover Image URL or Upload
+                </label>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    type="text"
+                    value={coverImage}
+                    onChange={(e) => setCoverImage(e.target.value)}
+                    placeholder="https://..."
+                    className="flex-1 border border-gray-300 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-700 outline-none"
+                  />
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleCoverUpload}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="bg-gray-100 hover:bg-gray-200 text-gray-800 border border-gray-300 px-4 py-2 rounded-lg text-xs font-bold cursor-pointer"
+                  >
+                    Upload Cover
+                  </button>
+                </div>
+              </div>
+
+              {/* Shortcode Helpers */}
+              <div className="space-y-2 pt-2 border-t border-gray-100">
+                <p className="text-xs font-bold uppercase text-gray-500">
+                  Quick Shortcodes
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      insertShortcode(
+                        "[WINNER_BOX || Top Pick || Explain why this model wins in 1-2 sentences.]"
+                      )
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold cursor-pointer"
+                  >
+                    + Winner Box
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      insertShortcode(
+                        "[QUICK_PICK || Kit Name || Short build summary || https://rolife-link || https://amazon-link || CODE]"
+                      )
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold cursor-pointer"
+                  >
+                    + Quick Pick
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      insertShortcode(
+                        `[GUMROAD_BOX || Save Your Next Build Before Glue Dries (${HANDBOOK_CONFIG.price}) || Get 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts in The Miniature Maker's Rescue Handbook for ${HANDBOOK_CONFIG.price}. || ${HANDBOOK_CONFIG.defaultButton}]`
+                      )
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-[#132238] hover:bg-[#1e3352] text-[#f3d078] border border-[#C59B43] text-xs font-bold cursor-pointer"
+                  >
+                    + Rescue Handbook Box ({HANDBOOK_CONFIG.price})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => insertShortcode("ADVERTISEMENT")}
+                    className="px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-200 text-xs font-bold cursor-pointer"
+                  >
+                    + Ad Slot
+                  </button>
+                </div>
+                {shortcodeNotice && (
+                  <p className="text-xs font-semibold text-green-700">
+                    {shortcodeNotice}
+                  </p>
+                )}
+              </div>
+
+              {/* CKEditor */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold uppercase text-gray-600">
+                  Body Content
+                </label>
+                <CustomEditor value={content} onChange={setContent} />
+              </div>
+
+              {/* SEO Metadata */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold uppercase text-gray-600">
+                    SEO Title
+                  </label>
                   <input
                     type="text"
                     value={seoTitle}
                     onChange={(e) => setSeoTitle(e.target.value)}
-                    placeholder="Leave blank to use main title..."
-                    className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none text-sm bg-white"
+                    placeholder="Custom search engine title"
+                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-700 outline-none"
                   />
                 </div>
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <label className="block text-sm font-semibold text-gray-700">
-                      Meta Description
-                    </label>
-                    <span
-                      className={`text-xs font-bold ${
-                        metaDescription.length > 158
-                          ? "text-red-600"
-                          : metaDescription.length >= 120
-                          ? "text-green-700"
-                          : "text-gray-400"
-                      }`}
-                    >
-                      {metaDescription.length}/155 chars
-                    </span>
-                  </div>
-                  <textarea
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold uppercase text-gray-600">
+                    Meta Description
+                  </label>
+                  <input
+                    type="text"
                     value={metaDescription}
                     onChange={(e) => setMetaDescription(e.target.value)}
-                    placeholder="Brief summary for Google search results..."
-                    rows={2}
-                    className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-green-700 outline-none text-sm bg-white resize-none"
+                    placeholder="Concise summary for search snippets"
+                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-700 outline-none"
                   />
                 </div>
               </div>
 
-              {/* Primary Affiliate Link Input Block */}
-              <div className="bg-amber-50 p-4 rounded-lg border border-amber-200">
-                <label className="block text-sm font-extrabold text-gray-900 mb-1">
-                  🛒 Primary Affiliate Link
-                </label>
-                <input
-                  type="url"
-                  value={affiliateLink}
-                  onChange={(e) => setAffiliateLink(e.target.value)}
-                  placeholder="https://amzn.to/..."
-                  className="w-full border border-amber-300 rounded-lg p-2.5 focus:ring-2 focus:ring-amber-500 outline-none text-sm bg-white"
-                />
-                <p className="text-xs text-amber-700 mt-2 font-medium">
-                  Paste your primary product link here. This automatically
-                  generates the &ldquo;Check Price&rdquo; sticky CTA bar for
-                  mobile users.
-                </p>
-              </div>
-
-              {/* 1-Click Shortcode Helper Bar */}
-              <div className="pt-2">
-                <div className="flex flex-col gap-2 mb-3 bg-gray-50 p-3 rounded-lg border border-gray-200">
-                  {/* Row 1: Standard Shortcodes */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-extrabold text-gray-500 uppercase tracking-wider mr-1">
-                      Standard Shortcodes:
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[WINNER_BOX || The Short Answer || Clear, punchy verdict comparing the options.]"
-                        )
-                      }
-                      className="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded-md transition cursor-pointer"
-                    >
-                      + Winner Box
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[QUICK_PICK || Product Name || 1-2 sentence explanation of why this is the #1 choice. || https://www.amazon.com/dp/YOUR-LINK]"
-                        )
-                      }
-                      className="text-xs bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold px-3 py-1.5 rounded-md transition cursor-pointer"
-                    >
-                      + Quick Pick (1-Link)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[AMAZON_CARD || Product Title || Best Value || https://m.media-amazon.com/... || https://www.amazon.com/dp/YOUR-LINK]"
-                        )
-                      }
-                      className="text-xs bg-orange-100 hover:bg-orange-200 text-orange-900 font-bold px-3 py-1.5 rounded-md transition cursor-pointer"
-                    >
-                      + Amazon Card (1-Link)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[BOUNTY_BUTTON || Check Price on Amazon ↗ || https://amzn.to/...]"
-                        )
-                      }
-                      className="text-xs bg-green-100 hover:bg-green-200 text-green-900 font-bold px-3 py-1.5 rounded-md transition cursor-pointer"
-                    >
-                      + Bounty Button (1-Link)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[GUMROAD_BOX || Save Your Next Build Before Glue Dries || Get 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts in The Miniature Maker's Rescue Handbook. || Look Inside the Handbook ($9.99) →]"
-                        )
-                      }
-                      className="text-xs bg-[#132238] hover:bg-slate-900 text-[#F4E8CC] border border-[#C59B43] font-bold px-3 py-1.5 rounded-md transition cursor-pointer"
-                    >
-                      + Handbook Box
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[IMAGE || https://your-image-url.jpg || Helpful photo caption describing the build step.]"
-                        )
-                      }
-                      className="text-xs bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold px-3 py-1.5 rounded-md transition cursor-pointer"
-                    >
-                      + Image Tag
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => insertShortcode("ADVERTISEMENT")}
-                      className="text-xs bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-3 py-1.5 rounded-md transition cursor-pointer"
-                    >
-                      + Ad Slot
-                    </button>
+              {/* Live Studio Preview */}
+              {showLivePreview && (
+                <div className="pt-6 border-t border-gray-200">
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-4">
+                    Live Shortcode &amp; Content Preview
+                  </h2>
+                  <div className="p-6 rounded-xl bg-gray-50 border border-gray-200 space-y-4">
+                    {renderStudioPreview(content)}
                   </div>
-
-                  {/* Row 2: Dual Rolife + Amazon Shortcodes */}
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-200">
-                    <span className="text-[11px] font-extrabold text-blue-700 uppercase tracking-wider mr-1">
-                      🔥 Dual Buttons (Rolife + Amazon):
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[QUICK_PICK || Rolife Kit Name || Why builders love this kit... || https://YOUR-IMPACT-ROLIFE-LINK || https://amzn.to/YOUR-AMAZON-LINK || BFCM20]"
-                        )
-                      }
-                      className="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-md shadow-xs transition cursor-pointer"
-                    >
-                      + Dual Quick Pick (Rolife + Amzn)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[AMAZON_CARD || Rolife Kit Name || Top Holiday Pick || https://m.media-amazon.com/... || https://YOUR-IMPACT-ROLIFE-LINK || https://amzn.to/YOUR-AMAZON-LINK || BFCM20]"
-                        )
-                      }
-                      className="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1.5 rounded-md shadow-xs transition cursor-pointer"
-                    >
-                      + Dual Product Card (Rolife + Amzn)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        insertShortcode(
-                          "[BOUNTY_BUTTON || Buy Direct from Rolife ↗ || https://YOUR-IMPACT-ROLIFE-LINK || https://amzn.to/YOUR-AMAZON-LINK || BFCM20]"
-                        )
-                      }
-                      className="text-xs bg-teal-700 hover:bg-teal-800 text-white font-bold px-3 py-1.5 rounded-md shadow-xs transition cursor-pointer"
-                    >
-                      + Dual Bounty Buttons (Rolife + Amzn)
-                    </button>
-                  </div>
-
-                  {shortcodeNotice && (
-                    <div className="mt-1 px-3 py-1.5 bg-green-100 border border-green-300 text-green-900 text-xs font-bold rounded-md">
-                      {shortcodeNotice}
-                    </div>
-                  )}
                 </div>
-
-                <div className="border border-gray-300 rounded-lg overflow-hidden shadow-xs">
-                  <CustomEditor value={content} onChange={setContent} />
-                </div>
-
-                {/* Live Rendered Shortcode Preview inside Studio */}
-                <div className="mt-6 border border-gray-200 rounded-xl bg-gray-50/60 overflow-hidden">
-                  <div className="px-4 py-3 bg-gray-100 border-b border-gray-200 flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-gray-700">
-                      👁️ Live Shortcode & Dual-Button Preview
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowLivePreview(!showLivePreview)}
-                      className="text-xs font-bold text-blue-600 hover:underline cursor-pointer"
-                    >
-                      {showLivePreview ? "Hide Preview" : "Show Preview"}
-                    </button>
-                  </div>
-                  {showLivePreview && (
-                    <div className="p-6 bg-white max-h-[600px] overflow-y-auto">
-                      {renderStudioPreview(content)}
-                    </div>
-                  )}
-                </div>
-              </div>
+              )}
             </div>
           )}
         </div>
@@ -1228,12 +1119,12 @@ function EditorForm() {
   );
 }
 
-export default function AdminEditorPage() {
+export default function WritePage() {
   return (
     <Suspense
       fallback={
-        <div className="p-12 text-center text-gray-500">
-          Loading workspace...
+        <div className="min-h-screen flex items-center justify-center bg-gray-100 text-gray-500 text-sm">
+          Loading Studio...
         </div>
       }
     >
