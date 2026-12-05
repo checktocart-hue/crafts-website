@@ -11,7 +11,7 @@ import BuildersResourceWidget from '@/components/BuildersResourceWidget';
 // =========================================================================
 const HANDBOOK_CTA = {
   href: '/handbook',
-  gumroadUrl: 'https://craftsman353.gumroad.com/l/miniature-rescue-handbook',
+  gumroadUrl: '[https://craftsman353.gumroad.com/l/miniature-rescue-handbook](https://craftsman353.gumroad.com/l/miniature-rescue-handbook)',
   price: '$12',
   badge: 'Illustrated Edition v2 • Rescue Handbook ($12)',
   defaultButton: 'Get the Handbook ($12) ↗',
@@ -71,7 +71,7 @@ export async function generateMetadata({
     title: post.seoTitle || post.title || 'CraftsAndKits',
     description: post.metaDescription || rawText,
     alternates: {
-      canonical: `https://www.craftsandkits.com/blog/${slug}`,
+      canonical: `[https://www.craftsandkits.com/blog/$](https://www.craftsandkits.com/blog/$){slug}`,
     },
   };
 }
@@ -446,9 +446,9 @@ export default async function BlogPostPage({
       {/* Sticky Left Sidebar */}
       <aside className="w-full lg:w-1/4 flex-col gap-8 hidden lg:flex relative">
         <div className="sticky top-24">
-          <AnyTOC content={cleanHtmlForToc} />
+          <AnyTOC content="{cleanHtmlForToc}"/>
           <div className="mt-8">
-            <BuildersResourceWidget />
+            <BuildersResourceWidget/>
           </div>
         </div>
       </aside>
@@ -502,10 +502,7 @@ export default async function BlogPostPage({
             >
               {HANDBOOK_CTA.footerButton}
             </a>
-            <Link
-              href={HANDBOOK_CTA.href}
-              className="inline-block text-sm font-semibold text-amber-200 hover:text-white underline"
-            >
+            <Link className="inline-block text-sm font-semibold text-amber-200 hover:text-white underline" href="{HANDBOOK_CTA.href}">
               View Handbook Details
             </Link>
           </div>
@@ -528,133 +525,3 @@ export default async function BlogPostPage({
     </div>
   );
 }
-```[cite: 2]
-
----
-
- 2. Updated CKEditor Component (`CustomEditor.tsx`)
-
-```tsx
-"use client";
-
-import { useEffect, useRef } from "react";
-import { CKEditor } from "@ckeditor/ckeditor5-react";
-import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
-
-export const HANDBOOK_EDITOR_CONFIG = {
-  price: "$12",
-  gumroadUrl: "https://craftsman353.gumroad.com/l/miniature-rescue-handbook",
-};
-
-// 1. Create a custom upload adapter that bridges CKEditor to your Next.js backend
-class CustomUploadAdapter {
-  loader: any;
-
-  constructor(loader: any) {
-    this.loader = loader;
-  }
-
-  upload() {
-    return this.loader.file.then(
-      (file: File) =>
-        new Promise((resolve, reject) => {
-          const formData = new FormData();
-          // Matches the field name your /api/upload route expects
-          formData.append("file", file);
-
-          fetch("/api/upload", {
-            method: "POST",
-            body: formData,
-          })
-            .then((response) => response.json())
-            .then((data) => {
-              if (data.url) {
-                // CKEditor requires the response to have a 'default' key containing the URL
-                resolve({ default: data.url });
-              } else {
-                reject(data.error || "Upload failed. Check your API route.");
-              }
-            })
-            .catch((err) => {
-              console.error("CKEditor upload error:", err);
-              reject("Upload failed.");
-            });
-        })
-    );
-  }
-
-  abort() {
-    // Optional: Add upload cancellation logic here if needed
-  }
-}
-
-// 2. Wrap it in a CKEditor plugin function
-function uploadPlugin(editor: any) {
-  editor.plugins.get("FileRepository").createUploadAdapter = (loader: any) => {
-    return new CustomUploadAdapter(loader);
-  };
-}
-
-interface CustomEditorProps {
-  value: string;
-  onChange: (data: string) => void;
-}
-
-export default function CustomEditor({ value, onChange }: CustomEditorProps) {
-  const editorRef = useRef<any>(null);
-
-  // Sync external state changes into CKEditor
-  useEffect(() => {
-    const editor = editorRef.current;
-    if (editor && value !== undefined) {
-      const currentData = editor.getData();
-      if (value !== currentData) {
-        editor.setData(value);
-      }
-    }
-  }, [value]);
-
-  const insertHandbookCta = () => {
-    const editor = editorRef.current;
-    if (!editor) return;
-    const snippet = `<p><a href="${HANDBOOK_EDITOR_CONFIG.gumroadUrl}" target="_blank" rel="noopener">Get The Miniature Maker's Rescue Handbook (${HANDBOOK_EDITOR_CONFIG.price})</a></p>`;
-    editor.model.change((writer: any) => {
-      const viewFragment = editor.data.processor.toView(snippet);
-      const modelFragment = editor.data.toModel(viewFragment);
-      editor.model.insertContent(modelFragment);
-    });
-  };
-
-  return (
-    <div className="prose max-w-none space-y-2">
-      <div className="not-prose flex items-center justify-end">
-        <button
-          type="button"
-          onClick={insertHandbookCta}
-          className="text-xs font-semibold px-3 py-1.5 rounded bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition-colors"
-        >
-          Insert Handbook Link ({HANDBOOK_EDITOR_CONFIG.price})
-        </button>
-      </div>
-      <CKEditor
-        editor={ClassicEditor as any}
-        data={value}
-        config={{
-          // 3. Inject our custom plugin into the CKEditor configuration
-          extraPlugins: [uploadPlugin],
-        }}
-        onReady={(editor) => {
-          editorRef.current = editor;
-          if (typeof window !== "undefined") {
-            (window as any).__ckEditorInstance = editor;
-          }
-        }}
-        onChange={(_, editor) => {
-          const data = editor.getData();
-          onChange(data);
-        }}
-      />
-    </div>
-  );
-}
-```[cite: 1]
