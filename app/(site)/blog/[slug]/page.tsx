@@ -7,13 +7,15 @@ import TableOfContents from '@/components/TableOfContents';
 import BuildersResourceWidget from '@/components/BuildersResourceWidget';
 
 // =========================================================================
-// HANDBOOK PROMO SETTINGS (UPDATE PRICE IN ONE PLACE ON DEC 2)
+// HANDBOOK PROMO SETTINGS (UNIVERSAL $12 PRICE & GUMROAD LINK)
 // =========================================================================
 const HANDBOOK_CTA = {
   href: '/handbook',
-  badge: 'Illustrated Edition v2 • Rescue Handbook',
-  defaultButton: 'Look Inside the Handbook ($9.99) →',
-  footerButton: 'Look Inside the Handbook — $9.99 →',
+  gumroadUrl: 'https://craftsman353.gumroad.com/l/miniature-rescue-handbook',
+  price: '$12',
+  badge: 'Illustrated Edition v2 • Rescue Handbook ($12)',
+  defaultButton: 'Get the Handbook ($12) ↗',
+  footerButton: 'Get the Rescue Handbook — $12 ↗',
 };
 
 // Helper to safely fetch a post by slug across both collections
@@ -361,20 +363,22 @@ const renderContent = (rawContent: string) => {
                 {HANDBOOK_CTA.badge}
               </span>
               <h3 className="font-serif text-xl md:text-2xl font-bold text-white leading-snug pt-1">
-                {headline || 'Save Your Next Build Before Glue Dries'}
+                {headline || `Save Your Next Build Before Glue Dries (${HANDBOOK_CTA.price})`}
               </h3>
               <p className="text-slate-200 text-sm md:text-base leading-relaxed m-0">
                 {body ||
-                  "Get 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts in The Miniature Maker's Rescue Handbook."}
+                  `Get 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts in The Miniature Maker's Rescue Handbook for just ${HANDBOOK_CTA.price}.`}
               </p>
             </div>
             <div className="w-full md:w-auto flex-shrink-0">
-              <Link
-                href={HANDBOOK_CTA.href}
+              <a
+                href={HANDBOOK_CTA.gumroadUrl}
+                target="_blank"
+                rel="noopener"
                 className="block w-full md:w-auto text-center bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-3.5 px-6 rounded-xl shadow-md transition-transform hover:scale-105 text-sm md:text-base"
               >
                 {btnText || HANDBOOK_CTA.defaultButton}
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -487,14 +491,24 @@ export default async function BlogPostPage({
             One Snapped Tab Shouldn&apos;t Ruin a $60 Miniature Kit
           </h3>
           <p className="mb-6 text-slate-200 max-w-2xl mx-auto leading-relaxed">
-            Keep <strong>The Miniature Maker&apos;s Rescue Handbook</strong> beside your cutting mat—25 step-by-step workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts by Rashy Michaels.
+            Keep <strong>The Miniature Maker&apos;s Rescue Handbook</strong> beside your cutting mat—25 step-by-step workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts by Rashy Michaels ({HANDBOOK_CTA.price}).
           </p>
-          <Link
-            href={HANDBOOK_CTA.href}
-            className="inline-block bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-4 px-8 rounded-xl shadow-md transition-transform hover:scale-105"
-          >
-            {HANDBOOK_CTA.footerButton}
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={HANDBOOK_CTA.gumroadUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-block bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-4 px-8 rounded-xl shadow-md transition-transform hover:scale-105"
+            >
+              {HANDBOOK_CTA.footerButton}
+            </a>
+            <Link
+              href={HANDBOOK_CTA.href}
+              className="inline-block text-sm font-semibold text-amber-200 hover:text-white underline"
+            >
+              View Handbook Details
+            </Link>
+          </div>
         </div>
       </article>
 
@@ -514,3 +528,133 @@ export default async function BlogPostPage({
     </div>
   );
 }
+```[cite: 2]
+
+---
+
+### 2. Updated CKEditor Component (`CustomEditor.tsx`)
+
+```tsx
+"use client";
+
+import { useEffect, useRef } from "react";
+import { CKEditor } from "@ckeditor/ckeditor5-react";
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+
+export const HANDBOOK_EDITOR_CONFIG = {
+  price: "$12",
+  gumroadUrl: "https://craftsman353.gumroad.com/l/miniature-rescue-handbook",
+};
+
+// 1. Create a custom upload adapter that bridges CKEditor to your Next.js backend
+class CustomUploadAdapter {
+  loader: any;
+
+  constructor(loader: any) {
+    this.loader = loader;
+  }
+
+  upload() {
+    return this.loader.file.then(
+      (file: File) =>
+        new Promise((resolve, reject) => {
+          const formData = new FormData();
+          // Matches the field name your /api/upload route expects
+          formData.append("file", file);
+
+          fetch("/api/upload", {
+            method: "POST",
+            body: formData,
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.url) {
+                // CKEditor requires the response to have a 'default' key containing the URL
+                resolve({ default: data.url });
+              } else {
+                reject(data.error || "Upload failed. Check your API route.");
+              }
+            })
+            .catch((err) => {
+              console.error("CKEditor upload error:", err);
+              reject("Upload failed.");
+            });
+        })
+    );
+  }
+
+  abort() {
+    // Optional: Add upload cancellation logic here if needed
+  }
+}
+
+// 2. Wrap it in a CKEditor plugin function
+function uploadPlugin(editor: any) {
+  editor.plugins.get("FileRepository").createUploadAdapter = (loader: any) => {
+    return new CustomUploadAdapter(loader);
+  };
+}
+
+interface CustomEditorProps {
+  value: string;
+  onChange: (data: string) => void;
+}
+
+export default function CustomEditor({ value, onChange }: CustomEditorProps) {
+  const editorRef = useRef<any>(null);
+
+  // Sync external state changes into CKEditor
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (editor && value !== undefined) {
+      const currentData = editor.getData();
+      if (value !== currentData) {
+        editor.setData(value);
+      }
+    }
+  }, [value]);
+
+  const insertHandbookCta = () => {
+    const editor = editorRef.current;
+    if (!editor) return;
+    const snippet = `<p><a href="${HANDBOOK_EDITOR_CONFIG.gumroadUrl}" target="_blank" rel="noopener">Get The Miniature Maker's Rescue Handbook (${HANDBOOK_EDITOR_CONFIG.price})</a></p>`;
+    editor.model.change((writer: any) => {
+      const viewFragment = editor.data.processor.toView(snippet);
+      const modelFragment = editor.data.toModel(viewFragment);
+      editor.model.insertContent(modelFragment);
+    });
+  };
+
+  return (
+    <div className="prose max-w-none space-y-2">
+      <div className="not-prose flex items-center justify-end">
+        <button
+          type="button"
+          onClick={insertHandbookCta}
+          className="text-xs font-semibold px-3 py-1.5 rounded bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition-colors"
+        >
+          Insert Handbook Link ({HANDBOOK_EDITOR_CONFIG.price})
+        </button>
+      </div>
+      <CKEditor
+        editor={ClassicEditor as any}
+        data={value}
+        config={{
+          // 3. Inject our custom plugin into the CKEditor configuration
+          extraPlugins: [uploadPlugin],
+        }}
+        onReady={(editor) => {
+          editorRef.current = editor;
+          if (typeof window !== "undefined") {
+            (window as any).__ckEditorInstance = editor;
+          }
+        }}
+        onChange={(_, editor) => {
+          const data = editor.getData();
+          onChange(data);
+        }}
+      />
+    </div>
+  );
+}
+```[cite: 1]
