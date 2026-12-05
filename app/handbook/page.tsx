@@ -3,17 +3,16 @@ import Link from 'next/link';
 import Script from 'next/script';
 
 // =========================================================================
-// 1. HANDBOOK SETTINGS (UPDATE PRICE OR URL IN ONE PLACE)
+// 1. HANDBOOK SETTINGS (UNIVERSAL $12 PRICE & GUMROAD LINK)
 // =========================================================================
 const HANDBOOK_CONFIG = {
-  // Tip: Append /BFCM26 if using a Gumroad discount code, or ?wanted=true
+  // Append /BFCM26 if using a Gumroad discount code, or ?wanted=true
   // to open straight to the payment step inside Gumroad's overlay modal.
-  gumroadUrl: 'https://craftsman353.gumroad.com/l/miniature-guide?wanted=true',
-  currentPrice: '$9.99',
-  futurePrice: '$14.99',
-  promoBadge: 'Black Friday Introductory Price • Through Dec 1',
-  promoNote: 'Introductory $9.99 rate through Dec 1, 2026 (moves to $14.99 on Dec 2).',
-  supportEmail: 'craftsandkits.com@gmail.com', // Update with your real support email
+  gumroadUrl: 'https://craftsman353.gumroad.com/l/miniature-rescue-handbook?wanted=true',
+  currentPrice: '$12',
+  promoBadge: 'Illustrated Edition v2 • $12 Instant PDF',
+  promoNote: 'One-time payment of $12 for the complete Illustrated Edition (v2) PDF.',
+  supportEmail: 'craftsandkits.com@gmail.com',
   // Optional: Drop your exported cover photo into public/images/handbook-cover.webp
   // and set this to '/images/handbook-cover.webp'. Leave '' to show the built-in mockup.
   coverImagePath: '',
@@ -22,7 +21,7 @@ const HANDBOOK_CONFIG = {
 export const metadata: Metadata = {
   title: "The Miniature Maker's Rescue Handbook | CraftsAndKits",
   description:
-    '25 step-by-step miniature & book nook fixes, 6 workshop photos, 8 diagrams & printable glue, scale, and LED charts. Instant PDF by Rashy Michaels.',
+    '25 step-by-step miniature & book nook fixes, 6 workshop photos, 8 diagrams & printable glue, scale, and LED charts. Instant PDF ($12) by Rashy Michaels.',
   alternates: {
     canonical: 'https://www.craftsandkits.com/handbook',
   },
@@ -295,7 +294,7 @@ export default function HandbookSalesPage() {
                       By Rashy Michaels
                     </p>
                     <p className="text-[10px] text-slate-300 mt-1">
-                      Illustrated Edition • Instant Digital PDF
+                      Illustrated Edition • Instant Digital PDF ({HANDBOOK_CONFIG.currentPrice})
                     </p>
                   </div>
                 </div>
@@ -566,7 +565,7 @@ export default function HandbookSalesPage() {
         </section>
 
         {/* SECTION 5: PRICING & GUMROAD OVERLAY CHECKOUT BOX */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <section id="get-handbook" className="scroll-mt-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="bg-[#132238] text-white rounded-3xl border-2 border-[#C59B43] p-8 sm:p-10 shadow-xl">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-7 space-y-4">
@@ -587,79 +586,74 @@ export default function HandbookSalesPage() {
               <div className="md:col-span-5 bg-white/5 border border-[#C59B43]/40 rounded-2xl p-6 text-center space-y-4">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-[#F4E8CC] font-bold">
-                    Introductory Price
+                    Handbook Price
                   </p>
-                  <div className="text-4xl font-extrabold text-white mt-1">
+                  <p className="text-4xl font-extrabold text-[#C59B43] mt-1">
                     {HANDBOOK_CONFIG.currentPrice}
-                  </div>
+                  </p>
                   <p className="text-xs text-slate-300 mt-1">
-                    Moves to {HANDBOOK_CONFIG.futurePrice} on Dec 2, 2026
+                    {HANDBOOK_CONFIG.promoNote}
                   </p>
                 </div>
 
-                {/* Gumroad Overlay Checkout Button */}
                 <a
                   href={HANDBOOK_CONFIG.gumroadUrl}
-                  className="block w-full bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-4 px-6 rounded-xl text-base shadow-lg transition-transform hover:scale-[1.02]"
+                  className="block w-full bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-lg transition-transform hover:scale-[1.02]"
                 >
-                  Buy Now &amp; Download →
+                  Buy Now — {HANDBOOK_CONFIG.currentPrice} →
                 </a>
 
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  Secure checkout via Gumroad. Instant digital download—all sales are final and non-refundable.
+                <p className="text-[11px] text-slate-300">
+                  Instant PDF delivery via Gumroad • Personal desk print license included
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION 6: FAQ ACCORDION (PURE HTML DETAILS — ZERO CLIENT JS) */}
+        {/* SECTION 6: FAQ */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-          <div className="text-center mb-8">
+          <div className="text-center mb-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#8C6A1E] mb-2">
+              Questions &amp; Answers
+            </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#132238]">
               Frequently Asked Questions
             </h2>
           </div>
 
-          <div className="space-y-3">
-            {FAQS.map((faq) => (
-              <details
-                key={faq.q}
-                className="group bg-white rounded-2xl border border-[#D9CEB8] px-6 py-4 shadow-sm"
+          <div className="space-y-4">
+            {FAQS.map((item) => (
+              <div
+                key={item.q}
+                className="bg-white rounded-2xl border border-[#D9CEB8] p-6 shadow-sm"
               >
-                <summary className="list-none cursor-pointer flex items-center justify-between gap-4 font-bold text-[#132238] text-sm sm:text-base">
-                  <span>{faq.q}</span>
-                  <span className="text-[#C59B43] text-xl font-bold transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 text-sm text-[#5C6672] leading-relaxed border-t border-[#F0E9DA] pt-3">
-                  {faq.a}
-                </p>
-              </details>
+                <h3 className="font-serif text-lg font-bold text-[#132238] mb-2">
+                  {item.q}
+                </h3>
+                <p className="text-sm text-[#5C6672] leading-relaxed">{item.a}</p>
+              </div>
             ))}
           </div>
         </section>
       </main>
 
-      {/* MINIMAL RETURN FOOTER */}
-      <footer className="bg-[#132238] text-slate-300 border-t border-[#C59B43]/30 py-8 px-4 text-xs sm:text-sm">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="space-y-1">
-            <p className="font-semibold text-white">
-              © {new Date().getFullYear()} Rashy Michaels • CraftsAndKits.com
-            </p>
-            <p className="text-xs text-slate-400">
-              Independent workshop guide—not affiliated with, sponsored by, or endorsed by Rolife, Robotime, or any kit manufacturer.
-            </p>
-          </div>
-          <div className="flex items-center gap-5 font-semibold">
-            <Link href="/" className="hover:text-[#F4E8CC] transition-colors">
-              ← CraftsAndKits.com
+      {/* FOOTER */}
+      <footer className="bg-[#132238] text-slate-300 border-t border-[#C59B43]/30 py-8 text-xs">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p>
+            © {new Date().getFullYear()} CraftsAndKits.com • The Miniature Maker&apos;s Rescue Handbook ({HANDBOOK_CONFIG.currentPrice}) by Rashy Michaels.
+          </p>
+          <div className="flex items-center gap-5">
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
             </Link>
-            <Link href="/deals" className="hover:text-[#F4E8CC] transition-colors">
-              Deals Hub
+            <Link href="/deals" className="hover:text-white transition-colors">
+              Deals
             </Link>
+            <a href={`mailto:${HANDBOOK_CONFIG.supportEmail}`} className="hover:text-white transition-colors">
+              Support
+            </a>
           </div>
         </div>
       </footer>
