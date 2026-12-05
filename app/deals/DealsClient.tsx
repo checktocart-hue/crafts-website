@@ -10,7 +10,7 @@ const EVENT_CONFIG = {
   badgeText: '🎄 CraftsAndKits Christmas Sales Accelerator 2026',
   heroTitle: 'Christmas Miniature Kits, Book Nooks & Gift Guide',
   heroSubtitle:
-    'Compare holiday miniature houses, book nooks, 3D wooden puzzles, and festive decor across Rolife, Rowood, ROKR, CUTEBEE, and Amazon—plus companion tools and The Miniature Maker’s Rescue Handbook.',
+    'Compare holiday miniature houses, book nooks, 3D wooden puzzles, and festive decor across Rolife, Rowood, ROKR, CUTEBEE, and Amazon—plus companion tools and The Miniature Maker’s Rescue Handbook ($12).',
   primaryCtaLabel: 'Compare Top Holiday Kits ↓',
   secondaryCtaLabel: 'Browse Gift Categories ↓',
   tableHeading: 'Quick Comparison: Featured Holiday & Display Picks',
@@ -26,6 +26,7 @@ const EVENT_CONFIG = {
     'Check shipping cutoffs for Christmas delivery vs. Q5/post-Christmas builds, and pair your kit with the Miniature Toolkit.',
   guideCtaButton: 'Read the Christmas Guide →',
   verifiedLabel: 'Dec 2026 Catalogue',
+  handbookPrice: '$12',
 };
 
 // =========================================================================
@@ -33,7 +34,7 @@ const EVENT_CONFIG = {
 // =========================================================================
 const LINKS = {
   rolifeStoreHome: 'https://www.rolifeonline.com/pages/christmas-sale',
-  gumroadSale: 'https://craftsman353.gumroad.com/l/miniature-guide',
+  gumroadSale: 'https://craftsman353.gumroad.com/l/miniature-rescue-handbook',
 
   // --- NEW 10 PRIORITY CHRISTMAS PRODUCTS (LINKS & IMAGES) ---
   dg176Rolife:
@@ -522,7 +523,7 @@ export default function DealsClient() {
               href="#rescue-handbook"
               className="hidden sm:inline-block text-amber-300 hover:text-amber-100 transition-colors"
             >
-              Rescue Handbook
+              Rescue Handbook ({EVENT_CONFIG.handbookPrice})
             </a>
           </nav>
         </div>
@@ -940,13 +941,13 @@ export default function DealsClient() {
         >
           <div className="max-w-2xl">
             <span className="inline-block text-xs font-black uppercase tracking-wider bg-rose-600 text-white px-3 py-1 rounded-full mb-3">
-              📖 KIT BUILD COMPANION
+              📖 KIT BUILD COMPANION • {EVENT_CONFIG.handbookPrice}
             </span>
             <h2 id="handbook-heading" className="text-2xl sm:text-3xl font-black text-amber-100">
-              The Miniature Maker&apos;s Rescue Handbook (Illustrated Edition v2)
+              The Miniature Maker&apos;s Rescue Handbook (Illustrated Edition v2 — {EVENT_CONFIG.handbookPrice})
             </h2>
             <p className="text-emerald-100/90 text-sm sm:text-base mt-2 leading-relaxed">
-              Gifting or opening a miniature kit this holiday season? Pair your build with 25 numbered workshop fixes, a pre-build checklist, safe glue notes, and scale charts.
+              Gifting or opening a miniature kit this holiday season? Pair your build for {EVENT_CONFIG.handbookPrice} with 25 numbered workshop fixes, a pre-build checklist, safe glue notes, and scale charts.
             </p>
           </div>
 
@@ -956,7 +957,7 @@ export default function DealsClient() {
             rel="noopener"
             className="shrink-0 bg-rose-600 hover:bg-rose-500 text-white font-black py-4 px-7 rounded-2xl shadow-xl transition-transform hover:scale-105 text-sm"
           >
-            Get the Rescue Handbook 🎁 ↗
+            Get the Rescue Handbook ({EVENT_CONFIG.handbookPrice}) 🎁 ↗
           </a>
         </section>
       </main>
@@ -974,9 +975,14 @@ export default function DealsClient() {
             <Link href="/toolkit" className="hover:text-amber-300 transition-colors">
               Toolkit
             </Link>
-            <Link href={EVENT_CONFIG.guideHref} className="hover:text-amber-300 transition-colors">
-              Christmas Guide
-            </Link>
+            <a
+              href={LINKS.gumroadSale}
+              target="_blank"
+              rel="noopener"
+              className="hover:text-amber-300 transition-colors"
+            >
+              Rescue Handbook ({EVENT_CONFIG.handbookPrice})
+            </a>
           </div>
         </div>
       </footer>
