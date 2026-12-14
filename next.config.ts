@@ -38,8 +38,13 @@ const nextConfig: NextConfig = {
 
       // 1. SPECIFIC SLUG FIXES & SEO CANNIBALIZATION MERGES
       {
+        source: '/blog/the-best-glue-for-miniature-houses-and-which-ones-ruin-your-kit',
+        destination: '/blog/best-glue-for-miniatures-guide',
+        permanent: true,
+      },
+      {
         source: '/blog/black-friday-miniature-kit-deals-2026',
-        destination: '/blog/black-friday-miniatures-craft-kit-deals', // Cleaned to a relative path
+        destination: '/blog/black-friday-miniatures-craft-kit-deals',
         permanent: true,
       },
       {
