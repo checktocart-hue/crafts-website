@@ -69,7 +69,7 @@ function cleanUrl(rawUrl?: string): string {
   return stripped;
 }
 
-// Live Studio Renderer so you can see Dual Buttons, Handbook Boxes, and Cards render in real-time
+// Live Studio Renderer so you can see Dual Buttons, Handbook Boxes, Amazon Cards, and Bounty Buttons in real-time
 function renderStudioPreview(rawContent: string) {
   if (!rawContent) return null;
   const decodedContent = decodeHtmlEntities(rawContent);
@@ -389,6 +389,25 @@ function EditorForm() {
   const [showLivePreview, setShowLivePreview] = useState(true);
   const [shortcodeNotice, setShortcodeNotice] = useState<string | null>(null);
 
+  // Interactive Shortcode Builders
+  const [activeBuilder, setActiveBuilder] = useState<
+    "none" | "amazon" | "bounty" | "image"
+  >("none");
+  const [amzTitle, setAmzTitle] = useState("");
+  const [amzBadge, setAmzBadge] = useState("Best Overall");
+  const [amzImage, setAmzImage] = useState("");
+  const [amzRolifeUrl, setAmzRolifeUrl] = useState("");
+  const [amzAmazonUrl, setAmzAmazonUrl] = useState("");
+  const [amzPromo, setAmzPromo] = useState("");
+
+  const [bountyCta, setBountyCta] = useState("Buy Direct from Rolife ↗");
+  const [bountyRolifeUrl, setBountyRolifeUrl] = useState("");
+  const [bountyAmazonUrl, setBountyAmazonUrl] = useState("");
+  const [bountyPromo, setBountyPromo] = useState("");
+
+  const [imgSrc, setImgSrc] = useState("");
+  const [imgCaption, setImgCaption] = useState("");
+
   // Active Document Tracking (null = brand new unsaved post)
   const [activeId, setActiveId] = useState<string | null>(initialEditId);
   const [activeCol, setActiveCol] = useState<"blog" | "reviews">(
@@ -451,7 +470,6 @@ function EditorForm() {
         });
       });
 
-      // Sort most recently updated first
       list.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
       setAllPosts(list);
     } catch (err) {
@@ -506,7 +524,6 @@ function EditorForm() {
 
           setContent(formattedContent);
 
-          // Keep URL query params in sync without triggering a page reload
           window.history.replaceState(
             null,
             "",
@@ -522,14 +539,12 @@ function EditorForm() {
     []
   );
 
-  // Load initial URL param post if present
   useEffect(() => {
     if (initialEditId) {
       loadPostIntoEditor(initialEditId, initialEditCol);
     }
   }, [initialEditId, initialEditCol, loadPostIntoEditor]);
 
-  // Reset form for a brand new article
   const handleCreateNew = () => {
     setActiveId(null);
     setActiveCol("reviews");
@@ -544,13 +559,13 @@ function EditorForm() {
     setAffiliateLink("");
     setStatus("draft");
     setSaveBanner(null);
+    setActiveBuilder("none");
     window.history.replaceState(null, "", "/admin/write");
   };
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newTitle = e.target.value;
     setTitle(newTitle);
-    // Auto-generate slug only when creating a new post
     if (!activeId) {
       setSlug(
         newTitle
@@ -569,24 +584,30 @@ function EditorForm() {
     );
   };
 
-  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
+  const uploadImageFile = async (file: File): Promise<string | null> => {
     const formData = new FormData();
     formData.append("file", file);
-
     try {
       const response = await fetch("/api/upload", {
         method: "POST",
         body: formData,
       });
       const data = await response.json();
-      if (data.url) setCoverImage(data.url);
-      else alert("Upload failed.");
+      if (data.url) return data.url;
+      alert("Upload failed.");
+      return null;
     } catch (error) {
       console.error("Upload error:", error);
+      alert("Upload error.");
+      return null;
     }
+  };
+
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = await uploadImageFile(file);
+    if (url) setCoverImage(url);
   };
 
   // Insert custom shortcodes at CKEditor cursor (or bottom of editor) AND copy to clipboard
@@ -612,12 +633,48 @@ function EditorForm() {
     }
 
     setShortcodeNotice(
-      "✓ Shortcode added to bottom of editor & copied to clipboard (Ctrl+V to paste anywhere)!"
+      "✓ Shortcode inserted & copied to clipboard (Ctrl+V to paste anywhere)!"
     );
     setTimeout(() => setShortcodeNotice(null), 4000);
   };
 
-  // Upsert in place without leaving the page
+  const buildAmazonShortcode = () => {
+    const parts = [
+      "[AMAZON_CARD",
+      amzTitle.trim() || "Kit Title",
+      amzBadge.trim() || "Top Pick",
+      amzImage.trim() || "https://",
+      amzRolifeUrl.trim() || "https://rolifeonline.com",
+    ];
+    if (amzAmazonUrl.trim()) {
+      parts.push(amzAmazonUrl.trim());
+      if (amzPromo.trim()) parts.push(amzPromo.trim());
+    } else if (amzPromo.trim()) {
+      parts.push("");
+      parts.push(amzPromo.trim());
+    }
+    return `${parts.join(" || ")}]`;
+  };
+
+  const buildBountyShortcode = () => {
+    const parts = [
+      "[BOUNTY_BUTTON",
+      bountyCta.trim() || "Buy Direct from Rolife ↗",
+      bountyRolifeUrl.trim() || "https://rolifeonline.com",
+    ];
+    if (bountyAmazonUrl.trim()) {
+      parts.push(bountyAmazonUrl.trim());
+      if (bountyPromo.trim()) parts.push(bountyPromo.trim());
+    } else if (bountyPromo.trim()) {
+      parts.push("");
+      parts.push(bountyPromo.trim());
+    }
+    return `${parts.join(" || ")}]`;
+  };
+
+  const buildImageShortcode = () =>
+    `[IMAGE || ${imgSrc.trim() || "https://"} || ${imgCaption.trim() || "Miniature build photo"}]`;
+
   const executeSave = async (targetStatus: "draft" | "published") => {
     if (!title || !slug || !content) {
       alert("Please provide at least a title, slug, and content.");
@@ -906,6 +963,7 @@ function EditorForm() {
             </div>
           ) : (
             <div className="space-y-6 bg-white p-6 rounded-xl border border-gray-200 shadow-xs">
+              {/* Title & Slug */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-2 md:col-span-2">
                   <label className="block text-xs font-bold uppercase text-gray-600">
@@ -915,7 +973,7 @@ function EditorForm() {
                     type="text"
                     value={title}
                     onChange={handleTitleChange}
-                    placeholder="e.g., Best Rolife Miniature Houses for Christmas 2026"
+                    placeholder="e.g., Best Rolife Book Nook Kits for Adults (2027 Buying Guide)"
                     className="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-green-700 outline-none"
                   />
                 </div>
@@ -928,12 +986,13 @@ function EditorForm() {
                     type="text"
                     value={slug}
                     onChange={(e) => setSlug(e.target.value)}
-                    placeholder="best-rolife-miniature-houses"
+                    placeholder="best-rolife-book-nook-kits"
                     className="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-green-700 outline-none"
                   />
                 </div>
               </div>
 
+              {/* Type, Category & Affiliate Link */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-2">
                   <label className="block text-xs font-bold uppercase text-gray-600">
@@ -1010,10 +1069,61 @@ function EditorForm() {
                 </div>
               </div>
 
-              {/* Shortcode Helpers */}
-              <div className="space-y-2 pt-2 border-t border-gray-100">
+              {/* SEO Metadata (Placed above the editor for quick access) */}
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-4">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-gray-800">
+                  🔍 Google SERP &amp; SEO Metadata
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-bold text-gray-600">
+                      <span>SEO Title</span>
+                      <span
+                        className={
+                          (seoTitle || title).length > 60
+                            ? "text-amber-600"
+                            : "text-gray-400"
+                        }
+                      >
+                        {(seoTitle || title).length} / 60
+                      </span>
+                    </div>
+                    <input
+                      type="text"
+                      value={seoTitle}
+                      onChange={(e) => setSeoTitle(e.target.value)}
+                      placeholder="Custom search engine title"
+                      className="w-full bg-white border border-gray-300 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-700 outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-bold text-gray-600">
+                      <span>Meta Description</span>
+                      <span
+                        className={
+                          metaDescription.length > 160
+                            ? "text-amber-600"
+                            : "text-gray-400"
+                        }
+                      >
+                        {metaDescription.length} / 160
+                      </span>
+                    </div>
+                    <input
+                      type="text"
+                      value={metaDescription}
+                      onChange={(e) => setMetaDescription(e.target.value)}
+                      placeholder="Concise summary for search snippets"
+                      className="w-full bg-white border border-gray-300 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-700 outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Shortcode Helpers + Builders */}
+              <div className="space-y-3 pt-2 border-t border-gray-100">
                 <p className="text-xs font-bold uppercase text-gray-500">
-                  Quick Shortcodes
+                  Quick Shortcodes &amp; Cards
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -1041,6 +1151,51 @@ function EditorForm() {
                   <button
                     type="button"
                     onClick={() =>
+                      setActiveBuilder(
+                        activeBuilder === "amazon" ? "none" : "amazon"
+                      )
+                    }
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${
+                      activeBuilder === "amazon"
+                        ? "bg-orange-500 text-white border-orange-600"
+                        : "bg-orange-50 hover:bg-orange-100 text-orange-950 border-orange-300"
+                    }`}
+                  >
+                    🛒 + Amazon Card
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveBuilder(
+                        activeBuilder === "bounty" ? "none" : "bounty"
+                      )
+                    }
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${
+                      activeBuilder === "bounty"
+                        ? "bg-indigo-600 text-white border-indigo-700"
+                        : "bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border-indigo-300"
+                    }`}
+                  >
+                    🎯 + Bounty Card
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveBuilder(
+                        activeBuilder === "image" ? "none" : "image"
+                      )
+                    }
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${
+                      activeBuilder === "image"
+                        ? "bg-emerald-700 text-white border-emerald-800"
+                        : "bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-300"
+                    }`}
+                  >
+                    🖼️ + Image Block
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
                       insertShortcode(
                         `[GUMROAD_BOX || Save Your Next Build Before Glue Dries (${HANDBOOK_CONFIG.price}) || Get 25 numbered workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts in The Miniature Maker's Rescue Handbook for ${HANDBOOK_CONFIG.price}. || ${HANDBOOK_CONFIG.defaultButton}]`
                       )
@@ -1057,6 +1212,219 @@ function EditorForm() {
                     + Ad Slot
                   </button>
                 </div>
+
+                {/* AMAZON CARD BUILDER */}
+                {activeBuilder === "amazon" && (
+                  <div className="bg-orange-50/70 border border-orange-300 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-extrabold uppercase text-orange-950">
+                        🛒 Build Amazon / Dual-Affiliate Card
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveBuilder("none")}
+                        className="text-xs font-bold text-gray-600 hover:text-gray-900 cursor-pointer"
+                      >
+                        ✕ Close
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <input
+                        type="text"
+                        value={amzTitle}
+                        onChange={(e) => setAmzTitle(e.target.value)}
+                        placeholder="Product title"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={amzBadge}
+                        onChange={(e) => setAmzBadge(e.target.value)}
+                        placeholder="Badge (e.g., Best Overall)"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                      <div className="flex gap-1.5">
+                        <input
+                          type="text"
+                          value={amzImage}
+                          onChange={(e) => setAmzImage(e.target.value)}
+                          placeholder="Image URL"
+                          className="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                        />
+                        <label className="cursor-pointer bg-gray-900 text-white px-2.5 py-2 rounded-lg text-[11px] font-bold flex items-center">
+                          Upload
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              const url = await uploadImageFile(file);
+                              if (url) setAmzImage(url);
+                            }}
+                          />
+                        </label>
+                      </div>
+                      <input
+                        type="text"
+                        value={amzRolifeUrl}
+                        onChange={(e) => setAmzRolifeUrl(e.target.value)}
+                        placeholder="Rolife / Direct link"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={amzAmazonUrl}
+                        onChange={(e) => setAmzAmazonUrl(e.target.value)}
+                        placeholder="Amazon link (optional)"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={amzPromo}
+                        onChange={(e) => setAmzPromo(e.target.value)}
+                        placeholder="Promo code (optional)"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                    </div>
+                    <div className="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          insertShortcode(buildAmazonShortcode());
+                          setActiveBuilder("none");
+                        }}
+                        className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-4 py-1.5 rounded-lg text-xs cursor-pointer"
+                      >
+                        + Insert Amazon Card
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* BOUNTY CARD BUILDER */}
+                {activeBuilder === "bounty" && (
+                  <div className="bg-indigo-50/70 border border-indigo-300 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-extrabold uppercase text-indigo-950">
+                        🎯 Build Bounty CTA Button Card
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveBuilder("none")}
+                        className="text-xs font-bold text-gray-600 hover:text-gray-900 cursor-pointer"
+                      >
+                        ✕ Close
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+                      <input
+                        type="text"
+                        value={bountyCta}
+                        onChange={(e) => setBountyCta(e.target.value)}
+                        placeholder="CTA label"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={bountyRolifeUrl}
+                        onChange={(e) => setBountyRolifeUrl(e.target.value)}
+                        placeholder="Rolife / Direct link"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={bountyAmazonUrl}
+                        onChange={(e) => setBountyAmazonUrl(e.target.value)}
+                        placeholder="Amazon link (optional)"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                      <input
+                        type="text"
+                        value={bountyPromo}
+                        onChange={(e) => setBountyPromo(e.target.value)}
+                        placeholder="Promo code (optional)"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                      />
+                    </div>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          insertShortcode(buildBountyShortcode());
+                          setActiveBuilder("none");
+                        }}
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-1.5 rounded-lg text-xs cursor-pointer"
+                      >
+                        + Insert Bounty Card
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* IMAGE BLOCK BUILDER */}
+                {activeBuilder === "image" && (
+                  <div className="bg-emerald-50/70 border border-emerald-300 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-extrabold uppercase text-emerald-950">
+                        🖼️ Build Inline Image Shortcode
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveBuilder("none")}
+                        className="text-xs font-bold text-gray-600 hover:text-gray-900 cursor-pointer"
+                      >
+                        ✕ Close
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div className="flex gap-1.5 md:col-span-1">
+                        <input
+                          type="text"
+                          value={imgSrc}
+                          onChange={(e) => setImgSrc(e.target.value)}
+                          placeholder="WebP / Image URL"
+                          className="flex-1 bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs"
+                        />
+                        <label className="cursor-pointer bg-gray-900 text-white px-2.5 py-2 rounded-lg text-[11px] font-bold flex items-center">
+                          Upload
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              const url = await uploadImageFile(file);
+                              if (url) setImgSrc(url);
+                            }}
+                          />
+                        </label>
+                      </div>
+                      <input
+                        type="text"
+                        value={imgCaption}
+                        onChange={(e) => setImgCaption(e.target.value)}
+                        placeholder="Alt / Caption text"
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs md:col-span-2"
+                      />
+                    </div>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          insertShortcode(buildImageShortcode());
+                          setActiveBuilder("none");
+                        }}
+                        className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-1.5 rounded-lg text-xs cursor-pointer"
+                      >
+                        + Insert Image Block
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {shortcodeNotice && (
                   <p className="text-xs font-semibold text-green-700">
                     {shortcodeNotice}
@@ -1070,34 +1438,6 @@ function EditorForm() {
                   Body Content
                 </label>
                 <CustomEditor value={content} onChange={setContent} />
-              </div>
-
-              {/* SEO Metadata */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
-                <div className="space-y-2">
-                  <label className="block text-xs font-bold uppercase text-gray-600">
-                    SEO Title
-                  </label>
-                  <input
-                    type="text"
-                    value={seoTitle}
-                    onChange={(e) => setSeoTitle(e.target.value)}
-                    placeholder="Custom search engine title"
-                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-700 outline-none"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="block text-xs font-bold uppercase text-gray-600">
-                    Meta Description
-                  </label>
-                  <input
-                    type="text"
-                    value={metaDescription}
-                    onChange={(e) => setMetaDescription(e.target.value)}
-                    placeholder="Concise summary for search snippets"
-                    className="w-full border border-gray-300 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-700 outline-none"
-                  />
-                </div>
               </div>
 
               {/* Live Studio Preview */}
