@@ -11,7 +11,7 @@ import BuildersResourceWidget from '@/components/BuildersResourceWidget';
 // =========================================================================
 const HANDBOOK_CTA = {
   href: '/handbook',
-  gumroadUrl: '[https://craftsman353.gumroad.com/l/miniature-rescue-handbook](https://craftsman353.gumroad.com/l/miniature-rescue-handbook)',
+  gumroadUrl: 'https://craftsman353.gumroad.com/l/miniature-rescue-handbook',
   price: '$12',
   badge: 'Illustrated Edition v2 • Rescue Handbook ($12)',
   defaultButton: 'Get the Handbook ($12) ↗',
@@ -71,7 +71,7 @@ export async function generateMetadata({
     title: post.seoTitle || post.title || 'CraftsAndKits',
     description: post.metaDescription || rawText,
     alternates: {
-      canonical: `[https://www.craftsandkits.com/blog/$](https://www.craftsandkits.com/blog/$){slug}`,
+      canonical: `https://www.craftsandkits.com/blog/${slug}`,
     },
   };
 }
@@ -446,9 +446,9 @@ export default async function BlogPostPage({
       {/* Sticky Left Sidebar */}
       <aside className="w-full lg:w-1/4 flex-col gap-8 hidden lg:flex relative">
         <div className="sticky top-24">
-          <AnyTOC content="{cleanHtmlForToc}"/>
+          <AnyTOC content={cleanHtmlForToc} />
           <div className="mt-8">
-            <BuildersResourceWidget/>
+            <BuildersResourceWidget />
           </div>
         </div>
       </aside>
@@ -473,8 +473,11 @@ export default async function BlogPostPage({
                 : 'Recently Updated'}
             </span>
           </div>
-          <p className="text-xs text-gray-400 mt-4 italic">
-            As an Amazon Associate I earn from qualifying purchases.
+          <p className="text-xs text-gray-500 mt-4 leading-relaxed">
+            As an Amazon Associate and affiliate partner (including Rolife), I earn from
+            qualifying purchases at no extra cost to you. This site also sells my own guides
+            (such as <em>The Miniature Maker&apos;s Rescue Handbook</em>), and not every kit or
+            part mentioned has been tested hands-on.
           </p>
         </header>
 
@@ -502,7 +505,10 @@ export default async function BlogPostPage({
             >
               {HANDBOOK_CTA.footerButton}
             </a>
-            <Link className="inline-block text-sm font-semibold text-amber-200 hover:text-white underline" href="{HANDBOOK_CTA.href}">
+            <Link
+              className="inline-block text-sm font-semibold text-amber-200 hover:text-white underline"
+              href={HANDBOOK_CTA.href}
+            >
               View Handbook Details
             </Link>
           </div>
