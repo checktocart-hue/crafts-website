@@ -69,7 +69,7 @@ function cleanUrl(rawUrl?: string): string {
   return stripped;
 }
 
-// Live Studio Renderer so you can see Dual Buttons, Handbook Boxes, Amazon Cards, and Bounty Buttons in real-time
+// Live Studio Renderer so you can see Dual Buttons, Handbook Boxes, Amazon Cards, Trust Badges, and Bounty Buttons in real-time
 function renderStudioPreview(rawContent: string) {
   if (!rawContent) return null;
   const decodedContent = decodeHtmlEntities(rawContent);
@@ -79,7 +79,7 @@ function renderStudioPreview(rawContent: string) {
   );
 
   const parts = cleanContent.split(
-    /(\[WINNER_BOX[\s\S]*?\]|\[QUICK_PICK[\s\S]*?\]|\[AMAZON_CARD[\s\S]*?\]|\[BOUNTY_BUTTON[\s\S]*?\]|\[GUMROAD_BOX[\s\S]*?\]|\[IMAGE[\s\S]*?\]|ADVERTISEMENT)/g
+    /(\[WINNER_BOX[\s\S]*?\]|\[QUICK_PICK[\s\S]*?\]|\[AMAZON_CARD[\s\S]*?\]|\[TRUST_BADGE[\s\S]*?\]|\[BOUNTY_BUTTON[\s\S]*?\]|\[GUMROAD_BOX[\s\S]*?\]|\[IMAGE[\s\S]*?\]|ADVERTISEMENT)/g
   );
 
   return parts.map((part, index) => {
@@ -92,6 +92,36 @@ function renderStudioPreview(rawContent: string) {
           className="my-6 w-full min-h-[120px] bg-gray-50 flex items-center justify-center text-gray-400 text-xs border border-dashed border-gray-300 rounded-lg"
         >
           Advertisement Placeholder
+        </div>
+      );
+    }
+
+    if (part.startsWith("[TRUST_BADGE")) {
+      const [rawType, meta] = part
+        .replace(/^\[TRUST_BADGE\s*\|\|\s*/i, "")
+        .replace(/\]$/, "")
+        .split(/\s*\|\|\s*/);
+      const badgeType =
+        (rawType || "BUILT").trim().toUpperCase() === "RESEARCHED"
+          ? "RESEARCHED"
+          : "BUILT";
+      const isBuilt = badgeType === "BUILT";
+
+      return (
+        <div key={index} className="my-4 inline-flex flex-wrap items-center gap-2">
+          <a
+            href="/how-we-test#labels"
+            target="_blank"
+            rel="noopener"
+            className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-bold tracking-wide transition-opacity hover:opacity-80 ${
+              isBuilt
+                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : "bg-amber-50 border-amber-200 text-amber-800"
+            }`}
+          >
+            {badgeType}
+          </a>
+          {meta && <span className="text-xs text-gray-600">{meta}</span>}
         </div>
       );
     }
@@ -391,7 +421,7 @@ function EditorForm() {
 
   // Interactive Shortcode Builders
   const [activeBuilder, setActiveBuilder] = useState<
-    "none" | "amazon" | "bounty" | "image"
+    "none" | "amazon" | "trust" | "bounty" | "image"
   >("none");
   const [amzTitle, setAmzTitle] = useState("");
   const [amzBadge, setAmzBadge] = useState("Best Overall");
@@ -399,6 +429,10 @@ function EditorForm() {
   const [amzRolifeUrl, setAmzRolifeUrl] = useState("");
   const [amzAmazonUrl, setAmzAmazonUrl] = useState("");
   const [amzPromo, setAmzPromo] = useState("");
+
+  // Trust Badge Builder State
+  const [trustType, setTrustType] = useState<"BUILT" | "RESEARCHED">("BUILT");
+  const [trustMeta, setTrustMeta] = useState("");
 
   const [bountyCta, setBountyCta] = useState("Buy Direct from Rolife ↗");
   const [bountyRolifeUrl, setBountyRolifeUrl] = useState("");
@@ -653,6 +687,12 @@ function EditorForm() {
       parts.push("");
       parts.push(amzPromo.trim());
     }
+    return `${parts.join(" || ")}]`;
+  };
+
+  const buildTrustShortcode = () => {
+    const parts = ["[TRUST_BADGE", trustType];
+    if (trustMeta.trim()) parts.push(trustMeta.trim());
     return `${parts.join(" || ")}]`;
   };
 
@@ -1167,6 +1207,21 @@ function EditorForm() {
                     type="button"
                     onClick={() =>
                       setActiveBuilder(
+                        activeBuilder === "trust" ? "none" : "trust"
+                      )
+                    }
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer ${
+                      activeBuilder === "trust"
+                        ? "bg-emerald-700 text-white border-emerald-800"
+                        : "bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-300"
+                    }`}
+                  >
+                    🏷️ + Trust Badge
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveBuilder(
                         activeBuilder === "bounty" ? "none" : "bounty"
                       )
                     }
@@ -1212,6 +1267,67 @@ function EditorForm() {
                     + Ad Slot
                   </button>
                 </div>
+
+                {/* TRUST BADGE BUILDER */}
+                {activeBuilder === "trust" && (
+                  <div className="bg-emerald-50/70 border border-emerald-300 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-extrabold uppercase text-emerald-950">
+                        🏷️ Insert Trust Badge (Links to /how-we-test#labels)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveBuilder("none")}
+                        className="text-xs font-bold text-gray-600 hover:text-gray-900 cursor-pointer"
+                      >
+                        ✕ Close
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <select
+                        value={trustType}
+                        onChange={(e) =>
+                          setTrustType(
+                            e.target.value as "BUILT" | "RESEARCHED"
+                          )
+                        }
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs font-semibold"
+                      >
+                        <option value="BUILT">BUILT (Hands-on build)</option>
+                        <option value="RESEARCHED">
+                          RESEARCHED (Specs only)
+                        </option>
+                      </select>
+                      <input
+                        type="text"
+                        value={trustMeta}
+                        onChange={(e) => setTrustMeta(e.target.value)}
+                        placeholder={
+                          trustType === "BUILT"
+                            ? "e.g., My build: 14 hrs"
+                            : "e.g., Source: Robotime official specs"
+                        }
+                        className="bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs md:col-span-2"
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <code className="text-[11px] bg-white border border-emerald-200 text-emerald-900 px-2 py-1 rounded">
+                        {buildTrustShortcode()}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          insertShortcode(buildTrustShortcode());
+                          setTrustMeta("");
+                          setActiveBuilder("none");
+                        }}
+                        className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-1.5 rounded-lg text-xs cursor-pointer"
+                      >
+                        + Insert Trust Badge
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 {/* AMAZON CARD BUILDER */}
                 {activeBuilder === "amazon" && (
