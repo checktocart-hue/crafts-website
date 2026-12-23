@@ -84,7 +84,7 @@ export default function Footer() {
             <a 
               href="https://www.instagram.com/crafts.kits" 
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener"
               aria-label="Instagram"
               className="w-9 h-9 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:bg-pink-600 hover:text-white hover:border-pink-600 transition"
             >
@@ -93,7 +93,7 @@ export default function Footer() {
             <a 
               href="https://www.facebook.com/crafts.kits" 
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener"
               aria-label="Facebook"
               className="w-9 h-9 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition"
             >
@@ -102,7 +102,7 @@ export default function Footer() {
             <a 
               href="https://www.pinterest.com/craftsandkitscom/" 
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener"
               aria-label="Pinterest"
               className="w-9 h-9 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white hover:border-red-600 transition"
             >
@@ -113,7 +113,7 @@ export default function Footer() {
             <a 
               href="https://www.tiktok.com/@craftsnkits" 
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener"
               aria-label="TikTok"
               className="w-9 h-9 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-black hover:border-gray-100 transition"
             >
@@ -140,6 +140,7 @@ export default function Footer() {
           <h3 className="text-white font-bold mb-5 text-xs uppercase tracking-widest text-green-500">Company</h3>
           <ul className="space-y-3">
             <li><Link href="/about" className="hover:text-white transition hover:underline">About Us</Link></li>
+            <li><Link href="/how-we-test" className="hover:text-white transition hover:underline">How We Test</Link></li>
             <li><Link href="/blog" className="hover:text-white transition hover:underline">Blog & Guides</Link></li>
             <li><Link href="/contact" className="hover:text-white transition hover:underline">Contact Support</Link></li>
             <li><Link href="/submit-review" className="hover:text-white transition hover:underline">Submit a Kit</Link></li>
