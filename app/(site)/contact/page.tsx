@@ -19,7 +19,7 @@ export default function ContactPage() {
           <h1 className="text-4xl font-bold mb-6">Get in Touch</h1>
           <p className="text-gray-600 mb-8 text-lg">
             Have a question about a kit, spotted a correction, or want to
-            collaborate? We&apos;d love to hear from you.
+            collaborate? We'd love to hear from you.
           </p>
 
           <div className="space-y-8">
@@ -105,9 +105,8 @@ export default function ContactPage() {
 
         {/* Contact Form */}
         <div className="bg-gray-50 p-8 rounded-3xl border border-gray-100 shadow-sm">
-          {/* REPLACE 'YOUR_FORMSPREE_ID' WITH YOUR ACTUAL FORMSPREE ID */}
           <form
-            action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+            action="https://formspree.io/f/mdezpykw"
             method="POST"
             className="space-y-4"
           >
