@@ -76,27 +76,36 @@ export async function generateMetadata({
   };
 }
 
-// Decodes escaped HTML entities (&lt;p&gt; -> <p>) so CKEditor HTML never prints as raw code
+// Decodes escaped HTML entities (<p> -> <p>) and sanitizes malformed external hrefs
 function decodeHtmlEntities(str: string): string {
   let decoded = str;
   for (let i = 0; i < 2; i++) {
     decoded = decoded
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'")
-      .replace(/&amp;/g, '&');
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, "'")
+      .replace(/&/g, '&');
   }
   decoded = decoded
     .replace(/<p>\s*(<(?:p|h[1-6]|ul|ol|figure|table|blockquote|div)\b)/gi, '$1')
-    .replace(/(<\/(?:p|h[1-6]|ul|ol|figure|table|blockquote|div)>)\s*<\/p>/gi, '$1');
+    .replace(/(<\/(?:p|h[1-6]|ul|ol|figure|table|blockquote|div)>)\s*<\/p>/gi, '$1')
+    // Strip accidental leading spaces or   inside href attributes (prevents /blog/ https://... 404s)
+    .replace(
+      /href=(["'])(?:\s| |\u00A0)+(https?:\/\/[^"']+)\1/gi,
+      'href=$1$2$1'
+    );
   return decoded;
 }
 
-// Strips HTML tags and whitespace if CKEditor auto-linked a URL inside a shortcode
+// Strips HTML tags,  , and whitespace if CKEditor auto-linked or padded a URL inside a shortcode
 function cleanUrl(rawUrl?: string): string {
   if (!rawUrl) return '#';
-  const stripped = rawUrl.replace(/<[^>]+>/g, '').trim();
+  const stripped = rawUrl
+    .replace(/<[^>]+>/g, '')
+    .replace(/ /gi, ' ')
+    .replace(/\u00A0/g, ' ')
+    .trim();
   if (!stripped) return '#';
   return stripped;
 }
@@ -118,7 +127,7 @@ function injectHeadingIds(html: string): string {
 const renderContent = (rawContent: string) => {
   if (!rawContent || typeof rawContent !== 'string') return null;
 
-  // 1. Decode any escaped HTML (&lt;p&gt; -> <p>) first
+  // 1. Decode any escaped HTML (<p> -> <p>) first
   const decodedContent = decodeHtmlEntities(rawContent);
 
   // 2. Strip CKEditor's injected <p> tags around shortcodes
@@ -132,16 +141,9 @@ const renderContent = (rawContent: string) => {
   return parts.map((part, index) => {
     if (!part) return null;
 
+    // Strip legacy ADVERTISEMENT tokens so empty placeholder boxes never appear during AdSense review
     if (part === 'ADVERTISEMENT') {
-      return (
-        <div
-          key={index}
-          id="mediavine-target-slot"
-          className="my-8 w-full h-auto min-h-[250px] bg-gray-50 flex items-center justify-center text-gray-400 text-sm border border-dashed border-gray-300 not-prose"
-        >
-          Advertisement Placeholder
-        </div>
-      );
+      return null;
     }
 
     if (part.startsWith('[WINNER_BOX')) {
@@ -374,7 +376,7 @@ const renderContent = (rawContent: string) => {
               <a
                 href={HANDBOOK_CTA.gumroadUrl}
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 className="block w-full md:w-auto text-center bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-3.5 px-6 rounded-xl shadow-md transition-transform hover:scale-105 text-sm md:text-base"
               >
                 {btnText || HANDBOOK_CTA.defaultButton}
@@ -441,93 +443,127 @@ export default async function BlogPostPage({
   const AnyTOC = TableOfContents as any;
   const cleanHtmlForToc = decodeHtmlEntities(post.content || '');
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    url: `https://www.craftsandkits.com/blog/${slug}`,
+    ...(post.updatedAt ? { dateModified: new Date(post.updatedAt).toISOString() } : {}),
+    author: {
+      '@type': 'Person',
+      name: 'Rashy Michaels',
+      url: 'https://www.craftsandkits.com/about',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'CraftsAndKits.com',
+      url: 'https://www.craftsandkits.com/',
+    },
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row gap-12">
-      {/* Sticky Left Sidebar */}
-      <aside className="w-full lg:w-1/4 flex-col gap-8 hidden lg:flex relative">
-        <div className="sticky top-24">
-          <AnyTOC content={cleanHtmlForToc} />
-          <div className="mt-8">
-            <BuildersResourceWidget />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row gap-12">
+        {/* Sticky Left Sidebar */}
+        <aside className="w-full lg:w-1/4 flex-col gap-8 hidden lg:flex relative">
+          <div className="sticky top-24">
+            <AnyTOC content={cleanHtmlForToc} />
+            <div className="mt-8">
+              <BuildersResourceWidget />
+            </div>
           </div>
-        </div>
-      </aside>
+        </aside>
 
-      {/* Main Content Body */}
-      <article className="w-full lg:w-3/4">
-        <header className="mb-10">
-          <p className="text-sm text-blue-600 font-bold uppercase tracking-wider mb-2">
-            {post.category}
-          </p>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
-            {post.title}
-          </h1>
-          <div className="flex items-center gap-4 text-gray-600 text-sm border-b border-gray-200 pb-8">
-            <span>
-              By <strong>Rashy Michaels</strong>
-            </span>
-            <span>•</span>
-            <span>
-              {post.updatedAt
-                ? new Date(post.updatedAt).toLocaleDateString()
-                : 'Recently Updated'}
-            </span>
+        {/* Main Content Body */}
+        <article className="w-full lg:w-3/4">
+          <header className="mb-10">
+            <p className="text-sm text-blue-600 font-bold uppercase tracking-wider mb-2">
+              {post.category}
+            </p>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
+              {post.title}
+            </h1>
+            <div className="flex items-center gap-4 text-gray-600 text-sm border-b border-gray-200 pb-8">
+              <span>
+                By{' '}
+                <Link href="/about" className="font-bold text-gray-900 hover:underline">
+                  Rashy Michaels
+                </Link>
+              </span>
+              <span>•</span>
+              <span>
+                {post.updatedAt
+                  ? new Date(post.updatedAt).toLocaleDateString()
+                  : 'Recently Updated'}
+              </span>
+            </div>
+            <p className="text-xs text-gray-500 mt-4 leading-relaxed">
+              As an Amazon Associate and affiliate partner (including Rolife), I earn from
+              qualifying purchases at no extra cost to you. This site also sells my own guides
+              (such as <em>The Miniature Maker's Rescue Handbook</em>), and not every kit or
+              part mentioned has been tested hands-on. See{' '}
+              <Link href="/how-we-test" className="underline hover:text-gray-700">
+                how we test and label kits
+              </Link>
+              .
+            </p>
+          </header>
+
+          <div className="prose prose-lg max-w-none prose-headings:font-extrabold prose-headings:text-gray-900 prose-a:text-blue-600 hover:prose-a:underline prose-img:rounded-xl prose-table:border-collapse prose-th:bg-gray-100 prose-th:p-3 prose-td:p-3 prose-td:border prose-th:border">
+            {renderContent(post.content || '')}
           </div>
-          <p className="text-xs text-gray-500 mt-4 leading-relaxed">
-            As an Amazon Associate and affiliate partner (including Rolife), I earn from
-            qualifying purchases at no extra cost to you. This site also sells my own guides
-            (such as <em>The Miniature Maker&apos;s Rescue Handbook</em>), and not every kit or
-            part mentioned has been tested hands-on.
-          </p>
-        </header>
 
-        <div className="prose prose-lg max-w-none prose-headings:font-extrabold prose-headings:text-gray-900 prose-a:text-blue-600 hover:prose-a:underline prose-img:rounded-xl prose-table:border-collapse prose-th:bg-gray-100 prose-th:p-3 prose-td:p-3 prose-td:border prose-th:border">
-          {renderContent(post.content || '')}
-        </div>
+          {/* End-of-Article Rescue Handbook Pitch */}
+          <div className="mt-16 p-8 bg-[#132238] border-2 border-[#C59B43] text-white rounded-2xl shadow-xl text-center">
+            <span className="inline-block bg-[#C59B43] text-[#132238] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+              {HANDBOOK_CTA.badge}
+            </span>
+            <h3 className="font-serif text-2xl md:text-3xl font-bold mb-3">
+              One Snapped Tab Shouldn't Ruin a $60 Miniature Kit
+            </h3>
+            <p className="mb-6 text-slate-200 max-w-2xl mx-auto leading-relaxed">
+              Keep <strong>The Miniature Maker's Rescue Handbook</strong> beside your cutting
+              mat—25 step-by-step workshop fixes, 6 editorial photos, 8 custom diagrams, and
+              printable glue, scale, and LED charts by Rashy Michaels ({HANDBOOK_CTA.price}).
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href={HANDBOOK_CTA.gumroadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-4 px-8 rounded-xl shadow-md transition-transform hover:scale-105"
+              >
+                {HANDBOOK_CTA.footerButton}
+              </a>
+              <Link
+                className="inline-block text-sm font-semibold text-amber-200 hover:text-white underline"
+                href={HANDBOOK_CTA.href}
+              >
+                View Handbook Details
+              </Link>
+            </div>
+          </div>
+        </article>
 
-        {/* End-of-Article Rescue Handbook Pitch */}
-        <div className="mt-16 p-8 bg-[#132238] border-2 border-[#C59B43] text-white rounded-2xl shadow-xl text-center">
-          <span className="inline-block bg-[#C59B43] text-[#132238] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-            {HANDBOOK_CTA.badge}
-          </span>
-          <h3 className="font-serif text-2xl md:text-3xl font-bold mb-3">
-            One Snapped Tab Shouldn&apos;t Ruin a $60 Miniature Kit
-          </h3>
-          <p className="mb-6 text-slate-200 max-w-2xl mx-auto leading-relaxed">
-            Keep <strong>The Miniature Maker&apos;s Rescue Handbook</strong> beside your cutting mat—25 step-by-step workshop fixes, 6 editorial photos, 8 custom diagrams, and printable glue, scale, and LED charts by Rashy Michaels ({HANDBOOK_CTA.price}).
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        {/* Mobile-Only Sticky Bottom CTA */}
+        {post.affiliateLink && (
+          <div className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] lg:hidden z-50 flex justify-center">
             <a
-              href={HANDBOOK_CTA.gumroadUrl}
+              href={cleanUrl(post.affiliateLink)}
               target="_blank"
-              rel="noopener"
-              className="inline-block bg-[#C59B43] hover:bg-[#d6ad54] text-[#132238] font-extrabold py-4 px-8 rounded-xl shadow-md transition-transform hover:scale-105"
+              rel="sponsored noopener"
+              className="w-full max-w-md text-center bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-xl transition-colors"
             >
-              {HANDBOOK_CTA.footerButton}
+              Check Current Price ↗
             </a>
-            <Link
-              className="inline-block text-sm font-semibold text-amber-200 hover:text-white underline"
-              href={HANDBOOK_CTA.href}
-            >
-              View Handbook Details
-            </Link>
           </div>
-        </div>
-      </article>
-
-      {/* Mobile-Only Sticky Bottom CTA */}
-      {post.affiliateLink && (
-        <div className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] lg:hidden z-50 flex justify-center">
-          <a
-            href={cleanUrl(post.affiliateLink)}
-            target="_blank"
-            rel="sponsored noopener"
-            className="w-full max-w-md text-center bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-xl transition-colors"
-          >
-            Check Current Price ↗
-          </a>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </>
   );
 }
