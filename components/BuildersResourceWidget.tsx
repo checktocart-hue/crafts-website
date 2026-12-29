@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { BookOpen, Wrench, Tag, Headphones, Zap, GraduationCap } from "lucide-react";
+import {
+  BookOpen,
+  Wrench,
+  Tag,
+  CheckSquare,
+  Headphones,
+  Zap,
+  GraduationCap,
+} from "lucide-react";
 
-// =========================================================================
-// 1. SIDEBAR SETTINGS (UPDATE PRICE ON DEC 2 OR ADD REAL BOUNTY LINKS)
-// =========================================================================
 const SIDEBAR_CONFIG = {
-  handbookPrice: "$9.99", // Change to "$14.99" on Dec 2
+  handbookPrice: "$12",
   handbookBadge: "Illustrated v2 • Instant PDF",
-  dealsLabel: "Live Kit Deals & Promo Codes",
+  dealsLabel: "2027 Kit Deals & Promo Codes",
 };
 
 // Leave any bounty link as "" to keep it hidden until you paste a real URL.
@@ -19,7 +24,9 @@ const BOUNTY_LINKS = {
 
 export default function BuildersResourceWidget() {
   const hasBounties = Boolean(
-    BOUNTY_LINKS.audible || BOUNTY_LINKS.primeYoungAdult || BOUNTY_LINKS.amazonBusiness
+    BOUNTY_LINKS.audible ||
+      BOUNTY_LINKS.primeYoungAdult ||
+      BOUNTY_LINKS.amazonBusiness
   );
 
   return (
@@ -33,7 +40,7 @@ export default function BuildersResourceWidget() {
       </div>
 
       <div className="p-4 flex flex-col gap-3.5 bg-[#FAF6EE]/60">
-        {/* CARD 1: THE RESCUE HANDBOOK (PRIMARY CONVERSION SPOTLIGHT) */}
+        {/* CARD 1: THE RESCUE HANDBOOK ($12) */}
         <Link
           href="/handbook"
           className="group block rounded-xl p-4 bg-[#132238] border border-[#C59B43] text-white shadow-sm hover:shadow-md transition-all"
@@ -47,10 +54,10 @@ export default function BuildersResourceWidget() {
             </div>
             <div>
               <h4 className="font-bold text-white text-sm mb-1 leading-snug group-hover:text-[#F4E8CC] transition-colors">
-                The Miniature Maker&apos;s Rescue Handbook
+                The Miniature Maker's Rescue Handbook
               </h4>
               <p className="text-xs text-slate-200 mb-2.5 leading-relaxed">
-                25 step-by-step fixes for snapped tabs, fogged windows, scale math &amp; dark LEDs.
+                25 step-by-step fixes for snapped tabs, fogged windows, scale math & dark LEDs.
               </p>
               <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#C59B43] group-hover:text-[#F4E8CC] uppercase tracking-wide">
                 Look Inside ({SIDEBAR_CONFIG.handbookPrice}) →
@@ -59,7 +66,30 @@ export default function BuildersResourceWidget() {
           </div>
         </Link>
 
-        {/* CARD 2: STARTER TOOLKIT & SAFE GLUES */}
+        {/* CARD 2: FREE PRINTABLE PRE-BUILD CHECKLIST */}
+        <Link
+          href="/free-checklist"
+          className="group block border border-emerald-200 rounded-lg p-3 bg-emerald-50/50 hover:border-emerald-500 transition-colors"
+        >
+          <div className="flex items-start gap-3">
+            <div className="bg-emerald-100 text-emerald-800 p-2 rounded-md shrink-0">
+              <CheckSquare size={18} />
+            </div>
+            <div>
+              <h4 className="font-bold text-[#132238] text-sm mb-1 leading-tight">
+                Free Printable Pre-Build Checklist
+              </h4>
+              <p className="text-xs text-[#5C6672] mb-2 leading-relaxed">
+                1-page workbench sheet to test LEDs, organize parts & prevent snapped tabs.
+              </p>
+              <span className="text-xs font-extrabold text-emerald-800 group-hover:text-emerald-950 uppercase tracking-wide inline-flex items-center gap-1">
+                Get Free Printable →
+              </span>
+            </div>
+          </div>
+        </Link>
+
+        {/* CARD 3: STARTER TOOLKIT & SAFE GLUES */}
         <Link
           href="/toolkit"
           className="group block border border-[#D9CEB8] rounded-lg p-3 bg-white hover:border-[#C59B43] hover:bg-[#FAF6EE] transition-colors"
@@ -70,10 +100,10 @@ export default function BuildersResourceWidget() {
             </div>
             <div>
               <h4 className="font-bold text-[#132238] text-sm mb-1 leading-tight">
-                9-Piece Starter Toolkit &amp; Safe Glues
+                9-Piece Starter Toolkit & Safe Glues
               </h4>
               <p className="text-xs text-[#5C6672] mb-2 leading-relaxed">
-                Exact tweezers, #11 knives, flush nippers &amp; non-fogging window adhesives.
+                Exact tweezers, #11 knives, flush nippers & non-fogging window adhesives.
               </p>
               <span className="text-xs font-extrabold text-[#132238] group-hover:text-[#8C6A1E] uppercase tracking-wide inline-flex items-center gap-1">
                 View Toolkit Guide →
@@ -82,7 +112,7 @@ export default function BuildersResourceWidget() {
           </div>
         </Link>
 
-        {/* CARD 3: EVERGREEN SEASONAL DEALS HUB */}
+        {/* CARD 4: EVERGREEN DEALS HUB */}
         <Link
           href="/deals"
           className="group block border border-[#D9CEB8] rounded-lg p-3 bg-white hover:border-[#C59B43] hover:bg-[#FAF6EE] transition-colors"
@@ -112,7 +142,7 @@ export default function BuildersResourceWidget() {
               <a
                 href={BOUNTY_LINKS.audible}
                 target="_blank"
-                rel="noopener noreferrer sponsored"
+                rel="sponsored noopener"
                 className="group block border border-gray-200 rounded-lg p-3 bg-white hover:border-amber-400 transition-colors"
               >
                 <div className="flex items-start gap-3">
@@ -138,7 +168,7 @@ export default function BuildersResourceWidget() {
               <a
                 href={BOUNTY_LINKS.primeYoungAdult}
                 target="_blank"
-                rel="noopener noreferrer sponsored"
+                rel="sponsored noopener"
                 className="group block border border-gray-200 rounded-lg p-3 bg-white hover:border-blue-400 transition-colors"
               >
                 <div className="flex items-start gap-3">
@@ -164,7 +194,7 @@ export default function BuildersResourceWidget() {
               <a
                 href={BOUNTY_LINKS.amazonBusiness}
                 target="_blank"
-                rel="noopener noreferrer sponsored"
+                rel="sponsored noopener"
                 className="group block border border-gray-200 rounded-lg p-3 bg-white hover:border-gray-400 transition-colors"
               >
                 <div className="flex items-start gap-3">
@@ -173,7 +203,7 @@ export default function BuildersResourceWidget() {
                   </div>
                   <div>
                     <h4 className="font-bold text-gray-900 text-sm mb-1 leading-tight">
-                      For Schools &amp; Craft Clubs
+                      For Schools & Craft Clubs
                     </h4>
                     <p className="text-xs text-gray-600 mb-2 leading-relaxed">
                       Stocking up on kits for workshops or classes? Explore bulk business accounts.
