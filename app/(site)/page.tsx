@@ -3,13 +3,14 @@ import NewsletterForm from "../components/NewsletterForm";
 import Link from "next/link";
 import { collection, getDocs, query } from "firebase/firestore";
 import { db } from "@/app/lib/firebase";
+import { Ruler, Droplets, LifeBuoy, ArrowRight } from "lucide-react";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "CraftsAndKits | Miniature Guides, Book Nooks & Kit Reviews",
   description:
-    "Hands-on DIY miniature house reviews, beginner book nook guides, metal model comparisons, and workshop tool recommendations by Rashy Michaels.",
+    "Hands-on DIY miniature house reviews, beginner book nook guides, metal model comparisons, free builder calculators, and workshop tool recommendations by Rashy Michaels.",
   alternates: {
     canonical: "https://www.craftsandkits.com/",
   },
@@ -26,7 +27,7 @@ function getCleanExcerpt(post: any, maxLength = 220): string {
     .replace(/ADVERTISEMENT/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/[#*_`>~-]/g, " ")
-    .replace(/ /gi, " ")
+    .replace(/&nbsp;/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -127,7 +128,7 @@ export default async function HomePage() {
           href="/how-we-test"
           className="font-semibold text-gray-900 hover:underline ml-1"
         >
-          Learn more ›
+          Learn more &rsaquo;
         </Link>
       </div>
 
@@ -144,25 +145,25 @@ export default async function HomePage() {
             Step 1 · Pick a Kit
           </p>
           <h2 className="font-bold text-gray-900 text-base">
-            Buying Guides & Comparisons
+            Buying Guides &amp; Comparisons
           </h2>
           <p className="text-xs text-gray-600 mt-1">
-            Rolife, Cutebee, ROKR & beginner book nook picks.
+            Rolife, Cutebee, ROKR &amp; beginner book nook picks.
           </p>
         </Link>
 
         <Link
-          href="/toolkit"
+          href="/tools"
           className="p-4 rounded-xl border border-gray-200 bg-white hover:border-gray-900 transition shadow-sm"
         >
           <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-1">
-            Step 2 · Gear Up
+            Step 2 · Tools &amp; Calculators
           </p>
           <h2 className="font-bold text-gray-900 text-base">
-            Essential Builder's Toolkit
+            Builder&apos;s Toolkit &amp; Free Apps
           </h2>
           <p className="text-xs text-gray-600 mt-1">
-            Tested glues, tweezers, nippers & magnifying lamps.
+            Scale converter, glue selector, repair helper &amp; gear.
           </p>
         </Link>
 
@@ -192,7 +193,7 @@ export default async function HomePage() {
             Miniature Rescue Handbook
           </h2>
           <p className="text-xs text-slate-200 mt-1">
-            25 fixes for snapped tabs, fogged plastic & dead LEDs.
+            25 fixes for snapped tabs, fogged plastic &amp; dead LEDs.
           </p>
         </Link>
       </section>
@@ -271,7 +272,7 @@ export default async function HomePage() {
                   href={`/blog/${heroPost.slug || heroPost.id}`}
                   className="inline-flex items-center font-bold text-sm text-white bg-gray-900 hover:bg-black px-5 py-2.5 rounded-lg transition"
                 >
-                  Read Full Guide →
+                  Read Full Guide &rarr;
                 </Link>
               </div>
             </article>
@@ -281,7 +282,7 @@ export default async function HomePage() {
             </div>
           )}
 
-          {/* 2-COLUMN SUB-FEATURED ARTICLES (FILLS CENTER COLUMN CLEANLY) */}
+          {/* 2-COLUMN SUB-FEATURED ARTICLES */}
           {subFeaturedPosts.length > 0 && (
             <div>
               <h2 className="text-xl font-serif font-bold text-gray-900 mb-5 tracking-tight">
@@ -342,7 +343,7 @@ export default async function HomePage() {
                       </span>
                     </div>
                     <span className="text-gray-400 group-hover:text-gray-900 font-bold shrink-0">
-                      →
+                      &rarr;
                     </span>
                   </Link>
                 </li>
@@ -406,7 +407,7 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="p-5 rounded-lg border border-gray-200 bg-gray-50 text-sm text-gray-600">
-              Browse our tested workbench picks on the{" "}
+              Browse our tested workbench picks and free calculators on the{" "}
               <Link href="/tools" className="font-bold text-gray-900 underline">
                 Building Tools page
               </Link>
@@ -415,6 +416,91 @@ export default async function HomePage() {
           )}
         </div>
       </div>
+
+      {/* FREE INTERACTIVE BUILDER TOOLS SHOWCASE */}
+      <section className="mb-16 border-t border-gray-200 pt-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700 mb-1">
+              Free Workbench Utilities
+            </p>
+            <h2 className="text-2xl font-serif font-bold text-gray-900 tracking-tight">
+              Interactive Miniature Builder Tools
+            </h2>
+          </div>
+          <Link
+            href="/tools"
+            className="text-sm font-bold text-gray-600 hover:text-gray-900 transition"
+          >
+            All tools &amp; gear &rsaquo;
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Link
+            href="/tools/scale-calculator"
+            className="group p-6 rounded-xl border border-[#D9CEB8] bg-[#FAF6EE]/60 hover:border-[#132238] hover:shadow-md transition flex flex-col justify-between"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#132238] bg-[#F4E8CC] px-3 py-1 rounded-full mb-3">
+                <Ruler size={14} /> Scale Math
+              </div>
+              <h3 className="text-lg font-bold text-[#132238] group-hover:text-blue-700 transition mb-2">
+                Miniature Scale Calculator
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                Convert real-world measurements into 1:12, 1:20, 1:24, 1:48, or
+                custom miniature scales in mm, cm, and inches.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#132238] group-hover:text-blue-700">
+              Launch Calculator <ArrowRight size={15} />
+            </span>
+          </Link>
+
+          <Link
+            href="/tools/adhesive-selector"
+            className="group p-6 rounded-xl border border-[#D9CEB8] bg-[#FAF6EE]/60 hover:border-[#132238] hover:shadow-md transition flex flex-col justify-between"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+                <Droplets size={14} /> Safe Glues
+              </div>
+              <h3 className="text-lg font-bold text-[#132238] group-hover:text-emerald-800 transition mb-2">
+                Miniature Adhesive Selector
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                Pick any two surfaces—MDF wood, wallpaper, clear windows, or LED
+                wires—to get the safest non-fogging glue.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#132238] group-hover:text-emerald-800">
+              Match Your Glue <ArrowRight size={15} />
+            </span>
+          </Link>
+
+          <Link
+            href="/tools/troubleshooting-assistant"
+            className="group p-6 rounded-xl border border-[#D9CEB8] bg-[#FAF6EE]/60 hover:border-[#132238] hover:shadow-md transition flex flex-col justify-between"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-1 rounded-full mb-3">
+                <LifeBuoy size={14} /> Kit Rescue
+              </div>
+              <h3 className="text-lg font-bold text-[#132238] group-hover:text-amber-800 transition mb-2">
+                Troubleshooting Assistant
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                Get step-by-step workbench fixes for dead LEDs, snapped wood
+                tabs, fogged acrylic, warped MDF, and metal joints.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#132238] group-hover:text-amber-800">
+              Diagnose a Problem <ArrowRight size={15} />
+            </span>
+          </Link>
+        </div>
+      </section>
 
       {/* LATEST FROM THE BLOG */}
       {bottomRowPosts.length > 0 && (
@@ -427,7 +513,7 @@ export default async function HomePage() {
               href="/blog"
               className="text-sm font-bold text-gray-600 hover:text-gray-900 transition"
             >
-              All articles ›
+              All articles &rsaquo;
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -471,7 +557,7 @@ export default async function HomePage() {
             href="/reviews"
             className="text-sm font-bold text-gray-600 hover:text-gray-900 transition"
           >
-            View all ›
+            View all &rsaquo;
           </Link>
         </div>
 
@@ -481,7 +567,17 @@ export default async function HomePage() {
             className="group flex flex-col items-center justify-center p-8 bg-white border border-gray-100 rounded-lg shadow-sm hover:shadow-md hover:border-gray-200 transition-all duration-300"
           >
             <div className="w-16 h-16 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center mb-4 group-hover:bg-gray-900 group-hover:text-white transition-colors duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
               </svg>
             </div>
@@ -495,7 +591,17 @@ export default async function HomePage() {
             className="group flex flex-col items-center justify-center p-8 bg-white border border-gray-100 rounded-lg shadow-sm hover:shadow-md hover:border-gray-200 transition-all duration-300"
           >
             <div className="w-16 h-16 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center mb-4 group-hover:bg-gray-900 group-hover:text-white transition-colors duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                 <polyline points="9 22 9 12 15 12 15 22" />
               </svg>
@@ -510,7 +616,17 @@ export default async function HomePage() {
             className="group flex flex-col items-center justify-center p-8 bg-white border border-gray-100 rounded-lg shadow-sm hover:shadow-md hover:border-gray-200 transition-all duration-300"
           >
             <div className="w-16 h-16 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center mb-4 group-hover:bg-gray-900 group-hover:text-white transition-colors duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                 <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
                 <line x1="12" y1="22.08" x2="12" y2="12" />
@@ -526,7 +642,17 @@ export default async function HomePage() {
             className="group flex flex-col items-center justify-center p-8 bg-white border border-gray-100 rounded-lg shadow-sm hover:shadow-md hover:border-gray-200 transition-all duration-300"
           >
             <div className="w-16 h-16 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center mb-4 group-hover:bg-gray-900 group-hover:text-white transition-colors duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
               </svg>
             </div>
