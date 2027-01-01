@@ -8,11 +8,25 @@ import { Ruler, Droplets, LifeBuoy, ArrowRight } from "lucide-react";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "CraftsAndKits | Miniature Guides, Book Nooks & Kit Reviews",
+  title: "DIY Miniature Craft Kits & Book Nooks (2027) | CraftsAndKits",
   description:
-    "Hands-on DIY miniature house reviews, beginner book nook guides, metal model comparisons, free builder calculators, and workshop tool recommendations by Rashy Michaels.",
+    "Discover the best DIY miniature craft kits and book nooks for 2027. Honest build reviews, beginner buying guides, free calculators, and tool tips by Rashy Michaels.",
   alternates: {
     canonical: "https://www.craftsandkits.com/",
+  },
+  openGraph: {
+    title: "DIY Miniature Craft Kits & Book Nooks (2027) | CraftsAndKits",
+    description:
+      "Honest DIY miniature craft kit reviews, beginner book nook buying guides, free builder calculators, and workbench tool recommendations.",
+    url: "https://www.craftsandkits.com/",
+    siteName: "CraftsAndKits",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DIY Miniature Craft Kits & Book Nooks (2027) | CraftsAndKits",
+    description:
+      "Discover the best DIY miniature craft kits and book nooks for 2027. Honest build reviews, beginner buying guides, and tool tips.",
   },
 };
 
@@ -50,6 +64,11 @@ const POPULAR_GUIDES = [
     tag: "Buying Guide",
   },
   {
+    title: "The Essential Miniature Kit Toolkit: What You Actually Need",
+    href: "/blog/essential-miniature-toolkit",
+    tag: "Workbench",
+  },
+  {
     title: "Best Glue for Miniature House Kits (And Which Ruin Wood)",
     href: "/blog/best-glue-for-miniatures-guide",
     tag: "Workbench",
@@ -65,6 +84,20 @@ const POPULAR_GUIDES = [
     tag: "Comparison",
   },
 ];
+
+const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "CraftsAndKits",
+  url: "https://www.craftsandkits.com/",
+  description:
+    "Hands-on DIY miniature craft kit reviews, beginner book nook guides, free builder calculators, and workbench tool recommendations by Rashy Michaels.",
+  publisher: {
+    "@type": "Organization",
+    name: "CraftsAndKits",
+    url: "https://www.craftsandkits.com/",
+  },
+};
 
 export default async function HomePage() {
   const blogQuery = query(collection(db, "blog"));
@@ -120,6 +153,11 @@ export default async function HomePage() {
 
   return (
     <div className="max-w-[1400px] mx-auto px-4 py-8 font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
+      />
+
       {/* Top Disclosure */}
       <div className="text-center text-sm text-gray-600 mb-6 pb-4 border-b border-gray-200">
         We independently review and label everything we recommend. When you buy
@@ -131,6 +169,28 @@ export default async function HomePage() {
           Learn more &rsaquo;
         </Link>
       </div>
+
+      {/* EDITORIAL SEO HERO HEADER */}
+      <header className="max-w-4xl mx-auto text-center mb-8 px-2">
+        <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700 mb-2">
+          2027 Buying Guides &amp; Workbench Reviews
+        </p>
+        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-gray-900 leading-tight tracking-tight mb-3">
+          DIY Miniature Craft Kits, Book Nooks &amp; Honest Build Guides
+        </h1>
+        <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
+          Hands-on assembly reviews of Rolife, Cutebee, Hands Craft, and ROKR
+          miniature kits—paired with beginner toolkits, glue guides, and free
+          workbench calculators by{" "}
+          <Link
+            href="/about"
+            className="font-semibold text-gray-900 hover:underline"
+          >
+            Rashy Michaels
+          </Link>
+          .
+        </p>
+      </header>
 
       {/* CUSTOMER JOURNEY BAR */}
       <section
@@ -249,9 +309,9 @@ export default async function HomePage() {
                 {heroPost.category || "Featured"}
               </p>
               <Link href={`/blog/${heroPost.slug || heroPost.id}`}>
-                <h1 className="text-3xl md:text-4xl lg:text-[42px] font-serif font-bold text-gray-900 mb-4 leading-tight tracking-tight group-hover:text-gray-700 transition">
+                <h2 className="text-3xl md:text-4xl lg:text-[42px] font-serif font-bold text-gray-900 mb-4 leading-tight tracking-tight group-hover:text-gray-700 transition">
                   {heroPost.title || "Untitled Post"}
-                </h1>
+                </h2>
               </Link>
 
               <p className="text-gray-600 text-lg leading-relaxed mb-6">
